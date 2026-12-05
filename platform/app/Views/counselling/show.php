@@ -4,7 +4,6 @@
  *
  * @var array $c
  */
-$flash = Guard::getFlash();
 $typeLabel = $c['type'] === 'therapist' ? 'Therapist' : 'Marriage counsellor';
 ?>
 <div class="page wrap">
@@ -38,9 +37,7 @@ $typeLabel = $c['type'] === 'therapist' ? 'Therapist' : 'Marriage counsellor';
 	</div>
 	<?php else: ?>
 
-	<?php if ($flash): ?>
-		<div class="flash flash--<?= $flash[0] === 'ok' ? 'ok' : 'bad' ?> gap-t"><?= e($flash[1]) ?></div>
-	<?php endif; ?>
+	<div class="gap-t"><?= flashes() ?></div>
 
 	<section class="glass glass--plain gap-t" id="book">
 		<h2 class="h3">Book a session with <?= e($c['name']) ?></h2>

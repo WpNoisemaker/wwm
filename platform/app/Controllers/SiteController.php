@@ -69,7 +69,7 @@ final class SiteController
         header('Content-Type: application/manifest+json; charset=utf-8');
         header('Cache-Control: public, max-age=3600');
         echo json_encode([
-            'name'             => (string) App::config('name', 'Top Weddings Africa'),
+            'name'             => 'Top Weddings Africa',
             'short_name'       => 'Weddings',
             'description'      => 'Wedding pages for African couples: invite, RSVP, gifts, spraying and livestream in one link.',
             'id'               => $base,

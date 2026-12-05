@@ -14,10 +14,9 @@
 				['How do I send a gift?', 'You send it by bank transfer. Open the gift or tap Spray and enter your name, and the page shows the couple’s account number and the exact amount to send. The page confirms the payment as soon as the money arrives.'],
 				['I lost the link to a wedding page.', 'Search for the couple or their hashtag on the Weddings page. If the page is private, you will need the code from the couple.'],
 			]],
-            ['For vendors and sellers', [
-				['How do I get listed?', 'Tap Sell with us on the marketplace, create your seller account and fill in your business profile, then list in any of the open categories. Listing is free.'],
-				['How do customers pay me?', 'Customers message you from your listing. Agree on the details in the chat, then send an invoice with your payment link, or just a payment link. They pay you directly; we never hold the money.'],
-				['How do reviews work?', 'Customers who have talked to you here can leave a review. You can reply publicly to each review, once.'],
+            ['For vendors', [
+				['How do I get listed?', 'Couples add the vendors they work with to their wedding page. A couple can then invite you to an account, so that you can reply to the reviews their guests leave.'],
+				['How do reviews work?', 'Couples and their guests review you from the wedding page. Once you have an account, you can reply publicly to each review, once.'],
 			]],
 		] as [$group, $items]): ?>
 			<h2 class="help__g"><?= e($group) ?></h2>

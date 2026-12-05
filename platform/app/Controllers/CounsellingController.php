@@ -42,21 +42,25 @@ final class CounsellingController
 
     public function book(string $slug): void
     {
-        Guard::boot();
+        Guard::must();
         $c = Counsellor::bySlug($slug);
         if (!$c || !$c['available']) {
             self::go('/counselling');
+        }
+        if (Guard::tooMany('counsel-book', 5, 60)) {
+            Guard::flash('bad', 'That is a lot of booking requests from one place. Try again in an hour, or message us on WhatsApp.');
+            self::go('/counselling/' . $slug);
         }
         $name  = mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 160);
         $email = mb_substr(trim((string) ($_POST['email'] ?? '')), 0, 190);
         $phone = mb_substr(trim((string) ($_POST['phone'] ?? '')), 0, 30);
         $when  = mb_substr(trim((string) ($_POST['preferred_time'] ?? '')), 0, 100);
         $notes = mb_substr(trim((string) ($_POST['notes'] ?? '')), 0, 1000);
-        if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            Guard::flash('bad', 'Please fill in your name and a valid email address.');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Guard::flash('bad', 'Please enter a valid email address so we can confirm your session.');
             self::go('/counselling/' . $slug);
         }
-        $anon = !empty($_POST['anonymous']);
+        $anon = !empty($_POST['anonymous']) || $name === '';
         Counsellor::book((int) $c['id'], [
             'client_name'     => $anon ? 'Anonymous' : $name,
             'client_email'    => $email,

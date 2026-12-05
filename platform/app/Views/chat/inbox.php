@@ -5,8 +5,8 @@
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t">
 			<span class="cbtn"><?= icon('chat') ?></span>
-			<p>You have no messages yet. Find a shortlet, a ride or your aso-ebi on the marketplace and message the seller from the listing.</p>
-			<a class="pill" href="<?= e(App::url('/market')) ?>">Go to the marketplace</a>
+			<p>You have no messages yet. To book any of our wedding services, message our team on WhatsApp from the services page.</p>
+			<a class="pill" href="<?= e(App::url('/services')) ?>">See our services</a>
 		</div>
 	<?php else: ?>
 		<div class="rows chat-list">

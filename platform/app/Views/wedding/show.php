@@ -126,7 +126,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<li>
 				<span class="buzz-panel__icon"><?= icon('s-crown') ?></span>
 				<span class="buzz-panel__label">Page tier</span>
-				<span class="buzz-panel__val"><?= e(Site::tier($buzzPlan)) ?></span>
+				<span class="buzz-panel__val"><?= e($planName) ?></span>
 			</li>
 		</ul>
 		<?php if ((string) $w['visibility'] !== 'public'): ?>

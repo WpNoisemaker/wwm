@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1'];
 
     public static function run(): void
     {
@@ -42,6 +42,7 @@ final class Upgrade
                     'shop-1'               => self::shop(),
                     'demo-auto-1'          => self::demoAuto(),
                     'addons-1'             => self::addons(),
+                    'rename-twa-1'         => self::renameBrand(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -234,7 +235,7 @@ final class Upgrade
             foreach ($demo as [$name, $slug, $type, $title, $rate, $bio, $specs, $email]) {
                 $uid = Db::val('SELECT id FROM users WHERE email = ?', [$email]);
                 if (!$uid) {
-                    $uid = Db::insert('users', ['email' => $email, 'name' => $name, 'role' => 'customer', 'pass' => $pass]);
+                    $uid = Db::insert('users', ['email' => $email, 'name' => $name, 'role' => 'member', 'pass' => $pass]);
                 }
                 Db::insert('counsellors', ['user_id' => $uid, 'name' => $name, 'slug' => $slug, 'type' => $type,
                     'title' => $title, 'rate' => $rate, 'currency' => 'NGN', 'bio' => $bio, 'specialisms' => $specs]);
@@ -337,5 +338,13 @@ final class Upgrade
             UNIQUE KEY ux_ref (ref),
             KEY ix_wedding (wedding_id, status)
         )");
+    }
+
+    /** The brand is now Top Weddings Africa: stored blog posts still carry the old name. */
+    private static function renameBrand(): void
+    {
+        foreach (['author', 'body', 'source'] as $col) {
+            Db::run("UPDATE posts SET `$col` = REPLACE(REPLACE(`$col`, 'Wedding Websites &amp; More', 'Top Weddings Africa'), 'Wedding Websites & More', 'Top Weddings Africa') WHERE `$col` LIKE '%Wedding Websites%'");
+        }
     }
 }

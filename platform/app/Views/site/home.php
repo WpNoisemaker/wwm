@@ -26,7 +26,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			<?php endforeach; ?>
 		</p>
 		<h1 class="hero__title"><?= t('home.title.hero-2', 'African Weddings Everyone Is Talking About') ?></h1>
-		<p class="lede hero__lede"><?= t('home.intro.hero-2', 'Create a beautiful wedding page for free, get discovered on the Buzz Chart, see vendors trusted and rated by other couples and their guests, shop aso-ebi, find shortlets and vacation rentals, and join an anonymous wedding community where couples can ask questions, share experiences, spill the tea and discuss what they can\'t always say openly. From Lagos to London, Accra to Houston, Nairobi to Dubai, African weddings live here.') ?></p>
+		<p class="lede hero__lede"><?= t('home.intro.hero-2', 'Create a beautiful wedding page for free, get discovered on the Buzz Chart, see vendors trusted and rated by other couples and their guests, book our wedding services and certified counsellors, and join an anonymous wedding community where couples can ask questions, share experiences, spill the tea and discuss what they can\'t always say openly. From Lagos to London, Accra to Houston, Nairobi to Dubai, African weddings live here.') ?></p>
 		<form class="searchbox hero__search" method="get" action="<?= e(App::url('/weddings')) ?>" role="search">
 			<?= icon('search') ?>
 			<input class="input" type="search" name="q" placeholder="<?= t('home.search.find-a-couple', 'Find a couple, a city or a hashtag') ?>" aria-label="Search weddings">
@@ -53,7 +53,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 		</a>
 		<?php endforeach; ?>
 	</div>
-	<p class="billboard__more"><a class="linkish" href="<?= e(App::url('/weddings?sort=top')) ?>">See the full ranking <?= icon('arrow') ?></a></p>
+	<p class="billboard__more"><a class="linkish" href="<?= e(App::url('/weddings?sort=top')) ?>">See the full ranking</a></p>
 </section>
 <?php endif; ?>
 

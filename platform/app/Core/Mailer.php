@@ -26,7 +26,7 @@ final class Mailer
         }
 
         $cfg  = (array) App::config('mail', []);
-        $name = trim((string) ($cfg['name'] ?? 'Top Weddings Africa'));
+        $name = 'Top Weddings Africa';
         $from = trim((string) ($cfg['from'] ?? ''));
         if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
             // No usable sender configured: fall back to noreply@ this site's own domain, which is

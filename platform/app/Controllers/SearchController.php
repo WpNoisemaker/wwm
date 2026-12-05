@@ -11,7 +11,6 @@ final class SearchController
         if ($q !== '') {
             $weddings = Wedding::search(['q' => $q, 'sort' => 'buzz'], 8);
             $vendors  = Vendor::search(['q' => $q], 6);
-            $listings = Listing::search(['q' => $q], 6);
         }
         View::render('search/index', [
             'title'    => $q !== '' ? 'Search: ' . $q : 'Search',
