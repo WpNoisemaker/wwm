@@ -92,6 +92,19 @@ final class HqController
         $this->show('menus', ['title' => 'Menus', 'menus' => Menu::all()]);
     }
 
+    public function addonPaid(string $id): void
+    {
+        $this->gate('weddings');
+        Guard::must();
+        if (Addon::markPaid((int) $id)) {
+            Guard::flash('ok', 'Marked as paid. The feature is on the couple\'s page now.');
+        } else {
+            Guard::flash('bad', 'That order was already marked paid.');
+        }
+        header('Location: ' . App::url('/hq/requests'));
+        exit;
+    }
+
     public function cacheClear(): void
     {
         $this->gate('settings');
@@ -126,7 +139,22 @@ final class HqController
         $this->gate('settings');
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             Guard::must();
-            foreach (['pro_price', 'premium_price', 'seller_premium_price', 'fee_gift', 'email', 'whatsapp', 'bachs_acct_header'] as $k) {
+            if (array_key_exists('addon_gallery', $_POST)) {
+                $prices = [];
+                foreach (array_keys(Addon::FEATURES) as $f) {
+                    $prices[$f] = (int) ($_POST['addon_' . $f] ?? 0);
+                }
+                $err = Addon::priceError(
+                    (int) ($_POST['pro_price'] ?? Site::setting('pro_price', '198000')),
+                    (int) ($_POST['premium_price'] ?? Site::setting('premium_price', '448000')),
+                    $prices);
+                if ($err) {
+                    Guard::flash('bad', $err . ' Nothing was saved.');
+                    header('Location: ' . App::url('/hq/settings'));
+                    exit;
+                }
+            }
+            foreach (['pro_price', 'premium_price', 'seller_premium_price', 'fee_gift', 'email', 'whatsapp', 'bachs_acct_header', 'addon_gallery', 'addon_music', 'addon_live', 'addon_voice'] as $k) {
                 if (array_key_exists($k, $_POST)) {
                     Db::run('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)',
                             [$k, trim((string) $_POST[$k])]);
@@ -866,7 +894,9 @@ final class HqController
         }
         $this->show('requests', ['title' => 'Requests', 'rows' => Db::all(
             "SELECT r.*, w.slug, w.partner_a, w.partner_b, w.plan FROM page_requests r JOIN weddings w ON w.id = r.wedding_id
-             ORDER BY r.status = 'done', r.id DESC LIMIT 200")]);
+             ORDER BY r.status = 'done', r.id DESC LIMIT 200"),
+            'orders' => Db::all("SELECT o.*, w.slug, w.partner_a, w.partner_b FROM addon_orders o JOIN weddings w ON w.id = o.wedding_id
+             WHERE o.status = 'requested' ORDER BY o.id DESC LIMIT 200")]);
     }
 
     /** Open a couple's dashboard to work on their page, or stop. */

@@ -77,10 +77,12 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<?php endif; ?>
 
 	<?php /* Every page says which plan it is on, right at the top. */
-	$planName = Site::tier((string) $w['plan']);
-	$planLine = $isFree ? 'black &amp; white' : ($key === 'classic' ? 'their own colours' : e($design['name']) . ' design'); ?>
+	$bought  = Addon::owned($w);
+	$planName = $isFree && $bought ? 'Basic' : Site::tier((string) $w['plan']);
+	$planLine = $isFree ? 'black &amp; white' : ($key === 'classic' ? 'their own colours' : e($design['name']) . ' design');
+	$addonNames = array_map(static fn (string $f): string => Addon::FEATURES[$f][0], $bought); ?>
 	<div class="plan-flag plan-flag--<?= e((string) $w['plan']) ?>">
-		<span><?php if (Wedding::has($w, 'badge')): ?><?= icon('s-shield') ?><?php endif; ?><b><?= e($planName) ?> page</b> · <?= $planLine ?><?php if ($isFree && $mine): ?> <a href="<?= e(App::url('/pricing#premium')) ?>" data-upgrade="pro" data-feature="Your colours">Add colour</a><?php endif; ?></span>
+		<span><?php if (Wedding::has($w, 'badge')): ?><?= icon('s-shield') ?><?php endif; ?><b><?= e($planName) ?> page</b> · <?= $planLine ?><?php if ($addonNames): ?> · Add-ons: <?= e(implode(', ', $addonNames)) ?><?php endif; ?><?php if ($isFree && $mine): ?> <a href="<?= e(App::url('/account/addons')) ?>">Add features</a> · <a href="<?= e(App::url('/pricing#premium')) ?>" data-upgrade="pro" data-feature="Your colours">Add colour</a><?php endif; ?></span>
 	</div>
 	<?php
 	$buzzPlan    = (string) $w['plan'];

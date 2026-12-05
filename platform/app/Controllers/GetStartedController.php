@@ -18,10 +18,17 @@ final class GetStartedController
 
     private const PRICES = [
         'free'    => 0,
-        'pro'     => 25000,
-        'premium' => 75000,
         'society' => 250000,
     ];
+
+    private static function priceOf(string $plan): int
+    {
+        return match ($plan) {
+            'pro'     => (int) Site::setting('pro_price', '198000'),
+            'premium' => (int) Site::setting('premium_price', '448000'),
+            default   => self::PRICES[$plan],
+        };
+    }
 
     private const FEATURES = [
         'free' => [
@@ -119,7 +126,7 @@ final class GetStartedController
             'title'    => 'Get started with the ' . self::LABELS[$plan] . ' plan',
             'plan'     => $plan,
             'label'    => self::LABELS[$plan],
-            'price'    => self::PRICES[$plan],
+            'price'    => self::priceOf($plan),
             'features' => self::FEATURES[$plan],
             'steps'    => self::STEPS[$plan],
         ]);

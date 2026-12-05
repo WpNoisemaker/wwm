@@ -223,6 +223,32 @@ final class AccountController
 
     /* ----------------------------------------------------------------------- Payment ------ */
 
+    /** Features a free page can buy one at a time. Buying opens an order with a reference to put on the transfer. */
+    public function addons(): void
+    {
+        $w = $this->need();
+        if ((string) $w['plan'] !== 'free') {
+            header('Location: ' . App::url('/account/page'));
+            exit;
+        }
+        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            Guard::must();
+            $feature = (string) ($_POST['feature'] ?? '');
+            if (!Addon::canBuy($w, $feature)) {
+                Guard::flash('bad', 'That feature is not available to buy on this page.');
+                self::go('/account/addons');
+            }
+            Addon::order($w, $feature);
+            Guard::flash('ok', 'Your order is in. Send the transfer with the reference shown below. We switch the feature on as soon as the money arrives.');
+            self::go('/account/addons');
+        }
+        $this->show('addons', [
+            'title'  => 'Add features',
+            'w'      => $w,
+            'orders' => Db::all('SELECT * FROM addon_orders WHERE wedding_id = ? ORDER BY id DESC LIMIT 20', [(int) $w['id']]),
+        ]);
+    }
+
     public function pay(string $plan): void
     {
         Auth::wall();

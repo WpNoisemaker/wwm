@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1'];
 
     public static function run(): void
     {
@@ -41,6 +41,7 @@ final class Upgrade
                     'counsellors-1'        => self::counsellors(),
                     'shop-1'               => self::shop(),
                     'demo-auto-1'          => self::demoAuto(),
+                    'addons-1'             => self::addons(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -316,5 +317,25 @@ final class Upgrade
             // Swallow — a slug or email clash means real content is already here, nothing to seed.
             error_log('[wwm] demo-auto-1: ' . $e->getMessage());
         }
+    }
+
+    /** Add-ons a free page can buy: the page's bought list, and the orders waiting on a transfer. */
+    private static function addons(): void
+    {
+        if (!Db::val("SHOW COLUMNS FROM weddings LIKE 'addons'")) {
+            Db::run("ALTER TABLE weddings ADD COLUMN addons VARCHAR(120) NOT NULL DEFAULT ''");
+        }
+        Db::run("CREATE TABLE IF NOT EXISTS addon_orders (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            wedding_id INT UNSIGNED NOT NULL,
+            feature VARCHAR(20) NOT NULL,
+            amount INT UNSIGNED NOT NULL,
+            ref VARCHAR(60) NOT NULL,
+            status ENUM('requested','paid') NOT NULL DEFAULT 'requested',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            paid_at DATETIME NULL,
+            UNIQUE KEY ux_ref (ref),
+            KEY ix_wedding (wedding_id, status)
+        )");
     }
 }

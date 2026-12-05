@@ -10,6 +10,13 @@
 			</div>
 			<label class="field"><span>Service fee on cash gifts (%)</span><input class="input" name="fee_gift" type="number" min="0" max="20" step="0.1" value="<?= e($v['fee_gift']) ?>"></label>
 			<p class="help">This applies to Free and Pro pages. Premium pages and above pay none.</p>
+			<h2 class="h3 gap-t-sm">Add-on prices</h2>
+			<p class="help">Free pages can buy these one at a time. Guest uploads must cost more than Pro. Music, livestream and voice notes together must cost more than Premium. If a price breaks that rule, nothing is saved.</p>
+			<div class="form-grid form-grid--2">
+				<?php foreach (Addon::FEATURES as $k => $f): ?>
+					<label class="field"><span><?= e($f[0]) ?> (NGN)</span><input class="input" name="addon_<?= e($k) ?>" type="number" min="0" inputmode="numeric" value="<?= e((string) Addon::price($k)) ?>"></label>
+				<?php endforeach; ?>
+			</div>
 			<h2 class="h3 gap-t-sm">Exchange rates</h2>
 			<p class="help">Enter the naira value of one unit of each currency. Visitors abroad see plan prices converted at these rates on the pricing page.</p>
 			<div class="form-grid form-grid--2">

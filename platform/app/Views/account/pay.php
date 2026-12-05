@@ -5,7 +5,7 @@
  * @var string $plan  'pro' | 'premium' | 'society'
  */
 $labels = ['pro' => 'Pro', 'premium' => 'Premium', 'society' => 'High Society'];
-$prices = ['pro' => 25000, 'premium' => 75000, 'society' => 250000];
+$prices = ['pro' => (int) Site::setting('pro_price', '198000'), 'premium' => (int) Site::setting('premium_price', '448000'), 'society' => 250000];
 $label = $labels[$plan] ?? ucfirst($plan);
 $price = $prices[$plan] ?? 0;
 $currency = Fx::pick();

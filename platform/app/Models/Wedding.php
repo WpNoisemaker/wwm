@@ -408,6 +408,9 @@ final class Wedding
     /** True when this wedding's plan reaches the part of the page named. */
     public static function has(array $w, string $feature): bool
     {
+        if (in_array($feature, Addon::owned($w), true)) {
+            return true;
+        }
         $needs = self::NEEDS[$feature] ?? 'free';
         return self::rank((string) ($w['plan'] ?? 'free')) >= self::rank($needs);
     }
