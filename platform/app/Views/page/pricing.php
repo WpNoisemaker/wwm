@@ -23,7 +23,7 @@ $plans = [
 				<ul><?php foreach ($items as $i): ?><li><?= icon('check') ?><?= $i ?></li><?php endforeach; ?>
 					<li><?= icon('chart') ?><?= Buzz::coins('rsvp', $k) ?> buzz coins per RSVP</li></ul>
 				<p class="plan__note"><?= $note ?></p>
-				<a class="pill pill--block<?= $k === 'premium' ? '' : ' pill--glass' ?>" href="<?= e(App::url('/join?plan=' . $k)) ?>"><?= e($cta) ?></a>
+				<a class="pill pill--block<?= $k === 'premium' ? '' : ' pill--glass' ?>" href="<?= e($k === 'society' ? 'https://wa.me/+2349078987201?text=' . rawurlencode('Hi, I would like a custom quote for a High Society wedding page.') : App::url('/join?plan=' . $k)) ?>"<?= $k === 'society' ? ' target="_blank" rel="noopener"' : '' ?>><?= e($cta) ?></a>
 			</div>
 		<?php endforeach; ?>
 	</div>

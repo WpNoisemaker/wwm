@@ -58,11 +58,17 @@ if (Auth::check()) {
 				<?php endforeach; ?>
 			</ol>
 			<div class="gs-cta">
-				<?php if (!Auth::check()): ?>
+				<?php if (!Auth::check() && $plan === 'society'): ?>
+				<a class="pill pill--lg pill--wa" href="<?= e('https://wa.me/+2349078987201?text=' . rawurlencode('Hi, I would like a custom quote for a High Society wedding page.')) ?>" target="_blank" rel="noopener">Request a quote <?= icon('arrow') ?></a>
+				<?php elseif (!Auth::check()): ?>
 				<a class="pill pill--lg" href="<?= e(App::url('/join')) ?>"><?= $isFree ? 'Create your page' : 'Create an account and get started' ?> <?= icon('arrow') ?></a>
 				<p class="gs-cta-note">Already have an account? <a href="<?= e(App::url('/sign-in')) ?>">Sign in</a>.</p>
 				<?php elseif (!$isFree && isset($w) && $w): ?>
+				<?php if ($plan === 'society'): ?>
+				<a class="pill pill--lg pill--wa" href="<?= e('https://wa.me/+2349078987201?text=' . rawurlencode('Hi, I would like a custom quote for a High Society wedding page.')) ?>" target="_blank" rel="noopener">Request a quote <?= icon('arrow') ?></a>
+				<?php else: ?>
 				<a class="pill pill--lg" href="<?= e(App::url('/account/pay/' . $plan)) ?>">Go to payment <?= icon('arrow') ?></a>
+				<?php endif; ?>
 				<?php else: ?>
 				<a class="pill pill--lg" href="<?= e(App::url('/account/new')) ?>">Create your page <?= icon('arrow') ?></a>
 				<?php endif; ?>
