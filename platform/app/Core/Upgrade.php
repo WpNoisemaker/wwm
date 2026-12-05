@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1'];
 
     public static function run(): void
     {
@@ -40,6 +40,7 @@ final class Upgrade
                     'site-team-1'          => self::siteTeam(),
                     'counsellors-1'        => self::counsellors(),
                     'shop-1'               => self::shop(),
+                    'demo-auto-1'          => self::demoAuto(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -297,6 +298,23 @@ final class Upgrade
         }
         if (!Db::val("SHOW COLUMNS FROM weddings LIKE 'squad_key'")) {
             Db::run("ALTER TABLE weddings ADD COLUMN squad_key VARCHAR(24) NOT NULL DEFAULT ''");
+        }
+    }
+
+    /**
+     * Auto-install demo content on first deploy. The demo runs live from day one; the owner cleans
+     * it up from HQ whenever they are ready, using the existing "Remove demo content" button.
+     */
+    private static function demoAuto(): void
+    {
+        if (Demo::present()) {
+            return;
+        }
+        try {
+            Demo::install();
+        } catch (Throwable $e) {
+            // Swallow — a slug or email clash means real content is already here, nothing to seed.
+            error_log('[wwm] demo-auto-1: ' . $e->getMessage());
         }
     }
 }
