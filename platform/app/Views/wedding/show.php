@@ -82,6 +82,55 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<div class="plan-flag plan-flag--<?= e((string) $w['plan']) ?>">
 		<span><?php if (Wedding::has($w, 'badge')): ?><?= icon('s-shield') ?><?php endif; ?><b><?= e($planName) ?> page</b> · <?= $planLine ?><?php if ($isFree && $mine): ?> <a href="<?= e(App::url('/pricing#premium')) ?>" data-upgrade="pro" data-feature="Your colours">Add colour</a><?php endif; ?></span>
 	</div>
+	<?php
+	$buzzPlan    = (string) $w['plan'];
+	$buzzCoins   = (int) $w['buzz'];
+	$notesCount  = count(array_filter($notes, static fn ($n) => (string) $n['kind'] === 'note'));
+	$giftsCount  = (int) ($tally['gifts'] ?? 0);
+	$photosCount = count($photos);
+	$planBonus   = ['free' => '', 'pro' => '2× on visits', 'premium' => '3× on visits', 'society' => '5× on visits'];
+	$planBonusLine = $planBonus[$buzzPlan] ?? '';
+	?>
+	<div class="buzz-panel glass<?= (string) $w['visibility'] !== 'public' ? ' buzz-panel--private' : '' ?>">
+		<div class="buzz-panel__head">
+			<span class="buzz-panel__title"><?= icon('s-crown') ?> Buzz Chart<?php if ($rank !== null): ?> <span class="buzz-panel__pos">#<?= (int) $rank ?></span><?php endif; ?></span>
+			<span class="buzz-panel__total"><strong><?= number_format($buzzCoins) ?></strong> buzz coins</span>
+		</div>
+		<ul class="buzz-panel__factors">
+			<li>
+				<span class="buzz-panel__icon"><?= icon('s-eye') ?></span>
+				<span class="buzz-panel__label">Page visits</span>
+				<span class="buzz-panel__val"><?= number_format($wviews) ?><?= $planBonusLine !== '' ? ' <span class="buzz-panel__bonus">(' . e($planBonusLine) . ')</span>' : '' ?></span>
+			</li>
+			<li>
+				<span class="buzz-panel__icon"><?= icon('heart') ?></span>
+				<span class="buzz-panel__label">Wall of love</span>
+				<span class="buzz-panel__val"><?= number_format($notesCount) ?> <?= $notesCount === 1 ? 'wish' : 'wishes' ?></span>
+			</li>
+			<?php if ($giftsCount > 0): ?>
+			<li>
+				<span class="buzz-panel__icon"><?= icon('s-gift') ?></span>
+				<span class="buzz-panel__label">Gifts &amp; spraying</span>
+				<span class="buzz-panel__val"><?= number_format($giftsCount) ?> <?= $giftsCount === 1 ? 'gift' : 'gifts' ?></span>
+			</li>
+			<?php endif; ?>
+			<?php if ($photosCount > 0): ?>
+			<li>
+				<span class="buzz-panel__icon"><?= icon('s-camera') ?></span>
+				<span class="buzz-panel__label">Guest photos</span>
+				<span class="buzz-panel__val"><?= number_format($photosCount) ?> <?= $photosCount === 1 ? 'photo' : 'photos' ?></span>
+			</li>
+			<?php endif; ?>
+			<li>
+				<span class="buzz-panel__icon"><?= icon('s-crown') ?></span>
+				<span class="buzz-panel__label">Page tier</span>
+				<span class="buzz-panel__val"><?= e(Site::tier($buzzPlan)) ?></span>
+			</li>
+		</ul>
+		<?php if ((string) $w['visibility'] !== 'public'): ?>
+		<p class="buzz-panel__note">This page is private — it does not appear on the chart. Make it public to start earning.</p>
+		<?php endif; ?>
+	</div>
 	<?php if (Wedding::has($w, 'monogram')): ?>
 		<div class="monogram" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="360" stroke-dasharray="0 9"/><circle cx="50" cy="50" r="40" pathLength="360" stroke-dasharray="0 4.5" class="monogram__in"/></svg><b><?= e(mb_strtoupper(mb_substr((string) $w['partner_a'], 0, 1))) ?><span>&amp;</span><?= e(mb_strtoupper(mb_substr((string) $w['partner_b'], 0, 1))) ?></b></div>
 	<?php endif; ?>

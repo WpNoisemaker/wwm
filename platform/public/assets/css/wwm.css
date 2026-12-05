@@ -2671,3 +2671,57 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .breadcrumb a { text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
 .gap-t-sm { margin-top: 1rem; }
+
+/* ── Billboard: trending weddings ──────────────────────────────────────────── */
+.billboard { background: var(--canvas); padding: 0 0 28px; overflow: hidden; }
+.billboard__label { display: block; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 22px 0 16px; }
+.billboard__strip { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+.billboard__strip::-webkit-scrollbar { display: none; }
+.billboard__panel { position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4.4; scroll-snap-align: start; text-decoration: none; isolation: isolate; }
+.billboard__panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.billboard__bg { position: absolute; inset: 0; z-index: 0; }
+.billboard__bg img,
+.billboard__bg .fill-art { width: 100%; height: 100%; object-fit: cover; border-radius: 0; display: block; }
+.billboard__bg .fill-art { font-size: 48px; }
+.billboard__panel::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(4,6,18,.92) 0%, rgba(4,6,18,.35) 55%, rgba(4,6,18,.06) 100%); pointer-events: none; }
+.billboard__rank { position: absolute; top: -8px; left: 8px; z-index: 2; font-size: 110px; font-weight: 900; line-height: 1; letter-spacing: -.06em; color: rgba(255,255,255,.10); pointer-events: none; }
+.billboard__panel:first-child .billboard__rank { font-size: 160px; color: rgba(255,255,255,.14); }
+.billboard__info { position: absolute; bottom: 0; left: 0; right: 0; z-index: 3; padding: 10px 14px 16px; background: rgba(8,12,28,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 3px; }
+.billboard__name { font-weight: 600; font-size: 15px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.billboard__place { font-size: 12px; color: rgba(255,255,255,.60); }
+.billboard__more { text-align: center; margin-top: 18px; font-size: 13.5px; }
+@media (min-width: 760px) {
+	.billboard__strip { grid-auto-flow: unset; grid-auto-columns: unset; grid-template-columns: 1.55fr repeat(4, 1fr); padding: 0 calc(var(--gutter) * 1.5) 4px; gap: 14px; overflow: visible; max-width: 1200px; margin-inline: auto; }
+	.billboard__panel { aspect-ratio: 2 / 3.2; border-radius: 20px; }
+	.billboard__panel:first-child { aspect-ratio: 2 / 3.6; }
+	.billboard__rank { font-size: 90px; left: 10px; top: -4px; }
+	.billboard__panel:first-child .billboard__rank { font-size: 130px; }
+	.billboard__name { font-size: 14px; }
+	.billboard__info { padding: 10px 12px 14px; }
+}
+@media (min-width: 1060px) {
+	.billboard__panel { border-radius: 22px; }
+	.billboard__rank { font-size: 100px; }
+	.billboard__panel:first-child .billboard__rank { font-size: 148px; }
+	.billboard__name { font-size: 15px; }
+}
+
+/* ── Buzz panel: ranking factors on a wedding page ──────────────────────────── */
+.buzz-panel { margin: 0 var(--gutter) 20px; padding: 14px 16px 16px; border-radius: 16px; }
+.buzz-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.buzz-panel__title { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; }
+.buzz-panel__pos { font-size: 18px; font-weight: 800; color: var(--accent, #C9A24B); letter-spacing: -.02em; }
+.buzz-panel__total { font-size: 13px; color: var(--ink-2); }
+.buzz-panel__total strong { color: var(--ink); font-weight: 700; }
+.buzz-panel__factors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.buzz-panel__factors li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.buzz-panel__icon { width: 32px; height: 32px; border-radius: 8px; background: var(--btn); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.buzz-panel__icon .ico { width: 16px; height: 16px; }
+.buzz-panel__label { flex: 1; color: var(--ink-2); }
+.buzz-panel__val { font-weight: 600; color: var(--ink); text-align: right; }
+.buzz-panel__bonus { font-weight: 400; color: var(--ink-3); font-size: 12px; }
+.buzz-panel__note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 10px; }
+@media (min-width: 760px) {
+	.buzz-panel { margin: 0 auto 20px; max-width: var(--content, 760px); }
+	.buzz-panel__factors { grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
+}

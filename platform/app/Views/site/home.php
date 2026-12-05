@@ -36,19 +36,26 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			<a class="pill pill--glass" href="<?= e(App::url('/weddings')) ?>"><?= t('home.button.browse-weddings', 'Browse weddings') ?></a>
 		</div>
 	</div>
-	<?php $show = $top ?? []; if ($show): ?>
-	<p class="showcase__label">Trending now</p>
-		<div class="showcase" aria-label="The top-ranked weddings">
+	<?php $show = $top ?? []; ?>
+</section>
+<?php if ($show): ?>
+<section class="billboard" aria-label="Trending weddings">
+	<p class="billboard__label">Trending now</p>
+	<div class="billboard__strip">
 		<?php foreach ($show as $n => $w): ?>
-			<a class="card showcase__i" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
-				<span class="sq"><?= photo((string) $w['cover'], Wedding::names($w), $n < 2) ?: '<span class="fill-art" aria-hidden="true">' . initials($w) . '</span>' ?><span class="showcase__n" aria-label="Ranked <?= $n + 1 ?>"><?= $n + 1 ?></span></span>
-				<span class="card__cap"><span class="card__t"><?= e(Wedding::names($w)) ?></span><span class="card__s"><?= e(Wedding::place($w)) ?></span></span>
-			</a>
+		<a class="billboard__panel" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
+			<span class="billboard__bg"><?= photo((string) $w['cover'], Wedding::names($w), $n < 2) ?: '<span class="fill-art" aria-hidden="true">' . initials($w) . '</span>' ?></span>
+			<span class="billboard__rank" aria-hidden="true"><?= $n + 1 ?></span>
+			<span class="billboard__info">
+				<span class="billboard__name"><?= e(Wedding::names($w)) ?></span>
+				<span class="billboard__place"><?= e(Wedding::place($w)) ?></span>
+			</span>
+		</a>
 		<?php endforeach; ?>
 	</div>
-	<p class="showcase__more"><a class="linkish" href="<?= e(App::url('/weddings?sort=top')) ?>"><?= t('home.button.see-the-full-ranking', 'See the full ranking') ?></a></p>
-	<?php endif; ?>
+	<p class="billboard__more"><a class="linkish" href="<?= e(App::url('/weddings?sort=top')) ?>">See the full ranking <?= icon('arrow') ?></a></p>
 </section>
+<?php endif; ?>
 
 <section class="wrap stats reveal" aria-label="The platform today">
 	<div class="tile"><?= dots((string) $stats['weddings'], 'dotnum--md') ?><span class="k">Wedding pages</span></div>

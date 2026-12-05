@@ -212,6 +212,8 @@ final class WeddingController
             'sponsors' => Wedding::has($w, 'quiet') || !Promo::slotOn('sponsors') ? [] : Wedding::sponsors(2),
             'vendors'  => Wedding::vendors($w),
             'pass'     => self::myReply($w),
+            'rank'     => (string) $w['visibility'] === 'public' ? (Wedding::ranks()[(int) $w['id']] ?? null) : null,
+            'wviews'   => (int) $w['views'],
         ]);
     }
 
