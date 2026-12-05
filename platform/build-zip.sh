@@ -18,6 +18,8 @@ rsync -a \
 	--exclude 'node_modules' \
 	--exclude 'build-zip.sh' \
 	--exclude 'smoke.php' \
+	--exclude 'BRAND-BRIEF.md' \
+	--exclude 'brand-refs' \
 	--exclude 'config/config.php' \
 	--exclude 'public/assets/uploads/*' \
 	--exclude 'storage/drive' \

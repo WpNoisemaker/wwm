@@ -1,13 +1,13 @@
 # Brand identity brief: Top Weddings Africa
 
-Give this whole file to Claude (or a designer) and ask: **"Create the full brand identity described in this brief."**
-Everything below is fact about the business as it runs today, except where it says *open question*.
+Give this file to Claude together with the screenshots in the `brand-refs` folder, and ask: **"Create the full brand identity described in this brief, based on the design of the site in these screenshots."**
+Everything below is fact about the business as it runs today.
 
 ---
 
 ## 1. Your task
 
-Create a complete, ready-to-use brand identity for **Top Weddings Africa** (topweddings.africa). Deliver every item in section 9. Where this brief leaves something open, choose, then say what you chose and why in one line. Do not invent facts about the company (awards, numbers, founders, testimonials, partners) beyond what is written here.
+Create a complete, ready-to-use brand identity for **Top Weddings Africa** (topweddings.africa), **derived from the design of the website as it is today** (section 7 and the screenshots). The site's design is the source of truth: the brand should look like it was always the brand of this site. Codify, name and extend what is there; do not replace the palette, typeface, logo or shapes with new ones. Anything new you add (sub-brand treatments, print rules, social templates) must use only the site's existing colours, type, radii and motifs. Deliver every item in section 9. Where this brief leaves something open, choose, then say what you chose and why in one line. Do not invent facts about the company (awards, numbers, founders, testimonials, partners) beyond what is written here.
 
 ## 2. The company
 
@@ -60,21 +60,61 @@ Joyful, proud, polished, warm. Celebratory, but never loud or cheap. Premium, bu
 - Say "we" for the company. Partners are mentioned lightly, if at all.
 - Greetings in many languages are part of the brand: Barka da aure!, Ẹ kú ayẹyẹ!, Hongera kwa harusi!, Ayekoo!, Una go last o!, Halala!, Félicitations!, Nnọọ!
 
-## 7. What exists today (build on it; don't throw it away without reason)
+## 7. The design of the site (the source of truth)
 
-| Element | Current |
-|---|---|
-| Mark | An ampersand "&" in a round button, beside the wordmark |
-| Typeface | Urbanist (variable, 100–900): very light weights for display, regular for text |
-| Default theme | Night: deep slate-to-indigo gradient `#181D25 → #1E242E → #232D40 → #2A3A5E → #304476` |
-| Night ink | `#EEF1F6` primary, `#C3CAD6` secondary, `#8B94A6` muted |
-| Day theme | Misty blue-grey gradient `#677E88 → #93A5B6` with white ink |
-| Accent | `#3D7BFF` |
-| Surfaces | Frosted glass: translucent white panels, thin light borders, background blur, large rounded corners, pill buttons |
-| Free tier | Strictly black and white; this contrast is part of the plan system |
-| Motifs | Scrolling bunting of African flags (plus UK, US, Canada, Australia, Switzerland); dotted numerals for counts; ranked billboard panels |
+The site has one stylesheet with three moods. Build the identity from these exact values.
 
-**Open question:** keep the ampersand and evolve it, or propose a new mark? Show both routes. The "&" stands for the couple, *this & that*, joined together.
+### The idea behind it
+Calm, frosted, premium device UI, like a high-end control panel or smart-home app, carrying very human, joyful content. Two reference moods:
+- **Night (the default):** charcoal into royal navy, a mosaic of small rounded tiles, lighter "on" tiles, slider pills with a `||` grip, grey labels over white values, small solid white glyphs, a tick scale with one blue tick.
+- **Day:** a steel-slate sky, squircle photo tiles, one large frosted glass card glowing blue-to-cream at its foot, round translucent buttons, a solid white pill, Urbanist Light type, dot-matrix numerals.
+- **Mono:** the black-and-white version of both, used for Free wedding pages (photos are greyscaled too).
+
+### Logo as used
+An ampersand "&", drawn in a thin line, inside a round translucent button (the same button style as the account and menu buttons), with the wordmark "Top Weddings Africa" in Urbanist Light beside it. The "&" stands for the couple, joined. **Keep this mark.** Refine it (stroke weight, optical sizing, a solid version for small sizes and print), but it must remain recognisably the same "&" in the same round button.
+
+### Colour (exact tokens)
+| Token | Night (default) | Day | Mono night |
+|---|---|---|---|
+| Background | `linear-gradient(135deg, #181D25 0%, #1E242E 30%, #232D40 58%, #2A3A5E 82%, #304476 100%)` | `linear-gradient(180deg, #677E88, #7F93A0 42%, #8A9CAD 72%, #93A5B6)` | `#111111 → #2B2B2B` |
+| Solid background | `#1F2531` | `#7B8F9B` | `#191919` |
+| Ink (primary text) | `#EEF1F6` | `#FFFFFF` | `#EEF1F6` |
+| Ink 2 (secondary) | `#C3CAD6` | white 90% | — |
+| Ink 3 (labels) | `#8B94A6` | white 74% | `#8E8E8E` |
+| Glass panel | white 4.5% | white 13% | — |
+| Glass border | white 10% | white 30% | — |
+| Tile / tile "on" | white 3.5% / 14% | white 10% / 27% | — |
+| Pill (main button) | `#EEF1F6` with ink `#1A2030` | `#FFFFFF` with ink `#34424E` | `#F2F2F2` / `#111111` |
+| Accent (one blue tick, never large areas) | `#3D7BFF` | `#3D7BFF` | white |
+| Glow under the big card | blue `rgba(61,123,255,.34)` + lavender `rgba(140,160,220,.16)` | blue `rgba(98,166,240,.95)` + cream `rgba(244,228,186,.9)` | white |
+| "Sky" gradient (photo and hero fills) | `#2C4170 → #5B5C6C` | `#6EAAE6 → #9DC0DD → #C6D2CC → #E3DABF` | greys |
+
+Couple colour swatches on Pro pages: `#6EAAE6`, `#E3DABF`, `#7B2D43`, `#C9A24B` (gold, also used for High Society).
+
+### Type
+- **Urbanist** only (variable, 100–900), self-hosted. The naira sign ₦ and the Yoruba letters Ẹ and Ọ have been drawn from Urbanist's own letters to match.
+- Headings: **weight 300 (Light)**, very large on hero (about 64px on phone), letter-spacing −0.012em, line-height 1.12. Display moments use weight 200.
+- Body: 400, 15px, line-height 1.45. Eyebrows and labels: 12px in Ink 3, slightly tracked.
+- Weight 500–700 only for small numbers and ranks.
+- **Dot-matrix numerals** (custom SVG digits made of dots) for counts, prices and Buzz Chart ranks.
+
+### Shape
+- Round icon buttons (50%). Pill buttons and fields (999px).
+- The big glass card has a 44px radius; photo cards 36px; small mosaic tiles 13px with a 5px gap. Other panels 16–26px.
+- Photo tiles use a **squircle** (superellipse) mask.
+- Glass: translucent white fill, thin light border, `backdrop-filter: blur(10px)`, soft, long, low shadow (`0 30px 60px -30px rgba(0,0,0,.6)` at night).
+- Icons: thin outline, 1.4px stroke, round caps and joins, 18px; small solid white glyphs where something is "on".
+- Motion: gentle ease `cubic-bezier(.2,.8,.2,1)`; numbers pop in softly.
+
+### Motifs
+- Bunting of African flags (plus UK, US, Canada, Australia, Switzerland) scrolling right to left under the header.
+- Greetings that change in the hero ("Barka da aure!", "Ẹ kú ayẹyẹ!" and more).
+- Buzz Chart: big bold rank numbers, #1 largest, shown like billboards.
+- A floating glass bottom bar on phones with a solid white round "+" in the middle.
+- One solid white pill for the main action and translucent pills for everything else.
+
+### Screenshots
+The `brand-refs` folder has phone and desktop shots of the homepage, pricing, the Buzz Chart, a Premium wedding page and a Free (black-and-white) wedding page. Match them.
 
 ## 8. Constraints
 
@@ -82,19 +122,21 @@ Joyful, proud, polished, warm. Celebratory, but never loud or cheap. Premium, bu
 - It must read well on the dark night gradient (the main case) and on white (emails, invoices, print).
 - Colours must pass WCAG AA for text on their intended backgrounds. State the contrast ratios.
 - It must carry the naira sign (₦) correctly in the chosen typeface.
+- No new brand colours. The core palette is the night gradient, the inks, white glass and the single blue accent. Gold `#C9A24B` is reserved for High Society.
+- No new typeface. Urbanist only.
 - It sits beside couples' own wedding colours without clashing. The brand frames a couple's page; it never dominates it.
 - Fonts must be free for web use (Google Fonts or open licence).
 
 ## 9. Deliverables
 
 1. **Strategy page:** positioning, promise, personality, three to five brand values.
-2. **Logo system:** primary lockup, mark alone, wordmark alone, horizontal and stacked; light and dark versions; clear space and minimum sizes; misuse examples. Supply SVG code.
-3. **Colour system:** core palette with HEX, RGB and contrast ratios; night and day themes; one accent; semantic colours (success, warning, error); a rule for the Free tier's black and white.
+2. **Logo system** (a refinement of the existing "&" in the round button, not a new mark): primary lockup, mark alone, wordmark alone, horizontal and stacked; light and dark versions; clear space and minimum sizes; misuse examples. Supply SVG code.
+3. **Colour system:** core palette with HEX, RGB and contrast ratios; night, day and mono themes exactly as tokenised above (you may add tints, but never replace them); the one blue accent; semantic colours (success, warning, error); a rule for the Free tier's black and white.
 4. **Type system:** display, heading and body styles with sizes, weights and line heights for phone and desktop; numeral style for ranks and prices.
 5. **Graphic language:** glass surfaces, corner radii, the billboard rank style, bunting, photography direction (real African couples, natural light, joy, no stock clichés), iconography style.
 6. **Voice guide:** do and don't pairs, with ten sample lines (hero, button, empty state, error, email subject, WhatsApp share text).
 7. **Applications** (mocked up): homepage hero, a wedding page header, the Buzz Chart billboard, a WhatsApp link preview (1200×630), an Instagram post and story, a branded email header, an invoice header, a High Society monogram example, and a sub-brand treatment for Counselling, Love Shop and Services.
-8. **Design tokens:** one block of CSS custom properties (`--bg`, `--ink`, `--ink-2`, `--ink-3`, `--accent`, `--glass`, `--glass-line`, radii, type scale) that can replace the `:root` block in the site's stylesheet.
+8. **Design tokens:** one block of CSS custom properties (`--bg`, `--ink`, `--ink-2`, `--ink-3`, `--accent`, `--glass`, `--glass-line`, radii, type scale) matching the site's existing token names, so the site can adopt it with no visual break.
 9. **One-page summary** a printer or freelancer could work from.
 
 Present it as a single, well-structured document, with the SVGs and the token block in code blocks so they can be copied straight into the site.
