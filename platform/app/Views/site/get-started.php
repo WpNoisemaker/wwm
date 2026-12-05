@@ -39,7 +39,7 @@ if (Auth::check()) {
 			</ul>
 			<?php if (!$isFree): ?>
 			<div class="gs-price-box glass glass--plain">
-				<p class="gs-price"><?= Fx::show($price, $currency) ?> <span>one-time, per wedding</span></p>
+				<p class="gs-price"><?= $price === null ? 'Custom quote' : Fx::show($price, $currency) ?> <span><?= $price === null ? 'priced for your wedding' : 'one-time, per wedding' ?></span></p>
 				<p class="gs-price-note">Pay by bank transfer after creating your page. No recurring charges.</p>
 			</div>
 			<?php endif; ?>

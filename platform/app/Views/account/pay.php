@@ -5,11 +5,11 @@
  * @var string $plan  'pro' | 'premium' | 'society'
  */
 $labels = ['pro' => 'Pro', 'premium' => 'Premium', 'society' => 'High Society'];
-$prices = ['pro' => (int) Site::setting('pro_price', '198000'), 'premium' => (int) Site::setting('premium_price', '448000'), 'society' => 250000];
+$prices = ['pro' => (int) Site::setting('pro_price', '198000'), 'premium' => (int) Site::setting('premium_price', '448000')];
 $label = $labels[$plan] ?? ucfirst($plan);
 $price = $prices[$plan] ?? 0;
 $currency = Fx::pick();
-$displayPrice = Fx::show($price, $currency);
+$displayPrice = $plan === 'society' ? 'Custom quote' : Fx::show($price, $currency);
 $bank    = Site::setting('payment_bank',    'First Bank of Nigeria');
 $acctNum = Site::setting('payment_account', '3012345678');
 $acctName = Site::setting('payment_name',  'Top Weddings Africa and More Ltd');

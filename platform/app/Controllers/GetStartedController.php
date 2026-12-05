@@ -18,7 +18,7 @@ final class GetStartedController
 
     private const PRICES = [
         'free'    => 0,
-        'society' => 250000,
+        'society' => 0,
     ];
 
     private static function priceOf(string $plan): int
@@ -126,7 +126,7 @@ final class GetStartedController
             'title'    => 'Get started with the ' . self::LABELS[$plan] . ' plan',
             'plan'     => $plan,
             'label'    => self::LABELS[$plan],
-            'price'    => self::priceOf($plan),
+            'price'    => $plan === 'society' ? null : self::priceOf($plan),
             'features' => self::FEATURES[$plan],
             'steps'    => self::STEPS[$plan],
         ]);
