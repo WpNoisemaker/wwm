@@ -70,6 +70,28 @@ Calm, frosted, premium device UI, like a high-end control panel or smart-home ap
 - **Day:** a steel-slate sky, squircle photo tiles, one large frosted glass card glowing blue-to-cream at its foot, round translucent buttons, a solid white pill, Urbanist Light type, dot-matrix numerals.
 - **Mono:** the black-and-white version of both, used for Free wedding pages (photos are greyscaled too).
 
+### Dark mode and light mode
+The site has both, and the brand must be designed for both with equal care.
+- **Dark mode ("night")** is the default for every visitor. Its colours are charcoal into royal navy.
+- **Light mode ("day")** is one tap away (the moon/sun button in the header) and is remembered per visitor. It is a misty steel-blue sky with white type, white glass and a solid white pill. It is not a white page.
+- Both modes share the same layout, type, shapes, logo and accent. Only the colour tokens change.
+- Every deliverable must be shown in **both** modes side by side: logo lockups, colour system, type specimens, the Buzz Chart billboard, wedding page header, social templates and email. Give each mode its own complete token set.
+- Where a mode-independent version is needed (print, invoices, email bodies on white, app icon), define it explicitly, and say which mode it derives from.
+- The `theme-color` browser bar colour changes with the mode; give a value for each.
+
+**Contrast, measured on the current tokens (WCAG):**
+| Pair | Ratio | Status |
+|---|---|---|
+| Night ink `#EEF1F6` on darkest/lightest bg | 14.9 / 8.4 | Pass |
+| Night ink 2 `#C3CAD6` | 10.3 / 5.8 | Pass |
+| Night ink 3 `#8B94A6` (labels) | 5.6 / 3.1 | Fails at the navy end for small text |
+| Pill text on pill (both modes) | 10.3 / 14.3 | Pass |
+| Accent `#3D7BFF` on night bg | 4.0 | Large text and icons only |
+| Day white text on day bg, top to bottom | 4.3 → 2.5 | **Fails for body text on the lower, paler part** |
+| Accent `#3D7BFF` on day bg | 1.1 | **Fails; invisible as text** |
+
+Light mode needs work. Fix these within the existing palette: deepen the day sky's lower stops a little (keep the same steel-blue hue and the white type), put body text on a glass panel where needed, or define a day-mode accent that keeps the same blue family. Keep the look in the screenshots. Report the new ratios.
+
 ### Logo as used
 An ampersand "&", drawn in a thin line, inside a round translucent button (the same button style as the account and menu buttons), with the wordmark "Top Weddings Africa" in Urbanist Light beside it. The "&" stands for the couple, joined. **Keep this mark.** Refine it (stroke weight, optical sizing, a solid version for small sizes and print), but it must remain recognisably the same "&" in the same round button.
 
@@ -114,12 +136,12 @@ Couple colour swatches on Pro pages: `#6EAAE6`, `#E3DABF`, `#7B2D43`, `#C9A24B` 
 - One solid white pill for the main action and translucent pills for everything else.
 
 ### Screenshots
-The `brand-refs` folder has phone and desktop shots of the homepage, pricing, the Buzz Chart, a Premium wedding page and a Free (black-and-white) wedding page. Match them.
+The `brand-refs` folder has phone and desktop shots in **dark mode (`dark-…`) and light mode (`light-…`)** of the homepage, pricing, the Buzz Chart, a Premium wedding page and a Free (black-and-white) wedding page. Match them.
 
 ## 8. Constraints
 
 - It must work at 16px (favicon) and as a phone home-screen icon (maskable PNG, safe zone).
-- It must read well on the dark night gradient (the main case) and on white (emails, invoices, print).
+- It must read well in dark mode, in light mode, and on plain white (emails, invoices, print).
 - Colours must pass WCAG AA for text on their intended backgrounds. State the contrast ratios.
 - It must carry the naira sign (₦) correctly in the chosen typeface.
 - No new brand colours. The core palette is the night gradient, the inks, white glass and the single blue accent. Gold `#C9A24B` is reserved for High Society.
