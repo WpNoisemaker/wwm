@@ -61,6 +61,64 @@ final class HqController
         ]);
     }
 
+    /**
+     * The owner changes someone's sign-in: name, email and a new password. Only the owner, never staff,
+     * because a password reset is a way into someone's account. Leaving the password blank keeps it.
+     * Their other signed-in devices are signed out when the password changes.
+     */
+    public function person(string $id): void
+    {
+        $this->gate('people');
+        if (!Auth::is('owner')) {
+            http_response_code(403);
+            View::render('errors/403', ['title' => 'Not for you']);
+            exit;
+        }
+        $u = Db::one('SELECT * FROM users WHERE id = ?', [(int) $id]);
+        if (!$u) {
+            http_response_code(404);
+            View::render('errors/404', ['title' => 'Not found']);
+            exit;
+        }
+        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            Guard::must();
+            $name  = trim((string) ($_POST['name'] ?? ''));
+            $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+            $pw    = (string) ($_POST['pw'] ?? '');
+            $err   = '';
+            if (Guard::tooMany('hq-person', 20, 15)) {
+                $err = 'That is a lot of changes at once. Wait a few minutes and try again.';
+            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
+                $err = 'That does not look like an email address.';
+            } elseif ($pw !== '' && strlen($pw) < 10) {
+                $err = 'A new password needs at least 10 characters.';
+            } elseif (Db::one('SELECT id FROM users WHERE email = ? AND id <> ?', [$email, (int) $u['id']])) {
+                $err = 'Another account already uses that email.';
+            }
+            if ($err !== '') {
+                Guard::flash('bad', $err);
+            } else {
+                Db::run('UPDATE users SET name = ?, email = ? WHERE id = ?', [mb_substr($name, 0, 120), $email, (int) $u['id']]);
+                $msg = 'Saved.';
+                if ($pw !== '') {
+                    Db::run('UPDATE users SET pass = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), (int) $u['id']]);
+                    if ((int) $u['id'] !== (int) Auth::id()) {
+                        Db::run('DELETE FROM sessions WHERE user_id = ?', [(int) $u['id']]);
+                    }
+                    $msg = 'Saved. The new password works straight away.';
+                }
+                Guard::flash('ok', $msg);
+            }
+            header('Location: ' . App::url('/hq/people/' . (int) $u['id']));
+            exit;
+        }
+        $this->show('person', [
+            'title' => 'Edit sign-in',
+            'u'     => $u,
+            'weds'  => Db::all('SELECT id, slug FROM weddings WHERE owner_id = ? ORDER BY id', [(int) $u['id']]),
+        ]);
+    }
+
     public function money(): void
     {
         $this->gate('money');

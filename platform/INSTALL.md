@@ -272,6 +272,7 @@ email, so edit its address in the database or ask the person to make a fresh acc
 
 Sign in at `/sign-in`, then:
 
+- **HQ → People** — tap anyone to change their sign-in email or set a new password (owner only). Use it for a couple who is locked out or has a new email. Leave the password blank to keep the old one.
 - **HQ → Settings** — plan prices and the gift service fee
 - **HQ → Staff** — add staff by email and tick what each can do (weddings, people, money, blog, site
   text & images, marketplace, settings). Change it any time. They get a link to set their own password.

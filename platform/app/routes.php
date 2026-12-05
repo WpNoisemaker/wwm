@@ -132,6 +132,7 @@ $r->any('/account/settings',    [AccountController::class, 'settings']);
 $r->get('/hq',                  [HqController::class, 'index']);
 $r->get('/hq/weddings',         [HqController::class, 'weddings']);
 $r->get('/hq/people',           [HqController::class, 'people']);
+$r->any('/hq/people/{id:\d+}',  [HqController::class, 'person']);       // owner: change someone's sign-in email and password
 $r->get('/hq/money',            [HqController::class, 'money']);
 $r->any('/hq/settings',         [HqController::class, 'settings']);
 $r->any('/hq/menus',            [HqController::class, 'menus']);
