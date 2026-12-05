@@ -41,9 +41,13 @@ $r->get('/counselling/{slug:[a-z-]+}', [CounsellingController::class, 'show']);
 $r->post('/counselling/{slug:[a-z-]+}/book', [CounsellingController::class, 'book']);
 $r->get('/my/counsellor',       [CounsellingController::class, 'dashboard']);
 $r->get('/about/team',          [PageController::class, 'team']);
-$r->get('/market',              static fn() => (header('Location: ' . App::url('/services'), true, 301), exit()));
-$r->get('/market/{slug}',       static fn(string $s) => (header('Location: ' . App::url('/services'), true, 301), exit()));
-$r->any('/sell',                static fn() => (header('Location: ' . App::url('/services'), true, 301), exit()));
+$toServices = static function (): void {
+    header('Location: ' . App::url('/services'), true, 301);
+    exit;
+};
+$r->get('/market',              $toServices);
+$r->get('/market/{slug}',       $toServices);
+$r->any('/sell',                $toServices);
 $r->post('/vendors/{slug}/message', [VendorController::class, 'message']);
 $r->post('/vendors/{slug}/review',  [VendorController::class, 'review']);
 $r->post('/vendors/{slug}/report',  [VendorController::class, 'report']);
