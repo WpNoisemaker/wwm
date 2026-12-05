@@ -209,10 +209,29 @@ final class AccountController
                 'city' => trim((string) ($_POST['city'] ?? '')), 'country' => 'Nigeria',
                 'plan' => 'free', 'visibility' => 'private', 'currency' => 'NGN', 'template' => 'classic',
             ]);
+            $plan = (string) ($_SESSION['intended_plan'] ?? '');
+            unset($_SESSION['intended_plan']);
+            if (in_array($plan, ['pro', 'premium', 'society'], true)) {
+                Guard::flash('ok', 'Your page is ready. Complete your payment to activate the ' . ucfirst($plan === 'society' ? 'High Society' : $plan) . ' plan.');
+                self::go('/account/pay/' . $plan);
+            }
             Guard::flash('ok', 'Your page is ready. Now fill it in.');
             self::go('/account/page');
         }
         $this->show('new', ['title' => 'Make your wedding page']);
+    }
+
+    /* ----------------------------------------------------------------------- Payment ------ */
+
+    public function pay(string $plan): void
+    {
+        Auth::wall();
+        $allowed = ['pro', 'premium', 'society'];
+        if (!in_array($plan, $allowed, true)) {
+            header('Location: ' . App::url('/pricing'));
+            exit;
+        }
+        $this->show('pay', ['title' => 'Complete your payment', 'plan' => $plan]);
     }
 
     /* ------------------------------------------------------------------------- The page ------ */

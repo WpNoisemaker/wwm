@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1'];
 
     public static function run(): void
     {
@@ -39,6 +39,7 @@ final class Upgrade
                     'talk-threads-1'       => Db::val("SHOW COLUMNS FROM talk_replies LIKE 'parent_id'") ?: Db::run('ALTER TABLE talk_replies ADD COLUMN parent_id INT UNSIGNED NULL AFTER talk_id'),
                     'site-team-1'          => self::siteTeam(),
                     'counsellors-1'        => self::counsellors(),
+                    'shop-1'               => self::shop(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -235,6 +236,55 @@ final class Upgrade
                 }
                 Db::insert('counsellors', ['user_id' => $uid, 'name' => $name, 'slug' => $slug, 'type' => $type,
                     'title' => $title, 'rate' => $rate, 'currency' => 'NGN', 'bio' => $bio, 'specialisms' => $specs]);
+            }
+        }
+    }
+
+    private static function shop(): void
+    {
+        Db::run("CREATE TABLE IF NOT EXISTS shop_products (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            name VARCHAR(200) NOT NULL,
+            slug VARCHAR(200) NOT NULL,
+            category VARCHAR(100) NOT NULL DEFAULT '',
+            description TEXT NOT NULL DEFAULT '',
+            detail TEXT NOT NULL DEFAULT '',
+            price INT UNSIGNED NOT NULL DEFAULT 0,
+            currency CHAR(3) NOT NULL DEFAULT 'NGN',
+            photo VARCHAR(255) NOT NULL DEFAULT '',
+            badge VARCHAR(50) NOT NULL DEFAULT '',
+            sort_order SMALLINT NOT NULL DEFAULT 0,
+            active TINYINT(1) NOT NULL DEFAULT 1,
+            whatsapp_text VARCHAR(500) NOT NULL DEFAULT '',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY uq_slug (slug),
+            KEY ix_sort (sort_order, active)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        if (!Db::val("SELECT COUNT(*) FROM shop_products")) {
+            foreach ([
+                ['Digital Video Frame', 'digital-video-frame', 'Memories', 45000, 'Best seller',
+                 'A smart digital frame that plays your wedding highlight video and cycles through photos of your day, beautifully framed for your living room.',
+                 'Pre-loaded with your wedding content from your page. Supports 10-inch and 15-inch sizes. Wireless setup, automatic updates and portrait or landscape orientation. Delivered within 7 working days in Nigeria.',
+                 'Hi, I\'d like to order the Digital Video Frame for my wedding.', 0],
+                ['Personalised Vow Book', 'personalised-vow-book', 'Keepsakes', 12500, '',
+                 'A hardcover book with your wedding vows printed inside, alongside photos from your wedding page and space for personal notes.',
+                 'Printed on 120gsm cream paper, gold-foil title on the cover. Available in A5 and A4. Personalised with your names and wedding date. Shipped within 5 working days.',
+                 'Hi, I\'d like to order a Personalised Vow Book.', 1],
+                ['Custom Couple Portrait', 'custom-couple-portrait', 'Art', 18000, '',
+                 'A digital illustration of you and your partner as a couple, delivered as a high-resolution print file you can frame or print at any size.',
+                 'Drawn by hand in a warm illustrative style. Delivered as a 300dpi PNG within 5 working days. Send us two clear photos and we do the rest.',
+                 'Hi, I\'d like to commission a Custom Couple Portrait.', 2],
+                ['Wedding Memory Box', 'wedding-memory-box', 'Keepsakes', 25000, 'New',
+                 'A keepsake box containing printed cards with messages from your guests, plus a USB drive with all the photos and voice notes from your wedding page.',
+                 'Handcrafted wooden box engraved with your names and wedding date. Guest message cards printed on 350gsm card stock. Includes a USB drive with photos, voice notes and a copy of your wedding page. Delivered within 10 working days.',
+                 'Hi, I\'d like to order a Wedding Memory Box.', 3],
+            ] as [$name, $slug, $cat, $price, $badge, $desc, $detail, $wa, $ord]) {
+                Db::insert('shop_products', [
+                    'name' => $name, 'slug' => $slug, 'category' => $cat, 'price' => $price,
+                    'badge' => $badge, 'description' => $desc, 'detail' => $detail,
+                    'whatsapp_text' => $wa, 'sort_order' => $ord,
+                ]);
             }
         }
     }

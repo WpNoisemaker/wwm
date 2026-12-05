@@ -1001,6 +1001,85 @@ final class HqController
         exit;
     }
 
+    /* ------------------------------------------------------------------ shop */
+
+    public function shopProducts(): void
+    {
+        $this->gate('settings');
+        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+            Guard::must();
+            $name = mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 200);
+            if ($name === '') {
+                Guard::flash('bad', 'A product name is required.');
+                header('Location: ' . App::url('/hq/shop'));
+                exit;
+            }
+            $slug = ShopProduct::makeSlug($name);
+            $row = [
+                'name'          => $name,
+                'slug'          => $slug,
+                'category'      => mb_substr(trim((string) ($_POST['category'] ?? '')), 0, 100),
+                'description'   => mb_substr(trim((string) ($_POST['description'] ?? '')), 0, 1000),
+                'detail'        => mb_substr(trim((string) ($_POST['detail'] ?? '')), 0, 3000),
+                'price'         => max(0, (int) str_replace(',', '', (string) ($_POST['price'] ?? '0'))),
+                'badge'         => mb_substr(trim((string) ($_POST['badge'] ?? '')), 0, 50),
+                'sort_order'    => (int) ($_POST['sort_order'] ?? 0),
+                'active'        => isset($_POST['active']) ? 1 : 0,
+                'whatsapp_text' => mb_substr(trim((string) ($_POST['whatsapp_text'] ?? '')), 0, 500),
+            ];
+            if (!empty($_FILES['photo']['name'])) {
+                $img = Images::store($_FILES['photo'], 'shop');
+                if ($img) { $row['photo'] = $img; }
+            }
+            $id = ShopProduct::save($row);
+            Guard::flash('ok', $name . ' has been added to the Love Shop.');
+            header('Location: ' . App::url('/hq/shop#p' . $id));
+            exit;
+        }
+        $this->show('shop', ['title' => 'Love Shop', 'rows' => ShopProduct::all()]);
+    }
+
+    public function shopProduct(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $p = ShopProduct::one((int) $id);
+        if (!$p) {
+            header('Location: ' . App::url('/hq/shop'));
+            exit;
+        }
+        $do = (string) ($_POST['do'] ?? '');
+        if ($do === 'delete') {
+            ShopProduct::delete((int) $id);
+            Guard::flash('ok', $p['name'] . ' has been removed from the shop.');
+            header('Location: ' . App::url('/hq/shop'));
+            exit;
+        }
+        $newName = mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 200) ?: $p['name'];
+        $rawSlug = mb_substr(trim((string) ($_POST['slug'] ?? '')), 0, 200);
+        $slug = $rawSlug !== '' ? $rawSlug : $p['slug'];
+        $row = [
+            'name'          => $newName,
+            'slug'          => $slug,
+            'category'      => mb_substr(trim((string) ($_POST['category'] ?? '')), 0, 100),
+            'description'   => mb_substr(trim((string) ($_POST['description'] ?? '')), 0, 1000),
+            'detail'        => mb_substr(trim((string) ($_POST['detail'] ?? '')), 0, 3000),
+            'price'         => max(0, (int) str_replace(',', '', (string) ($_POST['price'] ?? $p['price']))),
+            'badge'         => mb_substr(trim((string) ($_POST['badge'] ?? '')), 0, 50),
+            'sort_order'    => (int) ($_POST['sort_order'] ?? $p['sort_order']),
+            'active'        => isset($_POST['active']) ? 1 : 0,
+            'whatsapp_text' => mb_substr(trim((string) ($_POST['whatsapp_text'] ?? '')), 0, 500),
+        ];
+        if (!empty($_FILES['photo']['name'])) {
+            $img = Images::store($_FILES['photo'], 'shop');
+            if ($img) { $row['photo'] = $img; }
+        }
+        ShopProduct::save($row, (int) $id);
+        Guard::flash('ok', 'Saved.');
+        header('Location: ' . App::url('/hq/shop#p' . (int) $id));
+        exit;
+    }
+
     private static function json(array $d, int $code = 200): never
     {
         http_response_code($code);
