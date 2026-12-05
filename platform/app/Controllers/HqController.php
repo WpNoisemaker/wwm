@@ -882,6 +882,125 @@ final class HqController
         exit;
     }
 
+    /* ------------------------------------------------------------------ team page */
+
+    public function team(): void
+    {
+        $this->gate('settings');
+        $this->show('team', ['title' => 'Team page', 'rows' => SiteTeam::all()]);
+    }
+
+    public function teamNew(): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $name = mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 160);
+        if ($name === '') {
+            Guard::flash('bad', 'A name is required.');
+            header('Location: ' . App::url('/hq/team'));
+            exit;
+        }
+        SiteTeam::save([
+            'name'       => $name,
+            'title'      => mb_substr(trim((string) ($_POST['title'] ?? '')), 0, 160),
+            'bio'        => mb_substr(trim((string) ($_POST['bio'] ?? '')), 0, 1000),
+            'sort_order' => (int) ($_POST['sort_order'] ?? 0),
+            'active'     => isset($_POST['active']) ? 1 : 0,
+        ]);
+        Guard::flash('ok', $name . ' has been added to the team page.');
+        header('Location: ' . App::url('/hq/team'));
+        exit;
+    }
+
+    public function teamEdit(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $m = SiteTeam::one((int) $id);
+        if (!$m) {
+            header('Location: ' . App::url('/hq/team'));
+            exit;
+        }
+        if (($_POST['do'] ?? '') === 'delete') {
+            SiteTeam::delete((int) $id);
+            Guard::flash('ok', $m['name'] . ' has been removed from the team page.');
+            header('Location: ' . App::url('/hq/team'));
+            exit;
+        }
+        SiteTeam::save([
+            'name'       => mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 160) ?: $m['name'],
+            'title'      => mb_substr(trim((string) ($_POST['title'] ?? '')), 0, 160),
+            'bio'        => mb_substr(trim((string) ($_POST['bio'] ?? '')), 0, 1000),
+            'sort_order' => (int) ($_POST['sort_order'] ?? 0),
+            'active'     => isset($_POST['active']) ? 1 : 0,
+        ], (int) $id);
+        Guard::flash('ok', 'Saved.');
+        header('Location: ' . App::url('/hq/team#m' . (int) $id));
+        exit;
+    }
+
+    public function teamPhoto(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $m = SiteTeam::one((int) $id);
+        if (!$m || empty($_FILES['photo']['name'])) {
+            Guard::flash('bad', 'No photo was sent.');
+            header('Location: ' . App::url('/hq/team'));
+            exit;
+        }
+        $dir = App::root() . '/storage/team';
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $img = Images::open($_FILES['photo']);
+        if (!$img) {
+            Guard::flash('bad', 'That image could not be used. Try a JPEG or PNG under 12 MB.');
+            header('Location: ' . App::url('/hq/team#m' . (int) $id));
+            exit;
+        }
+        $path = $img->storeAt($_FILES['photo'], $dir);
+        if (!$path) {
+            Guard::flash('bad', 'The image could not be saved.');
+            header('Location: ' . App::url('/hq/team#m' . (int) $id));
+            exit;
+        }
+        SiteTeam::save(['photo' => 'team/' . basename((string) $path)], (int) $id);
+        Guard::flash('ok', 'Photo updated.');
+        header('Location: ' . App::url('/hq/team#m' . (int) $id));
+        exit;
+    }
+
+    /* ------------------------------------------------------------------ counsellors */
+
+    public function counsellors(): void
+    {
+        $this->gate('settings');
+        $this->show('counsellors', ['title' => 'Counsellors & therapists', 'rows' => Counsellor::all()]);
+    }
+
+    public function counsellorEdit(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $c = Db::one('SELECT * FROM counsellors WHERE id = ?', [(int) $id]);
+        if (!$c) {
+            header('Location: ' . App::url('/hq/counsellors'));
+            exit;
+        }
+        Db::update('counsellors', [
+            'name'        => mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 160) ?: $c['name'],
+            'title'       => mb_substr(trim((string) ($_POST['title'] ?? '')), 0, 160),
+            'bio'         => mb_substr(trim((string) ($_POST['bio'] ?? '')), 0, 2000),
+            'rate'        => max(0, (int) str_replace(',', '', (string) ($_POST['rate'] ?? '0'))),
+            'specialisms' => mb_substr(trim((string) ($_POST['specialisms'] ?? '')), 0, 255),
+            'available'   => isset($_POST['available']) ? 1 : 0,
+        ], 'id = ?', [$c['id']]);
+        Guard::flash('ok', 'Saved.');
+        header('Location: ' . App::url('/hq/counsellors#c' . (int) $id));
+        exit;
+    }
+
     private static function json(array $d, int $code = 200): never
     {
         http_response_code($code);

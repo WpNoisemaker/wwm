@@ -18,6 +18,16 @@ final class PageController
         ]);
     }
 
+    public function team(): void
+    {
+        View::render('site/team', [
+            'title'    => 'Our team',
+            'tab'      => 'about',
+            'appTitle' => 'Our team',
+            'rows'     => SiteTeam::active(),
+        ]);
+    }
+
     public function about(): void   { $this->simple('about',   'About us'); }
     public function help(): void    { $this->simple('help',    'Help'); }
     public function terms(): void      { $this->simple('terms',   'Terms & conditions'); }

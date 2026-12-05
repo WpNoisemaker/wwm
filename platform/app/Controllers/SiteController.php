@@ -7,7 +7,7 @@ final class SiteController
     public function home(): void
     {
         $data = Site::home();
-        $shown = array_map(static fn ($w) => (int) $w['id'], array_merge($data['top'], $data['trending']));
+        $shown = array_map(static fn ($w) => (int) $w['id'], $data['top']);
         View::render('site/home', $data + [
             'title'    => 'Wedding Websites & More: wedding websites for African couples',
             'desc'     => 'Wedding websites for African couples: invitation, RSVP, gifts and livestream on one link. Vendors, a marketplace and the Anonymous Community.',
@@ -150,7 +150,7 @@ final class SiteController
         $add = static function (string $path, ?string $mod = null, string $freq = 'weekly') use (&$urls): void {
             $urls[] = [App::url($path), $mod, $freq];
         };
-        foreach (['/', '/weddings', '/rankings', '/vendors', '/market', '/sell', '/community', '/blog', '/pricing', '/about', '/help',
+        foreach (['/', '/weddings', '/rankings', '/vendors', '/services', '/counselling', '/community', '/blog', '/pricing', '/about', '/help',
                   '/terms', '/privacy', '/refunds', '/community-guidelines', '/cookies'] as $pth) {
             $add($pth, null, in_array($pth, ['/', '/weddings', '/rankings', '/community', '/blog'], true) ? 'daily' : 'monthly');
         }
@@ -168,9 +168,6 @@ final class SiteController
         }
         foreach (Db::all('SELECT slug, created_at FROM vendors ORDER BY id') as $r) {
             $add('/vendors/' . $r['slug'], (string) $r['created_at'], 'monthly');
-        }
-        foreach (Db::all("SELECT slug, created_at FROM listings WHERE status = 'live' ORDER BY id") as $r) {
-            $add('/market/' . $r['slug'], (string) $r['created_at'], 'monthly');
         }
         foreach (Db::all("SELECT slug, COALESCE(updated_at, published_at) m FROM posts WHERE status = 'live' AND (published_at IS NULL OR published_at <= NOW()) ORDER BY id") as $r) {
             $add('/blog/' . $r['slug'], $r['m'] ? (string) $r['m'] : null, 'monthly');

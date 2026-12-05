@@ -2552,3 +2552,59 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .menu-row__off { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
 .menu-group { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 8px; align-items: end; }
 @media (max-width: 699px) { .menu-row, .menu-row--plain { grid-template-columns: 60px minmax(0, 1fr); } .menu-row > :nth-child(n + 3) { grid-column: 2; } }
+
+/* ---- Services page --------------------------------------------------- */
+.service-list { list-style: none; padding: 0; margin: 0; }
+.service-list li { display: flex; gap: .5rem; align-items: flex-start; padding: .4rem 0; }
+.service-list li svg { flex-shrink: 0; margin-top: .1rem; }
+.sec-side { padding: 1.5rem 2rem; }
+.split--rev { flex-direction: row-reverse; }
+
+/* ---- Partner reel ---------------------------------------------------- */
+.partners-sec { overflow: hidden; }
+.partner-reel { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.partner-pill { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1.25rem 2rem; min-width: 160px; text-align: center; }
+.partner-pill__name { font-weight: 700; font-size: 1.1rem; }
+.partner-pill__desc { font-size: .85rem; opacity: .7; }
+
+/* ---- Team grid ------------------------------------------------------- */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+.team-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1rem; gap: .5rem; }
+.team-card__photo { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; }
+.team-card__photo img, .team-card__photo picture { width: 100%; height: 100%; object-fit: cover; }
+.team-card__photo--init { width: 100px; height: 100px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: #fff; }
+.team-card__name { font-weight: 700; font-size: 1rem; margin: 0; }
+.team-card__title { font-size: .85rem; opacity: .7; margin: 0; }
+.team-card__bio { font-size: .85rem; opacity: .8; margin: 0; text-align: center; }
+
+/* ---- Counselling cards ----------------------------------------------- */
+.counsel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+.counsel-card { display: flex; flex-direction: column; gap: 0; text-decoration: none; color: inherit; transition: transform .15s; }
+.counsel-card:hover { transform: translateY(-2px); }
+.counsel-card__photo { width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: .75rem .75rem 0 0; }
+.counsel-card__photo img, .counsel-card__photo picture { width: 100%; height: 100%; object-fit: cover; }
+.counsel-card__photo--init { width: 100%; aspect-ratio: 1; border-radius: .75rem .75rem 0 0; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 700; color: #fff; }
+.counsel-card__photo--lg { width: 160px; height: 160px; border-radius: 50%; margin: 0 auto; }
+.counsel-card__body { padding: 1rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.counsel-card__name { font-weight: 700; font-size: 1rem; margin: 0; }
+.counsel-card__title { font-size: .85rem; opacity: .7; margin: 0; }
+.counsel-card__type { margin-bottom: .5rem; }
+.counsel-card__rate { font-weight: 600; color: var(--accent); font-size: .9rem; margin: auto 0 0; }
+.counsel-specialisms { font-size: .8rem; opacity: .65; margin: 0; }
+
+/* ---- Counsellor profile ---------------------------------------------- */
+.counsel-profile { display: flex; gap: 2rem; padding: 2rem; align-items: flex-start; }
+.counsel-profile__photo { flex-shrink: 0; width: 180px; }
+.counsel-profile__photo img, .counsel-profile__photo picture { width: 100%; border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.counsel-profile__body { flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+@media (max-width: 600px) {
+  .counsel-profile { flex-direction: column; align-items: center; text-align: center; }
+  .counsel-profile__photo { width: 120px; }
+}
+
+/* ---- Showcase label -------------------------------------------------- */
+.showcase__label { text-align: center; font-weight: 700; font-size: 1.1rem; letter-spacing: .03em; text-transform: uppercase; opacity: .7; margin: 0 0 .5rem; }
+
+/* ---- HQ team member -------------------------------------------------- */
+.hq-team-member { margin-bottom: 1rem; }
+.hq-team-member__top { display: flex; gap: 1rem; align-items: center; margin-bottom: .75rem; }

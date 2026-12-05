@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1'];
 
     public static function run(): void
     {
@@ -37,6 +37,8 @@ final class Upgrade
                     'team-1'               => (Team::table() ?? true) && (Db::val("SHOW COLUMNS FROM guests LIKE 'checked_out'") ?: Db::run('ALTER TABLE guests ADD COLUMN checked_out DATETIME NULL AFTER checked_in')),
                     'rsvp-approve-1'       => Db::val("SHOW COLUMNS FROM guests LIKE 'status'") ?: Db::run("ALTER TABLE guests ADD COLUMN status ENUM('pending','approved','declined') NOT NULL DEFAULT 'approved' AFTER coming, ADD COLUMN photo VARCHAR(60) NOT NULL DEFAULT '' AFTER note, ADD COLUMN decided_at DATETIME NULL AFTER checked_in, ADD COLUMN mailed_at DATETIME NULL AFTER decided_at, ADD KEY ix_status (wedding_id, status)"),
                     'talk-threads-1'       => Db::val("SHOW COLUMNS FROM talk_replies LIKE 'parent_id'") ?: Db::run('ALTER TABLE talk_replies ADD COLUMN parent_id INT UNSIGNED NULL AFTER talk_id'),
+                    'site-team-1'          => self::siteTeam(),
+                    'counsellors-1'        => self::counsellors(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -143,6 +145,97 @@ final class Upgrade
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         if (!Db::val("SHOW COLUMNS FROM reviews LIKE 'wedding_id'")) {
             Db::run('ALTER TABLE reviews ADD COLUMN wedding_id INT UNSIGNED NULL AFTER user_id, ADD COLUMN guest TINYINT(1) NOT NULL DEFAULT 0 AFTER wedding_id, ADD KEY ix_wed (wedding_id)');
+        }
+    }
+
+    private static function siteTeam(): void
+    {
+        Db::run("CREATE TABLE IF NOT EXISTS site_team (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            name VARCHAR(160) NOT NULL,
+            title VARCHAR(160) NOT NULL DEFAULT '',
+            bio TEXT NOT NULL DEFAULT '',
+            photo VARCHAR(255) NOT NULL DEFAULT '',
+            sort_order SMALLINT NOT NULL DEFAULT 0,
+            active TINYINT(1) NOT NULL DEFAULT 1,
+            PRIMARY KEY (id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        if (!Db::val("SELECT COUNT(*) FROM site_team")) {
+            foreach ([
+                ['Zainab Aliyu', 'CEO & Co-Founder', 0],
+                ['Ahmed Musa', 'Head of Technology', 1],
+                ['Fatima Suleiman', 'Head of Client Experience', 2],
+                ['Chukwuemeka Obi', 'Creative Director', 3],
+                ['Amaka Okonkwo', 'Head of Operations', 4],
+                ['David Adeyemi', 'Lead Developer', 5],
+            ] as [$name, $title, $ord]) {
+                Db::insert('site_team', ['name' => $name, 'title' => $title, 'sort_order' => $ord]);
+            }
+        }
+    }
+
+    private static function counsellors(): void
+    {
+        Db::run("CREATE TABLE IF NOT EXISTS counsellors (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id INT UNSIGNED NULL,
+            name VARCHAR(160) NOT NULL,
+            slug VARCHAR(160) NOT NULL,
+            type ENUM('counsellor','therapist') NOT NULL DEFAULT 'counsellor',
+            title VARCHAR(160) NOT NULL DEFAULT '',
+            bio TEXT NOT NULL DEFAULT '',
+            photo VARCHAR(255) NOT NULL DEFAULT '',
+            rate INT UNSIGNED NOT NULL DEFAULT 0,
+            currency CHAR(3) NOT NULL DEFAULT 'NGN',
+            available TINYINT(1) NOT NULL DEFAULT 1,
+            specialisms VARCHAR(255) NOT NULL DEFAULT '',
+            PRIMARY KEY (id),
+            UNIQUE KEY uq_slug (slug),
+            KEY ix_user (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        Db::run("CREATE TABLE IF NOT EXISTS counsellor_bookings (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            counsellor_id INT UNSIGNED NOT NULL,
+            client_name VARCHAR(160) NOT NULL DEFAULT '',
+            client_email VARCHAR(190) NOT NULL DEFAULT '',
+            client_phone VARCHAR(30) NOT NULL DEFAULT '',
+            notes TEXT NOT NULL DEFAULT '',
+            preferred_time VARCHAR(100) NOT NULL DEFAULT '',
+            status ENUM('pending','confirmed','cancelled','done') NOT NULL DEFAULT 'pending',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY ix_counsellor (counsellor_id, status)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        if (!Db::val("SELECT COUNT(*) FROM counsellors")) {
+            $pass = password_hash('CounselPass2026!', PASSWORD_DEFAULT);
+            $demo = [
+                ['Dr. Ngozi Okafor', 'dr-ngozi-okafor', 'counsellor', 'Marriage Counsellor', 15000,
+                 'Dr. Ngozi Okafor is a certified marriage counsellor with over fifteen years of experience helping couples build stronger, healthier relationships.',
+                 'Pre-marital counselling, Conflict resolution, Communication', 'ngozi@counsel.test'],
+                ['Pastor Emmanuel Adeyemi', 'pastor-emmanuel-adeyemi', 'counsellor', 'Relationship Counsellor', 10000,
+                 'Pastor Emmanuel brings faith-based wisdom and practical guidance to couples navigating the challenges of modern marriage.',
+                 'Christian marriage, Family dynamics, Trust rebuilding', 'emmanuel@counsel.test'],
+                ['Hauwa Ibrahim', 'hauwa-ibrahim', 'counsellor', 'Certified Marriage Counsellor', 12000,
+                 'Hauwa Ibrahim specialises in cross-cultural marriages and helping couples rebuild trust after difficult seasons.',
+                 'Cross-cultural marriages, Infidelity recovery, Boundaries', 'hauwa@counsel.test'],
+                ['Chidi Nwachukwu', 'chidi-nwachukwu', 'counsellor', 'Family & Relationship Counsellor', 10000,
+                 'Chidi works with couples and families navigating blended family dynamics, parenting challenges and communication breakdowns.',
+                 'Blended families, Parenting, Couple communication', 'chidi@counsel.test'],
+                ['Dr. Aisha Mohammed', 'dr-aisha-mohammed', 'therapist', 'Psychotherapist', 20000,
+                 'Dr. Aisha Mohammed is a licensed psychotherapist helping individuals and couples work through anxiety, depression and relationship trauma.',
+                 'Anxiety, Depression, Relationship trauma, PTSD', 'aisha@counsel.test'],
+                ['Oluwaseun Adeleke', 'oluwaseun-adeleke', 'therapist', 'Psychotherapist', 18000,
+                 'Oluwaseun Adeleke offers a compassionate, evidence-based approach to grief, identity and attachment issues.',
+                 'Grief, Attachment issues, Sexual health, Identity', 'seun@counsel.test'],
+            ];
+            foreach ($demo as [$name, $slug, $type, $title, $rate, $bio, $specs, $email]) {
+                $uid = Db::val('SELECT id FROM users WHERE email = ?', [$email]);
+                if (!$uid) {
+                    $uid = Db::insert('users', ['email' => $email, 'name' => $name, 'role' => 'customer', 'pass' => $pass]);
+                }
+                Db::insert('counsellors', ['user_id' => $uid, 'name' => $name, 'slug' => $slug, 'type' => $type,
+                    'title' => $title, 'rate' => $rate, 'currency' => 'NGN', 'bio' => $bio, 'specialisms' => $specs]);
+            }
         }
     }
 

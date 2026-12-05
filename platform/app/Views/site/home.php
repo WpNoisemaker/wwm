@@ -37,7 +37,8 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 		</div>
 	</div>
 	<?php $show = $top ?? []; if ($show): ?>
-	<div class="showcase" aria-label="The top-ranked weddings">
+	<p class="showcase__label">Trending now</p>
+		<div class="showcase" aria-label="The top-ranked weddings">
 		<?php foreach ($show as $n => $w): ?>
 			<a class="card showcase__i" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
 				<span class="sq"><?= photo((string) $w['cover'], Wedding::names($w), $n < 2) ?: '<span class="fill-art" aria-hidden="true">' . initials($w) . '</span>' ?><span class="showcase__n" aria-label="Ranked <?= $n + 1 ?>"><?= $n + 1 ?></span></span>
@@ -70,7 +71,8 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			['s-live', t('home.tile.live', 'Livestream'), t('home.tileline.live', 'Stream the ceremony on your page for family who cannot be there.'), '/pricing'],
 			['s-crown', t('home.tile.chart', 'The Buzz Chart'), t('home.tileline.chart', 'Wedding pages are ranked every week by RSVPs, wishes and shares.'), '/rankings'],
 			['s-store', t('home.tile.vendors', 'Vendors'), t('home.tileline.vendors', 'Find photographers, planners, caterers and gele artists, with reviews from couples.'), '/vendors'],
-			['s-bag', t('home.tile.market', 'Marketplace'), t('home.tileline.market', 'Order aso-ebi and book shortlets, rides and honeymoons. You message the seller and pay them directly.'), '/market'],
+			['s-bag', t('home.tile.services', 'Wedding services'), t('home.tileline.services', 'Car hire, honeymoon packages, shortlets and professional home organisation, arranged by our team.'), '/services'],
+			['s-heart', t('home.tile.counselling', 'Counselling'), t('home.tileline.counselling', 'Talk to a certified counsellor or therapist, privately and by the hour.'), '/counselling'],
 			['s-chat', t('home.tile.community', 'Anonymous Community'), t('home.tileline.community', 'Ask questions and share worries about relationships, weddings, marriage and family, under any pen name.'), '/community'],
 		] as [$i, $tt, $sub, $href]): ?>
 			<a class="tile tile--w2" href="<?= e(App::url($href)) ?>"><?= icon($i) ?><span class="v"><?= $tt ?></span><span class="k"><?= $sub ?></span></a>
@@ -80,21 +82,6 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 
 <?= View::partial('partials/near', ['eyebrow' => t('home.eyebrow.near-you', 'Near you'), 'heading' => t('home.heading.weddings-in-your-city', 'Weddings in your city')]) ?>
 
-<?php if ($trending): $ranks = Wedding::ranks(); ?>
-<section class="sec wrap" id="ranked">
-	<div class="sec-head reveal">
-		<span class="eyebrow"><?= t('home.eyebrow.updated-as-guests-reply', 'Most active this week') ?></span>
-		<h2><?= t('home.heading.trending-now', 'Trending now') ?></h2>
-		<p><?= t('home.text.pages-climb-with-rsvps-wishes', 'Pages are ranked by RSVPs, wishes and shares over the last 14 days.') ?></p>
-	</div>
-	<div class="rail reveal">
-		<?php foreach ($trending as $w): ?>
-			<?= wedding_card($w, trim((string) $w['city'] . ' · ' . Wedding::short($w), ' ·'), Site::tier((string) $w['plan']), '', $ranks[(int) $w['id']] ?? 0) ?>
-		<?php endforeach; ?>
-	</div>
-	<p class="sec-more reveal"><a class="pill pill--glass pill--sm" href="<?= e(App::url('/weddings')) ?>"><?= t('home.button.explore-every-wedding', 'Explore every wedding') ?> <?= icon('arrow') ?></a> <a class="pill pill--glass pill--sm" href="<?= e(App::url('/rankings')) ?>"><?= t('home.button.see-the-buzz-chart', 'The Buzz Chart') ?></a></p>
-</section>
-<?php endif; ?>
 
 <?php if (Auth::check()): ?>
 <section class="sec wrap" id="designs">
@@ -181,7 +168,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			<a class="pill pill--block" href="<?= e(App::url($lead ? '/w/' . $lead['slug'] : '/pricing')) ?>"><?= t('home.button.see-a-premium-page', 'See a Premium page') ?></a>
 		</div>
 	</div>
-	<p class="sec-more reveal"><a class="linkish" href="<?= e(App::url('/pricing')) ?>"><?= t('home.button.compare-every-plan-including-high', 'Compare every plan, including High Society') ?></a> · <a class="linkish" href="<?= e(App::url('/pricing#currency')) ?>"><?= t('home.button.see-prices-in-another-currency', 'See prices in another currency') ?></a></p>
+	<p class="sec-more reveal"><a class="linkish" href="<?= e(App::url('/pricing')) ?>"><?= t('home.button.compare-all-plans', 'Compare all plans') ?></a> · <a class="linkish" href="<?= e(App::url('/pricing#currency')) ?>"><?= t('home.button.see-prices-in-another-currency', 'See prices in another currency') ?></a></p>
 </section>
 
 <?php if ($fresh): ?>
@@ -206,20 +193,6 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 </section>
 <?php endif; ?>
 
-<?php if ($listings): ?>
-<section class="sec wrap" id="market">
-	<div class="sec-head reveal">
-		<span class="eyebrow"><?= t('home.eyebrow.marketplace', 'Marketplace') ?></span>
-		<h2><?= t('home.heading.asoebi-stays-rides', 'Aso-ebi, shortlets & rides') ?></h2>
-	</div>
-	<div class="rail reveal">
-		<?php foreach (array_slice($listings, 0, 4) as $l): ?>
-			<?= View::partial('market/_card', ['l' => $l]) ?>
-		<?php endforeach; ?>
-	</div>
-	<p class="sec-more reveal"><a class="pill pill--glass pill--sm" href="<?= e(App::url('/market')) ?>">Open the marketplace <?= icon('arrow') ?></a></p>
-</section>
-<?php endif; ?>
 
 <?php if ($vendors): ?>
 <section class="sec wrap">
