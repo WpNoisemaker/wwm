@@ -1,4 +1,6 @@
-# Wedding Websites & More — installing on Namecheap shared hosting
+# Top Weddings Africa — installing on Namecheap shared hosting
+
+**Starting from an empty server? Read `START-AFRESH.md` first. It is the short version.**
 
 Plain PHP. No Composer, no Node, no build step, nothing to compile. Upload, open one page, done.
 

@@ -10,10 +10,10 @@ return array(
 		'pass' => '',
 		'port' => 3306,
 	),
-	'url'  => 'https://weddingwebsites.io',
-	'name' => 'Wedding Websites & More',
+	'url'  => 'https://topweddings.africa',
+	'name' => 'Top Weddings Africa',
 	// 32+ random characters. Used to sign cookies and tokens.
 	'key'  => '',
-	'mail' => array( 'from' => 'more@weddingwebsites.io', 'name' => 'Wedding Websites & More' ),
+	'mail' => array( 'from' => 'noreply@topweddings.africa', 'name' => 'Top Weddings Africa' ),
 	'debug' => false,
 );

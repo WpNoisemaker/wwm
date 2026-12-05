@@ -71,6 +71,23 @@ if (!$installed && $ready && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 
     if (!$errors && $pdo) {
+        // A database that already holds tables (an old copy of the site, say) makes the install fail halfway.
+        // Say so plainly. Only when the box is ticked are the old tables erased, so a mistake costs nothing.
+        $old = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+        if ($old && empty($_POST['erase'])) {
+            $errors[] = 'This database already has ' . count($old) . ' tables in it, so it is not empty. Use a new empty database, or tick "Erase everything in this database first" below if it holds only an old copy you no longer want.';
+        } elseif ($old) {
+            try {
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+                foreach ($old as $t) { $pdo->exec('DROP TABLE IF EXISTS `' . str_replace('`', '``', (string) $t) . '`'); }
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+            } catch (Throwable $e) {
+                $errors[] = 'Could not clear the old tables: ' . $e->getMessage();
+            }
+        }
+    }
+
+    if (!$errors && $pdo) {
         try {
             // Run the schema. Comment lines are stripped FIRST: the tables are introduced by
             // banner comments, and testing whether a chunk begins with "--" would skip the
@@ -137,9 +154,9 @@ if (!$installed && $ready && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                  . "\t'db'    => array('host' => " . var_export($host, true) . ", 'name' => " . var_export($name, true)
                  . ", 'user' => " . var_export($user, true) . ", 'pass' => " . var_export($pass, true) . ", 'port' => 3306),\n"
                  . "\t'url'   => " . var_export($url, true) . ",\n"
-                 . "\t'name'  => 'Wedding Websites & More',\n"
+                 . "\t'name'  => 'Top Weddings Africa',\n"
                  . "\t'key'   => " . var_export(bin2hex(random_bytes(24)), true) . ",\n"
-                 . "\t'mail'  => array('from' => " . var_export($mailFrom, true) . ", 'name' => 'Wedding Websites & More'),\n"
+                 . "\t'mail'  => array('from' => " . var_export($mailFrom, true) . ", 'name' => 'Top Weddings Africa'),\n"
                  . "\t'debug' => false,\n"
                  . "\t'tz'    => 'Africa/Lagos',\n"
                  . ");\n";
@@ -178,7 +195,7 @@ if (!$installed && $ready && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install — Wedding Websites &amp; More</title>
+<title>Install — Top Weddings Africa</title>
 <style>
 	:root { --sun:#FFD426; --ink:#160E22; --bg:#F4F3F1; --card:#fff; --muted:#6E6680; --bad:#C0392B; --ok:#1E9E62; }
 	* { box-sizing:border-box; }
@@ -293,6 +310,9 @@ if (!$installed && $ready && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 			<label for="url">Site address</label>
 			<input id="url" name="url" required value="<?= h($_POST['url'] ?? (($_SERVER['HTTPS'] ?? '') ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? '')) ?>">
 			<small>No trailing slash. Use https if you have an SSL certificate — Namecheap gives a free one under cPanel &gt; SSL/TLS Status.</small>
+
+			<label class="check" style="margin-top:14px"><input type="checkbox" name="erase" value="1" <?= !empty($_POST['erase']) ? 'checked' : '' ?>>
+				<span><b>Erase everything in this database first</b> &mdash; tick this only if the database holds an old copy of the site you want to start over from. Everything in it is deleted for good.</span></label>
 
 			<h2 style="margin-top:22px">Owner account</h2>
 			<label for="who">Your name</label>
