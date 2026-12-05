@@ -215,8 +215,8 @@ final class AccountController
                 Guard::flash('ok', 'Your page is ready. Complete your payment to activate the ' . ucfirst($plan === 'society' ? 'High Society' : $plan) . ' plan.');
                 self::go('/account/pay/' . $plan);
             }
-            Guard::flash('ok', 'Your page is ready. Now fill it in.');
-            self::go('/account/page');
+            Guard::flash('ok', 'Your page is ready. Add the features couples ask for most, then fill it in.');
+            self::go('/account/addons');
         }
         $this->show('new', ['title' => 'Make your wedding page']);
     }

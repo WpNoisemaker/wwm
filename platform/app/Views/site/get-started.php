@@ -28,6 +28,27 @@ if (Auth::check()) {
 	</div>
 </section>
 
+<?php if ($isFree): ?>
+<section class="sec wrap">
+	<div class="sec-head reveal">
+		<span class="eyebrow">Recommended</span>
+		<h2>Add what your guests will use most</h2>
+		<p>Your page stays black and white. Each feature below is a one-time purchase for this page only. Most couples start with guest uploads and music.</p>
+	</div>
+	<div class="acct-list">
+		<?php foreach (Addon::FEATURES as $key => [$name, $what]): ?>
+			<div class="glass glass--plain glass--tight acct-card">
+				<div class="lock-row">
+					<h3 class="h3"><?= e($name) ?></h3>
+					<span class="badge"><?= e(Fx::show(Addon::price($key), $currency)) ?></span>
+				</div>
+				<p class="help"><?= e($what) ?></p>
+			</div>
+		<?php endforeach; ?>
+	</div>
+</section>
+<?php endif; ?>
+
 <section class="sec wrap">
 	<div class="split split--gs">
 		<div class="gs-features reveal">
