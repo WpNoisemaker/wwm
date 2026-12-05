@@ -143,6 +143,8 @@ $r->post('/hq/counsellors/{id:\d+}', [HqController::class, 'counsellorEdit']);
 $r->any('/hq/shop',             [HqController::class, 'shopProducts']);
 $r->post('/hq/shop/{id:\d+}',  [HqController::class, 'shopProduct']);
 $r->post('/hq/test-mail',       [HqController::class, 'testMail']);
+$r->post('/hq/cache/clear',     [HqController::class, 'cacheClear']);
+$r->post('/hq/photos/optimise', [HqController::class, 'optimisePhotos']);
 $r->post('/hq/demo/add',        [HqController::class, 'demoAdd']);
 $r->post('/hq/demo/remove',     [HqController::class, 'demoRemove']);
 $r->post('/hq/packs/{key}',     [HqController::class, 'packAdd']);

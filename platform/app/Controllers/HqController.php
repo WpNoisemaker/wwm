@@ -92,6 +92,35 @@ final class HqController
         $this->show('menus', ['title' => 'Menus', 'menus' => Menu::all()]);
     }
 
+    public function cacheClear(): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        PageCache::clear();
+        Guard::flash('ok', 'The page cache is cleared. Visitors see the latest version from now on.');
+        header('Location: ' . App::url('/hq/settings'));
+        exit;
+    }
+
+    public function optimisePhotos(): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        set_time_limit(300);
+        $n = 0;
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(App::root() . '/public/assets/uploads', FilesystemIterator::SKIP_DOTS));
+        foreach ($files as $f) {
+            if ($f->isFile() && preg_match('/\.(jpe?g|png|webp)$/i', $f->getFilename()) && !preg_match('/-640\.(jpe?g|png|webp)$/i', $f->getFilename())) {
+                Images::variants($f->getPathname());
+                $n++;
+            }
+        }
+        PageCache::clear();
+        Guard::flash('ok', "Checked $n photos. Smaller and WebP copies are now made for every one that lacked them.");
+        header('Location: ' . App::url('/hq/settings'));
+        exit;
+    }
+
     public function settings(): void
     {
         $this->gate('settings');

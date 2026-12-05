@@ -22,6 +22,7 @@ rsync -a \
 	--exclude 'public/assets/uploads/*' \
 	--exclude 'storage/drive' \
 	--exclude 'storage/faces' \
+	--exclude 'storage/cache' \
 	--exclude '*.log' \
 	--exclude '.DS_Store' \
 	--exclude '._*' \

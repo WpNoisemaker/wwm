@@ -95,4 +95,9 @@ if ($base !== '' && str_starts_with($uri, $base . '/')) {
 } elseif ($base !== '' && $uri === $base) {
     $uri = '/';
 }
+PageCache::hit($uri);
+ob_start();
 $r->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $uri);
+$page = (string) ob_get_clean();
+PageCache::finish($_SERVER['REQUEST_METHOD'] ?? 'GET', $uri, $page);
+echo $page;

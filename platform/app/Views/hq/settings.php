@@ -109,6 +109,13 @@
 					<?php if (Auth::is('owner')): ?><form method="post" action="<?= e(App::url('/hq/demo/add')) ?>"><?= Guard::field() ?><button class="pill pill--glass pill--block" type="submit">Add demo content</button></form><?php endif; ?>
 				<?php endif; ?>
 			</div>
+			<div class="glass glass--plain glass--tight acct-card">
+				<h2 class="h3">Speed</h2>
+				<p class="help">Visitors who are not signed in see saved copies of the public pages for five minutes. Changes made in HQ and new community posts clear them at once. Clear them by hand after anything else you want to show straight away.</p>
+				<form method="post" action="<?= e(App::url('/hq/cache/clear')) ?>"><?= Guard::field() ?><button class="pill pill--block" type="submit">Clear the page cache</button></form>
+				<p class="help gap-t-sm">Photos are resized and saved as WebP when they are uploaded. Run this once to make the smaller copies for photos uploaded before that.</p>
+				<form method="post" action="<?= e(App::url('/hq/photos/optimise')) ?>"><?= Guard::field() ?><button class="pill pill--glass pill--block" type="submit">Optimise existing photos</button></form>
+			</div>
 		</aside>
 	</div>
 </div>
