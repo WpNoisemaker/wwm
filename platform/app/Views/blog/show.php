@@ -5,7 +5,7 @@
  * @var array $p @var string $sec @var bool $draft @var array $more
  */
 $kind = (string) ($p['kind'] ?? 'guide');
-$by = trim((string) ($p['author'] ?? '')) ?: 'Wedding Websites & More';
+$by = trim((string) ($p['author'] ?? '')) ?: 'Top Weddings Africa';
 $pub = $p['published_at'] ? (int) strtotime((string) $p['published_at']) : 0;
 $upd = !empty($p['updated_at']) ? (int) strtotime((string) $p['updated_at']) : 0;
 $url = App::url('/blog/' . $p['slug']);
@@ -18,8 +18,8 @@ $ld = [
 	'image' => [$img],
 	'datePublished' => $pub ? date('c', $pub) : null,
 	'dateModified' => date('c', $upd ?: ($pub ?: time())),
-	'author' => [$by === 'Wedding Websites & More' ? ['@type' => 'Organization', 'name' => $by, 'url' => App::url('/')] : ['@type' => 'Person', 'name' => $by]],
-	'publisher' => ['@type' => 'Organization', 'name' => 'Wedding Websites & More', 'logo' => ['@type' => 'ImageObject', 'url' => App::url('assets/img/brand/icon-512.png')]],
+	'author' => [$by === 'Top Weddings Africa' ? ['@type' => 'Organization', 'name' => $by, 'url' => App::url('/')] : ['@type' => 'Person', 'name' => $by]],
+	'publisher' => ['@type' => 'Organization', 'name' => 'Top Weddings Africa', 'logo' => ['@type' => 'ImageObject', 'url' => App::url('assets/img/brand/icon-512.png')]],
 	'mainEntityOfPage' => $url,
 	'articleSection' => Blog::SECTIONS[$sec][1],
 ];

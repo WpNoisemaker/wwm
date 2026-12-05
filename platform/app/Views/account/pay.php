@@ -12,7 +12,7 @@ $currency = Fx::pick();
 $displayPrice = Fx::show($price, $currency);
 $bank    = Site::setting('payment_bank',    'First Bank of Nigeria');
 $acctNum = Site::setting('payment_account', '3012345678');
-$acctName = Site::setting('payment_name',  'Wedding Websites and More Ltd');
+$acctName = Site::setting('payment_name',  'Top Weddings Africa and More Ltd');
 $ref = 'WWM-' . strtoupper($plan) . '-' . str_pad((string) Auth::id(), 6, '0', STR_PAD_LEFT);
 ?>
 <section class="hero hero--plain wrap">

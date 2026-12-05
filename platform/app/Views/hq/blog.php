@@ -14,7 +14,7 @@
 				<a class="row-item" href="<?= e(App::url('/hq/blog/' . $r['id'])) ?>">
 					<span class="row-item__ico"><?= icon($r['kind'] === 'feature' ? 'star' : ($r['kind'] === 'news' ? 'bell' : 'book')) ?></span>
 					<span><span class="row-item__t"><?= e((string) $r['title']) ?><?php if ((int) $r['featured']): ?> <span class="badge">Lead</span><?php endif; ?></span>
-						<span class="row-item__s"><?= e(Blog::KIND[(string) $r['kind']] ?? 'Guide') ?> · <?= e(trim((string) $r['author']) ?: 'Wedding Websites & More') ?><?= $r['published_at'] ? ' · ' . e(date('j M Y', (int) strtotime((string) $r['published_at']))) : '' ?></span></span>
+						<span class="row-item__s"><?= e(Blog::KIND[(string) $r['kind']] ?? 'Guide') ?> · <?= e(trim((string) $r['author']) ?: 'Top Weddings Africa') ?><?= $r['published_at'] ? ' · ' . e(date('j M Y', (int) strtotime((string) $r['published_at']))) : '' ?></span></span>
 					<span class="row-item__end"><span class="badge<?= $state === 'Live' ? ' badge--solid' : '' ?>"><?= e($state) ?></span></span>
 				</a>
 			<?php endforeach; ?>

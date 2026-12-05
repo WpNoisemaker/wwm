@@ -18,7 +18,7 @@ if ($shot) {
 ?>
 <?php if ($as === 'post'): ?>
 	<article class="post post--ad" data-ad="1" data-id="ad" data-href="<?= e($href) ?>" data-likes="0" data-replies="0" aria-label="Ad: <?= e($title) ?>" data-cms-skip>
-		<span class="post__topic promo__lab">Ad · Wedding Websites &amp; More</span>
+		<span class="post__topic promo__lab">Ad · Top Weddings Africa</span>
 		<div class="post__body promo__body">
 			<?php if ($shot): ?><?= $phones ?><?php elseif ($img !== ''): ?><?= sq($img, '', 'promo__pic') ?><?php endif; ?>
 			<span class="promo__tag"><?= icon('s-crown') ?>Premium</span>
@@ -35,7 +35,7 @@ if ($shot) {
 <?php elseif ($as === 'story'): ?>
 	<a class="story-card promo-story" href="<?= e($href) ?>" aria-label="Ad: <?= e($title) ?>" data-cms-skip>
 		<?php if ($shot): ?><span class="promo-story__shot"><?= $phones ?></span><?php elseif ($img !== ''): ?><?= sq($img, '', 'sq--wide') ?><?php endif; ?>
-		<span class="eyebrow">Ad · Wedding Websites &amp; More</span>
+		<span class="eyebrow">Ad · Top Weddings Africa</span>
 		<span class="story-card__t"><?= e($title) ?></span>
 		<?php if ($line !== ''): ?><span class="story-card__x"><?= e($line) ?></span><?php endif; ?>
 		<span class="story-card__m promo__cta"><?= icon('s-crown') ?><?= e($button) ?><?= $price !== '' ? ' · from ' . $price : '' ?></span>
@@ -45,7 +45,7 @@ if ($shot) {
 		<a class="promo promo--band" href="<?= e($href) ?>" aria-label="Ad: <?= e($title) ?>">
 			<?php if ($shot): ?><?= $phones ?><?php elseif ($img !== ''): ?><?= sq($img, '', 'promo__pic') ?><?php endif; ?>
 			<span class="promo__in">
-				<span class="promo__lab">Ad · Wedding Websites &amp; More</span>
+				<span class="promo__lab">Ad · Top Weddings Africa</span>
 				<span class="promo__tag"><?= icon('s-crown') ?>Premium</span>
 				<span class="promo__t"><?= e($title) ?></span>
 				<?php if ($line !== ''): ?><span class="promo__s"><?= e($line) ?></span><?php endif; ?>

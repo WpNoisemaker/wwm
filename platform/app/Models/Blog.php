@@ -13,7 +13,7 @@ final class Blog
     /** Address => [kind, name, what it is]. */
     public const SECTIONS = [
         'guides'   => ['guide',   'Guides',                'Planning advice and how-tos for African weddings, wherever you are.'],
-        'news'     => ['news',    'News',                  'What is new on Wedding Websites & More, and in the wedding world.'],
+        'news'     => ['news',    'News',                  'What is new on Top Weddings Africa, and in the wedding world.'],
         'features' => ['feature', 'Features & interviews', 'Couples, vendors and the people who make the day, in their own words.'],
     ];
     public const KIND = ['guide' => 'Guide', 'news' => 'News', 'feature' => 'Feature'];
@@ -165,7 +165,7 @@ final class Blog
             $row = [
                 'title' => $title, 'meta_title' => $metaTitle, 'meta_desc' => $metaDesc, 'excerpt' => $excerpt,
                 'source' => $source, 'body' => self::toHtml($source), 'kind' => $kind, 'category' => self::KIND[$kind],
-                'author' => 'Wedding Websites & More', 'updated_at' => $now,
+                'author' => 'Top Weddings Africa', 'updated_at' => $now,
             ];
             $have = Db::one('SELECT id, source, published_at, updated_at, cover FROM posts WHERE slug = ?', [$slug]);
             if (!$have) {

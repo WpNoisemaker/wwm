@@ -642,7 +642,7 @@ final class WeddingController
         $page = App::url('/w/' . $w['slug'] . '#live');
         $esc = static fn (string $t): string => str_replace(["\\", ';', ',', "\n"], ['\\\\', '\\;', '\\,', '\\n'], $t);
         $lines = [
-            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Websites & More//Livestream//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Top Weddings Africa//Livestream//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
             'BEGIN:VEVENT', 'UID:live-' . (int) $w['id'] . '@' . Share::host(), 'DTSTAMP:' . gmdate('Ymd\THis\Z'),
             'DTSTART:' . gmdate('Ymd\THis\Z', $start), 'DTEND:' . gmdate('Ymd\THis\Z', $start + 3 * 3600),
             'SUMMARY:' . $esc(Wedding::names($w) . ': livestream'), 'DESCRIPTION:' . $esc('Watch live on their page: ' . $page), 'URL:' . $page,

@@ -41,7 +41,7 @@ $projects = $v ? Market::projects($v) : [];
 			<?php else: ?>
 				<p class="help">Save your profile and it will appear in Vendors, with your listings.</p>
 			<?php endif; ?>
-			<p class="help"><?= $v && (int) $v['verified'] ? 'Verified by Wedding Websites &amp; More.' : 'Our team verifies sellers after checking their business.' ?></p>
+			<p class="help"><?= $v && (int) $v['verified'] ? 'Verified by Top Weddings Africa.' : 'Our team verifies sellers after checking their business.' ?></p>
 			<?php if ($v): $prem = Market::premium($v); $lk = Market::look($v); if (!$prem) { $lk = array_merge($lk, ['primary' => '#0F5C4D', 'accent' => '#E8B04B', 'font' => 'playfair', 'on' => '#FFFFFF']); }
 				$gf = array_values(array_filter(array_column(Market::FONTS, 2))); $logo = $lk['logo'] !== '' ? $lk['logo'] : (string) $v['logo']; $price = (int) Site::setting('seller_premium_price', '0'); $wa = preg_replace('/\D/', '', Site::setting('whatsapp', '')); ?>
 			<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=<?= e(implode('&family=', $gf)) ?>&display=swap">

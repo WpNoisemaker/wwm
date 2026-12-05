@@ -10,7 +10,7 @@
 	<span class="eyebrow">Last updated 23 November 2026</span>
 	<h1 class="prose__h">Privacy policy</h1>
 	<?= View::partial('page/_policies', ['now' => 'privacy']) ?>
-	<p>This policy explains what Wedding Websites &amp; More collects when you use <?= e(Share::host()) ?> and our app, why, who sees it and what you can ask us to do with it. We handle personal data under the Nigeria Data Protection Act 2023 and, for visitors in the United Kingdom and the European Union, the UK GDPR and the GDPR.</p>
+	<p>This policy explains what Top Weddings Africa collects when you use <?= e(Share::host()) ?> and our app, why, who sees it and what you can ask us to do with it. We handle personal data under the Nigeria Data Protection Act 2023 and, for visitors in the United Kingdom and the European Union, the UK GDPR and the GDPR.</p>
 
 	<h2>What we collect</h2>
 	<ul>

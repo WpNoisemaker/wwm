@@ -36,7 +36,7 @@ $flags = ['#008751', '#FCD116', '#CE1126', '#00A1DE', '#FAD201', '#078930', '#F7
 				<a href="<?= e($home) ?>" style="text-decoration:none;color:#EEF1F6;">
 					<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 						<td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font-family:<?= $f ?>;font-size:22px;font-weight:300;line-height:44px;color:#EEF1F6;">&amp;</td>
-						<td style="padding-left:12px;font-family:<?= $f ?>;font-size:17px;font-weight:400;letter-spacing:.01em;color:#EEF1F6;">Wedding Websites &amp; More</td>
+						<td style="padding-left:12px;font-family:<?= $f ?>;font-size:17px;font-weight:400;letter-spacing:.01em;color:#EEF1F6;">Top Weddings Africa</td>
 					</tr></table>
 				</a>
 			</td></tr>
@@ -56,7 +56,7 @@ $flags = ['#008751', '#FCD116', '#CE1126', '#00A1DE', '#FAD201', '#078930', '#F7
 						<?= $body ?>
 					</td></tr>
 					<tr><td class="pad" style="padding:26px 44px 36px;">
-						<p style="margin:0;font-family:<?= $f ?>;font-size:15px;font-weight:300;color:#C3CAD6;">&mdash; <span style="color:#EEF1F6;">The Wedding Websites &amp; More team</span></p>
+						<p style="margin:0;font-family:<?= $f ?>;font-size:15px;font-weight:300;color:#C3CAD6;">&mdash; <span style="color:#EEF1F6;">The Top Weddings Africa team</span></p>
 					</td></tr>
 				</table>
 			</td></tr>
@@ -67,7 +67,7 @@ $flags = ['#008751', '#FCD116', '#CE1126', '#00A1DE', '#FAD201', '#078930', '#F7
 				<a href="<?= e(App::url('/community')) ?>" style="color:#C3CAD6;text-decoration:none;">Anonymous Community</a> &nbsp;·&nbsp;
 				<a href="<?= e(App::url('/help')) ?>" style="color:#C3CAD6;text-decoration:none;">Help</a>
 				<br><?= e($why) ?><?php if ($unsub !== ''): ?> <a href="<?= e($unsub) ?>" style="color:#C3CAD6;">Stop these emails</a>.<?php endif; ?>
-				<br>Wedding Websites &amp; More &nbsp;·&nbsp; Made in Abuja
+				<br>Top Weddings Africa &nbsp;·&nbsp; Made in Abuja
 			</td></tr>
 		</table>
 	</td></tr>

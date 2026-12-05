@@ -6,9 +6,9 @@
  */
 $s = $section !== '' ? Blog::SECTIONS[$section] : null;
 $meta = static function (array $p): string {
-	$by = trim((string) ($p['author'] ?? '')) ?: 'Wedding Websites &amp; More';
+	$by = trim((string) ($p['author'] ?? '')) ?: 'Top Weddings Africa';
 	$when = $p['published_at'] ? date('j M Y', (int) strtotime((string) $p['published_at'])) : '';
-	return ($by === 'Wedding Websites &amp; More' ? $by : e($by)) . ($when !== '' ? ' · ' . e($when) : '');
+	return ($by === 'Top Weddings Africa' ? $by : e($by)) . ($when !== '' ? ' · ' . e($when) : '');
 };
 $kindLabel = static fn (array $p): string => Blog::KIND[(string) ($p['kind'] ?? 'guide')] ?? 'Guide';
 ?>

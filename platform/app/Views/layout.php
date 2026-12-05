@@ -13,7 +13,7 @@ $wed      = !empty($wed);
 $bare     = !empty($bare);
 $tabTitles = ['home' => 'Wedding Pages', 'weddings' => 'Weddings', 'rankings' => 'Buzz Chart', 'vendors' => 'Vendors', 'market' => 'Market',
               'community' => 'Anonymous Community', 'blog' => 'Blog', 'pricing' => 'Pricing', 'account' => 'My Account', 'hq' => 'HQ', 'search' => 'Search'];
-$appTitle = $appTitle ?? ($tabTitles[$tab] ?? mb_strimwidth((string) ($title ?? 'Wedding Websites & More'), 0, 22, '…'));
+$appTitle = $appTitle ?? ($tabTitles[$tab] ?? mb_strimwidth((string) ($title ?? 'Top Weddings Africa'), 0, 22, '…'));
 $back     = $back ?? null;           // a URL turns the left button into a back arrow
 $action   = $action ?? null;         // HTML for the right-hand button
 $fixTheme = $fixTheme ?? null;       // a wedding template that is always day or always night
@@ -30,7 +30,7 @@ $og    = $ogImage ?? img_url(timg('site.image.share', 'brand/og.jpg'));
 // The page's own address, for link previews: the site's origin plus the path asked for.
 $origin = (string) preg_replace('#^(https?://[^/]+).*$#', '$1', (string) App::config('url'));
 $canon  = $canonical ?? ($origin . strtok((string) ($_SERVER['REQUEST_URI'] ?? '/'), '?'));
-$ogTitle = $ogTitle ?? ($title ?? 'Wedding Websites & More');
+$ogTitle = $ogTitle ?? ($title ?? 'Top Weddings Africa');
 $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the invitation, RSVP, gifts, spraying and livestream on one link.');
 ?>
 <!doctype html>
@@ -38,7 +38,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title><?= e($title ?? 'Wedding Websites & More') ?></title>
+<title><?= e($title ?? 'Top Weddings Africa') ?></title>
 <?php if (!empty($desc)): ?><meta name="description" content="<?= e($desc) ?>"><?php endif; ?>
 <meta name="theme-color" content="<?= e($fixTheme ? ($themeColor ?? '#6F8590') : ($themeColorNight ?? '#1E242E')) ?>" data-day="<?= e($themeColor ?? '#6F8590') ?>" data-night="<?= e($themeColorNight ?? '#1E242E') ?>">
 <link rel="manifest" href="<?= e(App::url('manifest.webmanifest')) ?>">
@@ -50,7 +50,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Weddings">
 <link rel="canonical" href="<?= e($canon) ?>">
-<meta property="og:site_name" content="Wedding Websites &amp; More">
+<meta property="og:site_name" content="Top Weddings Africa">
 <meta property="og:type" content="<?= e($ogType ?? 'website') ?>">
 <meta property="og:url" content="<?= e($canon) ?>">
 <meta property="og:title" content="<?= e($ogTitle) ?>">
@@ -87,7 +87,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 		<?php if ($back): ?>
 			<a class="cbtn" href="<?= e($back) ?>" aria-label="Back" data-back><?= icon('back') ?></a>
 		<?php else: ?>
-			<a class="cbtn" href="<?= e($home) ?>" aria-label="Wedding Websites &amp; More, home"><span class="logo">&amp;</span></a>
+			<a class="cbtn" href="<?= e($home) ?>" aria-label="Top Weddings Africa, home"><span class="logo">&amp;</span></a>
 		<?php endif; ?>
 		<p class="appbar__title<?= mb_strlen($appTitle) > 16 ? ' appbar__title--long' : '' ?>"><?= e($appTitle) ?></p>
 		<?php if (isset($action)): ?><?= $action ?><?php else: $me = Auth::check() ? Auth::user() : null; ?>

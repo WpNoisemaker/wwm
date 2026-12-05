@@ -376,10 +376,10 @@ final class HqController
                 $tok = bin2hex(random_bytes(32));
                 Db::run("INSERT INTO tokens (user_id, kind, token, expires_at) VALUES (?, 'reset', ?, DATE_ADD(NOW(), INTERVAL 7 DAY))", [$uid, $tok]);
                 $link = App::url('/reset/' . $tok);
-                $sent = Mailer::send($email, 'You have been added to the Wedding Websites & More team',
-                    "Hello" . ($name !== '' ? ' ' . $name : '') . ",\n\nYou now have staff access to Wedding Websites & More.\n"
+                $sent = Mailer::send($email, 'You have been added to the Top Weddings Africa team',
+                    "Hello" . ($name !== '' ? ' ' . $name : '') . ",\n\nYou now have staff access to Top Weddings Africa.\n"
                     . ($new ? "Choose your password here (the link works once and lasts 7 days):\n\n" : "Sign in as usual, or set a new password here (the link works once and lasts 7 days):\n\n")
-                    . $link . "\n\nThen open HQ: " . App::url('/hq') . "\n\n— Wedding Websites & More\n",
+                    . $link . "\n\nThen open HQ: " . App::url('/hq') . "\n\n— Top Weddings Africa\n",
                     ['button' => [$new ? 'Choose your password' : 'Set a new password', $link], 'title' => 'Welcome to the team']);
                 Guard::flash('ok', ($new ? 'Added. ' : 'They are now on staff. ') . ($sent ? 'We emailed them a link to set their password.' : 'This server could not send the email, so send them this link yourself: ' . $link));
             } elseif ($do === 'save') {
@@ -663,16 +663,16 @@ final class HqController
         $u = App::url('/');
         $samples = [
             'chat'   => ['New message from AbujaCarhire', "Hello Ada,\n\nAbujaCarhire wrote:\n\nYes, the Range Rover is free on 14 December. Full day with a driver, ribbons and flowers included. I will send you an invoice with my payment link.\n\nReply here: {$u}account/messages\n\nWe never hold money for sellers. Pay only through the seller's own invoice or link, and make sure you know who you are paying.",
-                         ['button' => ['Read and reply', $u . 'account/messages'], 'quote' => 'Yes, the Range Rover is free on 14 December. Full day with a driver, ribbons and flowers included. I will send you an invoice with my payment link.', 'why' => 'You get this email because of a chat on the Wedding Websites & More marketplace.']],
+                         ['button' => ['Read and reply', $u . 'account/messages'], 'quote' => 'Yes, the Range Rover is free on 14 December. Full day with a driver, ribbons and flowers included. I will send you an invoice with my payment link.', 'why' => 'You get this email because of a chat on the Top Weddings Africa marketplace.']],
             'live'   => ['Chidi & Amaka: the livestream link is ready', "The livestream for Chidi & Amaka is ready. It starts on Saturday 19 December, 11:00am.\n\nWatch it on their page:\n{$u}w/chidi-amaka#live\n\nWe will send one more reminder fifteen minutes before it starts.\n\nStop these reminders: {$u}remind/stop/sample",
                          ['button' => ['Watch the livestream', $u . 'w/chidi-amaka#live'], 'unsub' => $u . 'remind/stop/sample', 'why' => 'You asked for a reminder about Chidi & Amaka’s livestream.']],
-            'reset'  => ['Reset your password', "Hello,\n\nSomebody asked to reset the password on your Wedding Websites & More account.\nTo choose a new one, open this link:\n\n{$u}reset/sample\n\nIt works once and expires in 2 hours. If this was not you, ignore this email and nothing will change.",
+            'reset'  => ['Reset your password', "Hello,\n\nSomebody asked to reset the password on your Top Weddings Africa account.\nTo choose a new one, open this link:\n\n{$u}reset/sample\n\nIt works once and expires in 2 hours. If this was not you, ignore this email and nothing will change.",
                          ['button' => ['Choose a new password', $u . 'reset/sample'], 'why' => 'You get this email because someone asked to reset the password on this account.']],
             'verify' => ['Confirm your email', "Hello Ada,\n\nPlease confirm that this is your email address by opening this link:\n\n{$u}verify/sample\n\nIt works once and expires in 3 days. If you did not create an account, ignore this email.",
                          ['button' => ['Confirm my email', $u . 'verify/sample'], 'title' => 'Confirm your email, Ada']],
             'rsvp'   => ['You are on the guest list for Chidi & Amaka’s wedding', "Hello Ada,\n\nChidi & Amaka have approved your RSVP for 2 people. You are on the guest list.\n\n[[wwm-code]]\n\nShow this code at the entrance. It is for you and your party only, so please do not share it.\n\nThe programme, venue and dress code are on their page:\n{$u}w/chidi-amaka/pass/AB7Q4K",
                          ['button' => ['Open your pass', $u . 'w/chidi-amaka/pass/AB7Q4K'], 'code' => 'AB7-Q4K', 'title' => 'You are on the guest list', 'why' => 'You get this email because you replied to Chidi & Amaka’s invitation.']],
-            'paused' => ['Your shop is paused while we verify Your Business', "Hello,\n\nWe have paused Your Business on Wedding Websites & More while we verify the business by hand. Your listings are hidden until then.\n\nTo verify, reply to this email with: your full name, a phone number we can call, your business address, and a photo of a government ID or your CAC certificate. We will review it and let you know.", []],
+            'paused' => ['Your shop is paused while we verify Your Business', "Hello,\n\nWe have paused Your Business on Top Weddings Africa while we verify the business by hand. Your listings are hidden until then.\n\nTo verify, reply to this email with: your full name, a phone number we can call, your business address, and a photo of a government ID or your CAC certificate. We will review it and let you know.", []],
         ];
         $k = (string) ($_GET['k'] ?? '');
         if (isset($samples[$k])) {

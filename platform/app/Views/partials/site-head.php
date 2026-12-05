@@ -4,7 +4,7 @@ $now = $tab ?? '';
 $nav = require __DIR__ . '/nav.php';
 ?>
 <header class="site-head">
-	<a class="brand" href="<?= e(App::url('/')) ?>"><span class="cbtn"><span class="logo">&amp;</span></span>Wedding Websites &amp; More</a>
+	<a class="brand" href="<?= e(App::url('/')) ?>"><span class="cbtn"><span class="logo">&amp;</span></span>Top Weddings Africa</a>
 	<nav class="site-nav" aria-label="Sections">
 		<?php foreach ($nav as [$i, $t, $h, $k]): ?>
 			<a href="<?= e(Menu::href($h)) ?>"<?= $now === $k ? ' class="is-here" aria-current="page"' : '' ?>><?= e($t) ?></a>

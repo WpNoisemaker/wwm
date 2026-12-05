@@ -15,7 +15,7 @@ final class BlogController
         }
         $total = Blog::count();
         View::render('blog/index', [
-            'title'   => 'The Wedding Websites & More blog: guides, news and interviews',
+            'title'   => 'The Top Weddings Africa blog: guides, news and interviews',
             'desc'    => 'Planning guides for African weddings at home and abroad, platform news, and features and interviews with couples and the people behind the day.',
             'appTitle'=> 'Blog',
             'tab'     => 'blog',
@@ -39,7 +39,7 @@ final class BlogController
         $per  = 12;
         $total = Blog::count($s[0]);
         View::render('blog/index', [
-            'title'   => $s[1] . ' · Wedding Websites & More',
+            'title'   => $s[1] . ' · Top Weddings Africa',
             'desc'    => $s[2],
             'appTitle'=> $s[1],
             'back'    => App::url('/blog'),
@@ -67,7 +67,7 @@ final class BlogController
         $desc  = trim((string) ($p['meta_desc'] ?? '')) !== '' ? (string) $p['meta_desc'] : mb_strimwidth(trim((string) $p['excerpt']) ?: strip_tags((string) $p['body']), 0, 180, '…');
         View::render('blog/show', [
             // A search title HQ wrote is used exactly; otherwise the brand follows the post's title.
-            'title'   => trim((string) ($p['meta_title'] ?? '')) !== '' ? $title : $title . ' · Wedding Websites & More',
+            'title'   => trim((string) ($p['meta_title'] ?? '')) !== '' ? $title : $title . ' · Top Weddings Africa',
             'desc'    => $desc,
             'ogTitle' => $title,
             'ogType'  => 'article',
@@ -92,7 +92,7 @@ final class BlogController
         $x = static fn (string $s): string => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         echo '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>';
-        echo '<title>Wedding Websites &amp; More</title><link>' . $x(App::url('/blog')) . '</link>';
+        echo '<title>Top Weddings Africa</title><link>' . $x(App::url('/blog')) . '</link>';
         echo '<atom:link href="' . $x(App::url('/blog/feed.xml')) . '" rel="self" type="application/rss+xml"/>';
         echo '<description>Guides, news and interviews for African weddings.</description><language>en</language>';
         foreach (Blog::live('', 30) as $p) {

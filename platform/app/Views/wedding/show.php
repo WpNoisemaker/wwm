@@ -36,7 +36,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 }
 ?>
 <header class="wed-head" data-hero="<?= e($hero) ?>">
-	<a class="cbtn" href="<?= e(App::url('/')) ?>" aria-label="Made on Wedding Websites &amp; More"><span class="logo">&amp;</span></a>
+	<a class="cbtn" href="<?= e(App::url('/')) ?>" aria-label="Made on Top Weddings Africa"><span class="logo">&amp;</span></a>
 	<p class="wed-head__title"><?= e($names) ?></p>
 	<div class="wed-head__tools">
 		<?php $mu = Music::forWedding($w); if ($mu): ?>
@@ -577,9 +577,9 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		<p><?= e(Wedding::when($w)) ?></p>
 		<?php if (!empty($dz['sign'])): ?><p class="wed-foot__sign"><?= e($dz['sign']) ?></p><?php endif; ?>
 		<?php if ($isFree): ?>
-			<p class="sub"><?= e($design['name']) ?> design · Made on <a href="<?= e(App::url('/')) ?>">Wedding Websites &amp; More</a> · <a href="<?= e(App::url('/join')) ?>">Make your own page</a></p>
+			<p class="sub"><?= e($design['name']) ?> design · Made on <a href="<?= e(App::url('/')) ?>">Top Weddings Africa</a> · <a href="<?= e(App::url('/join')) ?>">Make your own page</a></p>
 		<?php else: ?>
-			<p class="sub"><?= e($design['name']) ?> design · Made on <a href="<?= e(App::url('/')) ?>">Wedding Websites &amp; More</a></p>
+			<p class="sub"><?= e($design['name']) ?> design · Made on <a href="<?= e(App::url('/')) ?>">Top Weddings Africa</a></p>
 			<a class="pill pill--glass wed-foot__cta" href="<?= e(App::url('/pricing#premium')) ?>">Make your own Premium page: choose a design and set your own colours</a>
 		<?php endif; ?>
 	</footer>

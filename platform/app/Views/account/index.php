@@ -56,9 +56,9 @@ $url     = App::url('/w/' . $w['slug']);
 			// with the page, the account it belongs to and their permission for us to make the changes.
 			$me    = Auth::user();
 			$plan  = Site::tier((string) $w['plan']);
-			$ask   = "Hello Wedding Websites & More,\n\nPlease make these changes to our wedding page:\n\n[Write what you want added or changed here]\n\n"
+			$ask   = "Hello Top Weddings Africa,\n\nPlease make these changes to our wedding page:\n\n[Write what you want added or changed here]\n\n"
 			       . "Wedding page: " . $url . "\nAccount email: " . (string) ($me['email'] ?? '') . "\nPlan: " . $plan . "\n\n"
-			       . "I give Wedding Websites & More express permission to sign in to our account and make these changes to our wedding page on our behalf.\n\n" . Wedding::names($w);
+			       . "I give Top Weddings Africa express permission to sign in to our account and make these changes to our wedding page on our behalf.\n\n" . Wedding::names($w);
 			$wa    = preg_replace('/\D+/', '', Site::setting('whatsapp', ''));
 			$mail  = Site::setting('email', 'more@' . Share::host());
 			$subj  = 'Changes to our wedding page: ' . Wedding::names($w);

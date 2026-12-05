@@ -26,7 +26,7 @@ final class Mailer
         }
 
         $cfg  = (array) App::config('mail', []);
-        $name = trim((string) ($cfg['name'] ?? 'Wedding Websites & More'));
+        $name = trim((string) ($cfg['name'] ?? 'Top Weddings Africa'));
         $from = trim((string) ($cfg['from'] ?? ''));
         if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
             // No usable sender configured: fall back to noreply@ this site's own domain, which is
@@ -149,7 +149,7 @@ final class Mailer
             'body'   => $html,
             'pre'    => (string) ($o['pre'] ?? mb_strimwidth(trim(preg_replace('/\s+/', ' ', strip_tags(str_replace('<br>', ' ', (string) preg_replace('~<table.*?</table>\s*<p.*?</p>~s', ' ', $html))))), 0, 110, '…')),
             'unsub'  => $unsub,
-            'why'    => (string) ($o['why'] ?? 'You get this email because of your account on Wedding Websites & More.'),
+            'why'    => (string) ($o['why'] ?? 'You get this email because of your account on Top Weddings Africa.'),
         ]);
     }
 

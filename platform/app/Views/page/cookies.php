@@ -9,7 +9,7 @@
 	<span class="eyebrow">Last updated 23 November 2026</span>
 	<h1 class="prose__h">Cookie policy</h1>
 	<?= View::partial('page/_policies', ['now' => 'cookies']) ?>
-	<p>We keep this short because we use very few cookies. There are no advertising or cross-site tracking cookies on Wedding Websites &amp; More.</p>
+	<p>We keep this short because we use very few cookies. There are no advertising or cross-site tracking cookies on Top Weddings Africa.</p>
 	<h2>Cookies we set</h2>
 	<ul>
 		<li><b>Session cookie:</b> keeps the site working between pages by protecting forms from forgery, showing you messages after you send something and remembering an RSVP pass you were just given. It ends when you close your browser.</li>

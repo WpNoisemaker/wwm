@@ -1,8 +1,8 @@
 <article class="page wrap prose">
 	<h1 class="prose__h"><?= t('about.title.about-us', 'About us') ?></h1>
 	<?php $aboutPic = timg('about.image.top', 'photos/couple-dance.jpg'); ?>
-	<p class="lede"><?= t('about.intro.nigerian-and-african-weddings-are', 'Wedding Websites & More is a company in Abuja. We make wedding websites for African couples, in Nigeria and abroad.') ?></p>
-	<?php if ($aboutPic !== ''): ?><div class="about__pic"><?= sq($aboutPic, 'Wedding Websites & More', 'sq--wide', true) ?></div><?php endif; ?>
+	<p class="lede"><?= t('about.intro.nigerian-and-african-weddings-are', 'Top Weddings Africa is a company in Abuja. We make wedding websites for African couples, in Nigeria and abroad.') ?></p>
+	<?php if ($aboutPic !== ''): ?><div class="about__pic"><?= sq($aboutPic, 'Top Weddings Africa', 'sq--wide', true) ?></div><?php endif; ?>
 	<p><?= tl('about.text.wedding-websites-more-started-with', 'Guests ask the same questions before every wedding: where is it, what do I wear, can I bring someone, how do I send a gift from abroad. A wedding page answers all of them on one link.') ?></p>
 	<p><?= tl('about.text.one-link-answers-all-of', 'The couple shares the link once. Guests open it on their phone, with no app and no account.') ?></p>
 	<h2><?= t('about.heading.what-we-actually-do', 'What we do') ?></h2>

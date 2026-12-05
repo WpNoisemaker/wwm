@@ -10,7 +10,7 @@
 	<span class="eyebrow">Last updated 23 November 2026</span>
 	<h1 class="prose__h">Terms &amp; conditions</h1>
 	<?= View::partial('page/_policies', ['now' => 'terms']) ?>
-	<p>These terms are the agreement between you and Wedding Websites &amp; More (&ldquo;we&rdquo;, &ldquo;us&rdquo;) when you use <?= e(Share::host()) ?>, our app, wedding pages, the Buzz Chart, the vendor directory, the marketplace and the community. By using any of it you agree to these terms, our <a href="<?= e(App::url('/privacy')) ?>">privacy policy</a>, our <a href="<?= e(App::url('/refunds')) ?>">refund policy</a> and our <a href="<?= e(App::url('/community-guidelines')) ?>">community guidelines</a>.</p>
+	<p>These terms are the agreement between you and Top Weddings Africa (&ldquo;we&rdquo;, &ldquo;us&rdquo;) when you use <?= e(Share::host()) ?>, our app, wedding pages, the Buzz Chart, the vendor directory, the marketplace and the community. By using any of it you agree to these terms, our <a href="<?= e(App::url('/privacy')) ?>">privacy policy</a>, our <a href="<?= e(App::url('/refunds')) ?>">refund policy</a> and our <a href="<?= e(App::url('/community-guidelines')) ?>">community guidelines</a>.</p>
 
 	<h2>1. Who can use it</h2>
 	<p>You must be 18 or older to open an account, make a wedding page, sell on the marketplace or pay for anything. Guests of any age may view a public page with their family.</p>
@@ -60,7 +60,7 @@
 	<p>We work hard to keep everything running, but the service is provided as it is and as available. We do not promise it will always be uninterrupted or error-free. To the extent the law allows, we are not liable for indirect or consequential loss, and our total liability to you for any claim is limited to what you paid us in the twelve months before it. Nothing here limits liability that cannot be limited by law.</p>
 
 	<h2>12. Our name and design</h2>
-	<p>The Wedding Websites &amp; More name, logo, designs, templates, text, pictures and software are ours. You may use them only as part of using the service. You may not copy, scrape, download in bulk or reproduce the site, its designs or its code, in whole or in part, by hand or with automated or AI tools, or use them to build a similar service.</p>
+	<p>The Top Weddings Africa name, logo, designs, templates, text, pictures and software are ours. You may use them only as part of using the service. You may not copy, scrape, download in bulk or reproduce the site, its designs or its code, in whole or in part, by hand or with automated or AI tools, or use them to build a similar service.</p>
 
 	<h2>13. Changes and ending</h2>
 	<p>We may update these terms; the date at the top shows when. If a change matters to you, we will tell you on the site or by email before it applies. You can close your account at any time by writing to us. These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of the Federal Capital Territory, Abuja, have jurisdiction, unless the law where you live gives you the right to bring a claim there.</p>

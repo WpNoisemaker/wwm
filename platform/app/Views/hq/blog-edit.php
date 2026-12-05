@@ -26,7 +26,7 @@ $pub = $p && $p['published_at'] ? (int) strtotime((string) $p['published_at']) :
 				<label class="field"><span>Section</span><select class="input" name="kind">
 					<?php foreach (Blog::SECTIONS as $sx): ?><option value="<?= e($sx[0]) ?>"<?= $v('kind', 'guide') === $sx[0] ? ' selected' : '' ?>><?= e($sx[1]) ?></option><?php endforeach; ?>
 				</select></label>
-				<label class="field"><span>Author</span><input class="input" name="author" value="<?= e($v('author')) ?>" placeholder="Wedding Websites &amp; More"></label>
+				<label class="field"><span>Author</span><input class="input" name="author" value="<?= e($v('author')) ?>" placeholder="Top Weddings Africa"></label>
 				<div class="form-grid form-grid--2">
 					<label class="field"><span>Publish date</span><input class="input" type="date" name="date" value="<?= $pub ? e(date('Y-m-d', $pub)) : '' ?>"></label>
 					<label class="field"><span>Time</span><input class="input" type="time" name="time" value="<?= $pub ? e(date('H:i', $pub)) : '09:00' ?>"></label>

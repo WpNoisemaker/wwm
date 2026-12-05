@@ -40,7 +40,7 @@ final class VendorController
         $me = (int) Auth::id();
         View::render('vendor/show', [
             'title'   => $v['name'] . ' — ' . ($v['category'] ?: 'Vendor') . ((string) $v['city'] !== '' ? ', ' . $v['city'] : ''),
-            'desc'    => mb_substr(trim((string) $v['about']) ?: ($v['name'] . ' on Wedding Websites & More.'), 0, 180),
+            'desc'    => mb_substr(trim((string) $v['about']) ?: ($v['name'] . ' on Top Weddings Africa.'), 0, 180),
             'tab'     => 'vendors',
             'css'     => ['market'],
             'v'       => $v,

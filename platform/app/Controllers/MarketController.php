@@ -124,7 +124,7 @@ final class MarketController
             exit;
         }
         View::render('market/sell', [
-            'title' => 'Sell to couples on Wedding Websites & More',
+            'title' => 'Sell to couples on Top Weddings Africa',
             'desc'  => 'List your shortlets, vacation rentals, rides, honeymoons, aso-ebi and wedding services where couples plan their day. Customers message you, and you send your own invoice or payment link.',
             'tab'   => 'market',
             'appTitle' => 'Sell with us',

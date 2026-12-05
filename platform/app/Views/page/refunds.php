@@ -18,7 +18,7 @@
 		<li>Pro, Premium and High Society plans, whether paid in one go or in instalments.</li>
 		<li>Upgrades from one plan to another.</li>
 		<li>High Society design, branding, printing and livestream work.</li>
-		<li>Any other fee paid to Wedding Websites &amp; More.</li>
+		<li>Any other fee paid to Top Weddings Africa.</li>
 	</ul>
 
 	<h2>When plans change</h2>

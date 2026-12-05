@@ -9,10 +9,10 @@ final class SiteController
         $data = Site::home();
         $shown = array_map(static fn ($w) => (int) $w['id'], $data['top']);
         View::render('site/home', $data + [
-            'title'    => 'Wedding Websites & More: wedding websites for African couples',
+            'title'    => 'Top Weddings Africa: wedding websites for African couples',
             'desc'     => 'Wedding websites for African couples: invitation, RSVP, gifts and livestream on one link. Vendors, a marketplace and the Anonymous Community.',
             'tab'      => 'home',
-            'appTitle' => 'Wedding Websites & More',
+            'appTitle' => 'Top Weddings Africa',
             'samples'  => self::samples($shown),
         ]);
     }
@@ -69,7 +69,7 @@ final class SiteController
         header('Content-Type: application/manifest+json; charset=utf-8');
         header('Cache-Control: public, max-age=3600');
         echo json_encode([
-            'name'             => (string) App::config('name', 'Wedding Websites & More'),
+            'name'             => (string) App::config('name', 'Top Weddings Africa'),
             'short_name'       => 'Weddings',
             'description'      => 'Wedding pages for African couples: invite, RSVP, gifts, spraying and livestream in one link.',
             'id'               => $base,
