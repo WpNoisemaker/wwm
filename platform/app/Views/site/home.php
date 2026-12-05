@@ -39,19 +39,29 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 	<?php $show = $top ?? []; ?>
 </section>
 <?php if ($show): ?>
-<section class="billboard" aria-label="Trending weddings">
-	<p class="billboard__label">Trending now</p>
-	<div class="billboard__strip">
-		<?php foreach ($show as $n => $w): ?>
-		<a class="billboard__panel" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
-			<span class="billboard__bg"><?= photo((string) $w['cover'], Wedding::names($w), $n < 2) ?: '<span class="fill-art" aria-hidden="true">' . initials($w) . '</span>' ?></span>
-			<span class="billboard__rank" aria-hidden="true"><?= $n + 1 ?></span>
-			<span class="billboard__info">
-				<span class="billboard__name"><?= e(Wedding::names($w)) ?></span>
-				<span class="billboard__place"><?= e(Wedding::place($w)) ?></span>
-			</span>
-		</a>
-		<?php endforeach; ?>
+<section class="billboard" aria-label="Trending this week">
+	<div class="bb">
+		<div class="bb__lamps" aria-hidden="true"><i class="bb__lamp"></i><i class="bb__lamp"></i><i class="bb__lamp"></i><i class="bb__lamp"></i><i class="bb__lamp"></i></div>
+		<div class="bb__board">
+			<div class="bb__head">
+				<h2 class="bb__title">Trending this week</h2>
+				<span class="bb__sub">The top five on the Buzz Chart</span>
+			</div>
+			<div class="bb__strip">
+				<?php foreach ($show as $n => $w): ?>
+				<a class="bb__poster" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
+					<span class="sq bb__photo"><?= photo((string) $w['cover'], Wedding::names($w), $n < 2) ?: '<span class="fill-art" aria-hidden="true">' . initials($w) . '</span>' ?></span>
+					<span class="bb__rank" aria-label="Ranked <?= $n + 1 ?>"><?= $n + 1 ?></span>
+					<span class="bb__cap">
+						<span class="bb__name"><?= e(Wedding::names($w)) ?></span>
+						<span class="bb__place"><?= e(Wedding::place($w)) ?></span>
+					</span>
+				</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<div class="bb__legs" aria-hidden="true"><i></i><i></i></div>
+		<div class="bb__road" aria-hidden="true"></div>
 	</div>
 	<p class="billboard__more"><a class="linkish" href="<?= e(App::url('/weddings?sort=top')) ?>">See the full ranking</a></p>
 </section>
