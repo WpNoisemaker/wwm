@@ -69,7 +69,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <meta name="twitter:title" content="<?= e($ogTitle) ?>">
 <meta name="twitter:description" content="<?= e($ogDesc) ?>">
 <meta name="twitter:image" content="<?= e($og) ?>">
-<link rel="preload" as="font" type="font/woff2" href="<?= e(App::url('assets/fonts/urbanist-latin.woff2')) ?>" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<?= e(App::url('assets/fonts/urbanist-latin.woff2') . (is_file(App::root() . '/VERSION') ? '?v=' . App::version() : '')) ?>" crossorigin>
 <link rel="stylesheet" href="<?= e(App::asset('assets/css/wwm.css')) ?>">
 <?php foreach (($sheets ?? []) as $sheet): ?><link rel="stylesheet" href="<?= e(App::asset($sheet)) ?>">
 <?php endforeach; ?><?php if (!$fixTheme): ?>

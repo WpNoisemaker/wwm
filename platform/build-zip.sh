@@ -59,13 +59,13 @@ foreach (explode("\n", file_get_contents($js)) as $line) {
 file_put_contents($js, implode("\n", $out) . "\n");
 ' "$OUT/$NAME/public/assets/css/wwm.css" "$OUT/$NAME/public/assets/js/wwm.js"
 
-# Pictures a stylesheet names (url("../img/...")) carry the version too, so one replaced under the
-# same name is fetched afresh. Fonts keep their plain address: the page preloads the main font by
-# it, and the two must match or it downloads twice.
+# Pictures and fonts a stylesheet names (url("../img/...") and url("../fonts/...")) carry the
+# version too, so one replaced under the same name is fetched afresh. The layout preloads the main
+# font with the same ?v, so it still downloads only once.
 php -r '
 $v = $argv[1]; $q = chr(39);
 foreach (array_slice($argv, 2) as $f) {
-	$c = preg_replace("~url\((\"|$q|)(\.\./img/[^\"$q)?#\s]+)\\1\)~", "url(\${1}\${2}?v=$v\${1})", file_get_contents($f));
+	$c = preg_replace("~url\((\"|$q|)(\.\./(?:img|fonts)/[^\"$q)?#\s]+)\\1\)~", "url(\${1}\${2}?v=$v\${1})", file_get_contents($f));
 	file_put_contents($f, $c);
 }
 ' "$VERSION" "$OUT/$NAME"/public/assets/css/*.css
