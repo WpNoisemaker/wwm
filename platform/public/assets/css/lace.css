@@ -593,3 +593,35 @@ html.env-on, html.env-on body { overflow: hidden; }
 	background-image: linear-gradient(100deg, #F3DB9A 0%, #FFF6DA 22%, #E9CD84 40%, #FFF1C4 58%, #DDBE6E 78%, #FFF6DA 100%); }
 .lace-cd__row > * { background: linear-gradient(rgba(52, 36, 12, .55), rgba(52, 36, 12, .55)) padding-box, var(--metal) border-box !important; }
 .lace-band .lace-btn--light, .lace-btn--light { color: #4E3818 !important; }
+/* the story scroll in deep emerald silk instead of red */
+.scroll__silk { background: linear-gradient(90deg, #04271D, #0A4733 8%, #126148 22%, #1C7A5C 50%, #126148 78%, #0A4733 92%, #04271D) !important;
+	box-shadow: inset 2px 0 0 rgba(240, 200, 110, .7), inset -2px 0 0 rgba(240, 200, 110, .7), inset 7px 0 0 #06301F, inset -7px 0 0 #06301F, inset 8px 0 0 rgba(240, 200, 110, .5), inset -8px 0 0 rgba(240, 200, 110, .5) !important; }
+.scroll__title, .scroll__text:first-child::first-letter, .scroll__part > .scroll__text::first-letter { color: #0F5A43 !important; }
+
+/* ---------- restored: the photo shapes as on the live page, and the frosted glass ---------- */
+.lace-arch { aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; padding: 0; overflow: hidden; border: 0;
+	background: #F2E7D3; box-shadow: 0 0 0 1px rgba(156, 122, 60, .35), 0 24px 50px -30px rgba(110, 82, 38, .55); }
+.lace-arch::before, .lace-arch::after { display: none; }
+.lace-arch img, .lace-arch picture { border-radius: inherit; }
+.lace-win { width: 50%; aspect-ratio: 1 / .95; border-radius: 999px 999px 12px 12px; }
+.lace-win__s--l, .lace-win__s--r { border-radius: revert-layer; }
+/* glass cards: see-through and frosted again, with a fine gold edge */
+.wed--lace .glass:not(.buzz-panel) { background: rgba(255, 252, 246, .5) !important; border: 1px solid rgba(255, 255, 255, .9) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 1px rgba(201, 162, 78, .28), 0 22px 50px -30px rgba(110, 82, 38, .45) !important;
+	-webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+.wed--lace .tile, .wed--lace .wish, .wed--lace .squad__item { background: rgba(255, 252, 246, .62) !important; border: 1px solid rgba(255, 255, 255, .9) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 1px rgba(201, 162, 78, .25) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+.plan-flag--own span { display: inline-block; padding: 8px 18px; border-radius: 99px; background: rgba(255, 252, 246, .55); border: 1px solid rgba(255, 255, 255, .9);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 1px rgba(201, 162, 78, .3); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.lace-band .lace-cd__row > *, .lace-cd__row > * { background: rgba(255, 246, 222, .1) !important; border: 1px solid rgba(255, 236, 190, .45) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.lace-arch { box-shadow: 0 0 0 1px var(--gold-l), 0 0 0 7px rgba(251, 246, 238, .9), 0 0 0 8px rgba(201, 171, 110, .7), 0 30px 50px -30px rgba(110, 82, 38, .6) !important; }
+.lace-win { box-shadow: 0 0 0 1.5px var(--gold-l), 0 0 0 5px #FFFDF8, 0 0 0 6px rgba(201, 171, 110, .6) !important; }
+/* emerald rods and headings on the story scroll */
+.scroll__rod { background: linear-gradient(180deg, #021A13 0%, #07402E 18%, #147556 38%, #2E9C77 46%, #106A4E 58%, #063A2A 82%, #02170F 100%) !important;
+	box-shadow: 0 10px 18px -8px rgba(4, 30, 20, .55), inset 0 0 0 1px rgba(2, 20, 12, .3) !important; }
+.scroll__head { color: #0D4D39 !important; }
+/* squad portraits: rounded corners, as the site's photos are */
+.wed--lace .squad__item .squad__pic, .wed--lace .squad__item .squad__pic img { border-radius: 20px !important; }
+.wed--lace .squad__item .squad__pic img { border-radius: 15px !important; }
