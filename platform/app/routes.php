@@ -25,6 +25,7 @@ $r->get('/w/{slug}/give/{code}', [WeddingController::class, 'given']);  // has t
 $r->post('/webhooks/bachs',     static fn () => Bachs::webhook());        // Bachs: a transfer landed   // live spray total and top sprayers
 $r->post('/w/{slug}/share',     [WeddingController::class, 'share']);
 $r->post('/w/{slug}/quiz',      [WeddingController::class, 'quiz']);
+$r->get('/w/{slug}/quiz/board', [WeddingController::class, 'quizBoard']);   // one partner's leaderboard, live (?side=a|b)
 $r->post('/w/{slug}/remind',    [WeddingController::class, 'remind']);   // email me about the livestream
 $r->get('/w/{slug}/live.ics',   [WeddingController::class, 'ics']);
 $r->get('/remind/stop/{token:[a-f0-9]{32}}', [WeddingController::class, 'remindStop']);

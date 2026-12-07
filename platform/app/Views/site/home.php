@@ -80,15 +80,16 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 		<h2><?= t('home.heading.everything-in-one-place', 'Everything for your wedding in one place') ?></h2>
 		<p><?= tl('home.text.your-page-your-guests-your', 'This is where you manage your page, your guests and your money, find the people who make the day happen and join the conversations around it.') ?></p>
 	</div>
-	<div class="mosaic feat reveal">
+	<div class="mosaic feat feat--5 reveal">
 		<?php foreach ([
 			['s-ring', t('home.tile.pages', 'Wedding pages'), t('home.tileline.pages', 'Put your invitation, story, schedule, venue and dress code on one link that you share with guests.'), '/weddings'],
 			['s-users', t('home.tile.rsvp', 'RSVP & guest list'), t('home.tileline.rsvp', 'Guests tell you whether they are coming, without needing an account. You get the guest list and entry passes.'), '/pricing'],
-			['s-gift', t('home.tile.gifts', 'Gifts & spraying'), t('home.tileline.gifts', 'Guests send cash gifts and spray you online, from any country.'), '/pricing'],
+			['s-wallet', t('home.tile.gifts', 'Gifts & spraying'), t('home.tileline.gifts', 'Guests send cash gifts and spray you online, from any country.'), '/pricing'],
 			['s-live', t('home.tile.live', 'Livestream'), t('home.tileline.live', 'Stream the ceremony on your page for family who cannot be there.'), '/pricing'],
 			['s-crown', t('home.tile.chart', 'The Buzz Chart'), t('home.tileline.chart', 'Wedding pages are ranked every week by RSVPs, wishes and shares.'), '/rankings'],
 			['s-store', t('home.tile.vendors', 'Vendors'), t('home.tileline.vendors', 'Find photographers, planners, caterers and gele artists, with reviews from couples.'), '/vendors'],
 			['s-bag', t('home.tile.services', 'Wedding services'), t('home.tileline.services', 'Car hire, honeymoon packages, shortlets and professional home organisation, arranged by our team.'), '/services'],
+			['s-gift', t('home.tile.shop', 'Love Shop'), t('home.tileline.shop', 'Gifts and keepsakes for the couple and their guests, personalised to the wedding.'), '/shop'],
 			['s-heart', t('home.tile.counselling', 'Counselling'), t('home.tileline.counselling', 'Talk to a certified counsellor or therapist, privately and by the hour.'), '/counselling'],
 			['s-chat', t('home.tile.community', 'Anonymous Community'), t('home.tileline.community', 'Ask questions and share worries about relationships, weddings, marriage and family, under any pen name.'), '/community'],
 		] as [$i, $tt, $sub, $href]): ?>
@@ -201,7 +202,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			<?php foreach (array_slice($fresh, 0, 5) as $w): ?>
 				<a class="row-item" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
 					<?= sq((string) $w['cover'], '', 'row-item__pic', false, initials($w)) ?>
-					<span><span class="row-item__t"><?= e(Wedding::names($w)) ?></span><span class="row-item__s"><?= e(trim((string) $w['city'] . ' · ' . Site::tier((string) $w['plan']), ' ·')) ?></span></span>
+					<span><span class="row-item__t"><?= e(Wedding::names($w)) ?></span><span class="row-item__s"><?= e(trim(implode(' & ', Wedding::cities($w)) . ' · ' . Site::tier((string) $w['plan']), ' ·')) ?></span></span>
 					<span class="row-item__end"><?= e(Wedding::short($w)) ?><span class="sub"><?php $dl = Wedding::daysTo($w); echo $dl !== null && $dl >= 0 ? e($dl . ($dl === 1 ? ' day' : ' days')) : ''; ?></span></span>
 				</a>
 			<?php endforeach; ?>
@@ -292,7 +293,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 		<span class="eyebrow"><?= t('home.eyebrow.from-the-blog', 'From the blog') ?></span>
 		<h2><?= t('home.heading.guides-news-interviews', 'Guides, news & interviews') ?></h2>
 	</div>
-	<div class="rail reveal">
+	<div class="rail rail--posts reveal">
 		<?php foreach ($posts as $p): ?>
 			<a class="card" href="<?= e(App::url('/blog/' . $p['slug'])) ?>">
 				<?= sq((string) $p['cover'], '', 'sq--wide') ?>

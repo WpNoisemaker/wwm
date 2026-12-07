@@ -9,8 +9,8 @@ final class RankingsController
         $args = [];
         $where = "visibility = 'public'";
         if ($city !== '') {
-            $where .= ' AND city = ?';
-            $args[] = $city;
+            $where .= ' AND ' . Wedding::inCity();
+            array_push($args, ...Wedding::inCityArgs($city));
         }
         $args[] = 50;
         $rows = Db::all(

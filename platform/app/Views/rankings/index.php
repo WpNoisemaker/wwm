@@ -26,7 +26,7 @@ $max  = max(1, (int) ($rows[0]['buzz'] ?? 1));
 				<a class="podium__item podium__item--<?= $i + 1 ?>" href="<?= e(App::url('/w/' . $w['slug'])) ?>">
 					<span class="podium__rank"><?= dots((string) ($i + 1)) ?></span>
 					<?= sq((string) $w['cover'], Wedding::names($w), '', $i === 0, initials($w)) ?>
-					<span class="card__cap"><span class="card__t"><?= e(Wedding::names($w)) ?></span><span class="card__s"><?= e($w['city']) ?> · <?= e(number_format((int) $w['buzz'])) ?> buzz</span></span>
+					<span class="card__cap"><span class="card__t"><?= e(Wedding::names($w)) ?></span><span class="card__s"><?= e(implode(' & ', Wedding::cities($w))) ?> · <?= e(number_format((int) $w['buzz'])) ?> buzz</span></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
@@ -39,7 +39,7 @@ $max  = max(1, (int) ($rows[0]['buzz'] ?? 1));
 							<span class="num"><?= $i + 4 ?></span>
 							<span>
 								<span class="row-item__t"><?= e(Wedding::names($w)) ?></span>
-								<span class="row-item__s"><?= e(trim((string) $w['city'] . ' · ' . Site::tier((string) $w['plan']), ' ·')) ?></span>
+								<span class="row-item__s"><?= e(trim(implode(' & ', Wedding::cities($w)) . ' · ' . Site::tier((string) $w['plan']), ' ·')) ?></span>
 								<?= meter($pct, '', number_format((int) $w['buzz']), 'slider--thin chart__meter') ?>
 							</span>
 							<?= sq((string) $w['cover'], '', 'row-item__pic', false, initials($w)) ?>

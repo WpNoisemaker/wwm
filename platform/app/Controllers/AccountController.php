@@ -346,6 +346,7 @@ final class AccountController
                 'wed_date'   => ($_POST['date'] ?? '') !== '' ? (string) $_POST['date'] : null,
                 'wed_time'   => ($_POST['time'] ?? '') !== '' ? (string) $_POST['time'] : null,
                 'city'       => trim((string) ($_POST['city'] ?? '')),
+                'cities'     => Wedding::cleanCities((string) ($_POST['cities'] ?? '')),
                 'state'      => trim((string) ($_POST['state'] ?? '')),
                 'country'    => in_array($_POST['country'] ?? '', Wedding::COUNTRIES, true) ? (string) $_POST['country'] : (string) $w['country'],
                 'currency'   => Wedding::CURRENCY[(string) ($_POST['country'] ?? $w['country'])] ?? (string) $w['currency'],
@@ -654,9 +655,19 @@ final class AccountController
         $w = $this->need();
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             Guard::must();
+            if (($_POST['do'] ?? '') !== '') {
+                $this->quizAct($w, (string) $_POST['do']);
+            }
             $d = Wedding::design($w);
             $d['quizzes'] = ['a' => Quiz::clean((array) ($_POST['a'] ?? [])), 'b' => Quiz::clean((array) ($_POST['b'] ?? []))];
             unset($d['quiz']);   // the old single quiz about the couple, if a page still had one
+            // The reward and the closing time are edited here; closing by hand and the winner have their own buttons.
+            $meta = Quiz::meta($w);
+            foreach (['a', 'b'] as $side) {
+                $meta[$side]['prize']  = Quiz::amount((string) ($_POST['meta'][$side]['prize'] ?? ''));
+                $meta[$side]['closes'] = Quiz::closes((string) ($_POST['meta'][$side]['closes'] ?? ''));
+            }
+            $d['quiz_meta'] = $meta;
             Db::update('weddings', ['design' => json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)], 'id = ?', [$w['id']]);
             foreach (['a', 'b'] as $side) {
                 if (!empty($_POST['restart'][$side])) {
@@ -674,7 +685,77 @@ final class AccountController
             'w'       => $w,
             'quizzes' => Quiz::forWedding($w),
             'players' => ['a' => Quiz::players((int) $w['id'], 'a'), 'b' => Quiz::players((int) $w['id'], 'b')],
+            'meta'    => Quiz::meta($w),
+            'tops'    => ['a' => Quiz::board((int) $w['id'], 'a', 1)[0] ?? null, 'b' => Quiz::board((int) $w['id'], 'b', 1)[0] ?? null],
         ]);
+    }
+
+    /** Close or reopen one partner's quiz, or announce its winner with a screenshot of the transfer. */
+    private function quizAct(array $w, string $do): never
+    {
+        $side = ($_POST['side'] ?? '') === 'b' ? 'b' : 'a';
+        $who  = (string) ($side === 'a' ? $w['partner_a'] : $w['partner_b']);
+        $m    = Quiz::meta($w)[$side];
+        $back = static function (string $kind, string $msg): never {
+            Guard::flash($kind, $msg);
+            self::go('/account/quiz');
+        };
+        switch ($do) {
+            case 'close':
+                $m['closed'] = true;
+                Quiz::putMeta((int) $w['id'], $side, $m);
+                $back('ok', $who . '’s quiz is closed. Guests can no longer play. You can now announce the winner.');
+            case 'open':
+                if ($m['winner'] !== null) {
+                    $back('bad', 'Take the announcement down before you reopen the quiz.');
+                }
+                $m['closed'] = false;
+                if ($m['closes'] !== '' && (int) strtotime($m['closes']) <= time()) {
+                    $m['closes'] = '';   // its closing time has passed, so it stays open until they close it
+                }
+                Quiz::putMeta((int) $w['id'], $side, $m);
+                $back('ok', $who . '’s quiz is open again.');
+            case 'announce':
+                if (!Quiz::shut($m)) {
+                    $back('bad', 'Close ' . $who . '’s quiz before you announce the winner.');
+                }
+                if ($m['winner'] !== null) {
+                    $back('bad', 'The winner is already announced.');
+                }
+                $top = Quiz::board((int) $w['id'], $side, 1)[0] ?? null;
+                if (!$top) {
+                    $back('bad', 'Nobody has played ' . $who . '’s quiz yet, so there is no winner to announce.');
+                }
+                $file = $_FILES['proof'] ?? [];
+                if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                    $back('bad', 'Add a screenshot of the transfer to announce the winner.');
+                }
+                if (in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                    $back('bad', 'That screenshot is too big. Try a smaller one.');
+                }
+                $proof = Images::store($file, 'quiz/' . (int) $w['id']);
+                if ($proof === null) {
+                    $back('bad', 'That file could not be used. The screenshot must be a JPEG, PNG or WebP image under 12 MB.');
+                }
+                $m['winner'] = [
+                    'name'  => (string) $top['name'],
+                    'score' => (int) $top['score'],
+                    'total' => (int) $top['total'],
+                    'proof' => $proof,
+                    'note'  => mb_substr(trim((string) preg_replace('/\s+/', ' ', (string) ($_POST['note'] ?? ''))), 0, 200),
+                    'at'    => date('Y-m-d H:i'),
+                ];
+                Quiz::putMeta((int) $w['id'], $side, $m);
+                $back('ok', 'Announced. ' . $top['name'] . ' is the winner of ' . $who . '’s quiz, and everyone can see it on your page.');
+            case 'unannounce':
+                if ($m['winner'] !== null) {
+                    Quiz::dropProof((string) ($m['winner']['proof'] ?? ''));
+                }
+                $m['winner'] = null;
+                Quiz::putMeta((int) $w['id'], $side, $m);
+                $back('ok', 'The announcement is down. ' . $who . '’s quiz stays closed.');
+        }
+        self::go('/account/quiz');
     }
 
     /**

@@ -73,6 +73,7 @@ CREATE TABLE weddings (
   wed_date    DATE         NULL,
   wed_time    TIME         NULL,
   city        VARCHAR(120) NOT NULL DEFAULT '',
+  cities      VARCHAR(255) NOT NULL DEFAULT '',
   state       VARCHAR(120) NOT NULL DEFAULT '',
   country     VARCHAR(80)  NOT NULL DEFAULT 'Nigeria',
   venue       VARCHAR(255) NOT NULL DEFAULT '',

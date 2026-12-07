@@ -20,7 +20,7 @@ final class Site
             'top'      => Wedding::top(5),
             'trending' => self::trending(4),
             'wall'     => self::wall(7),
-            'posts'    => self::posts(3),
+            'posts'    => self::posts(4),
             'stats'    => self::stats(),
         ];
     }

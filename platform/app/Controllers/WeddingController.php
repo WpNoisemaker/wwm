@@ -65,7 +65,8 @@ final class WeddingController
         echo '<div class="rail">';
         foreach ($rows as $w) {
             $km = (float) $w['km'];
-            $away = $km < 15 ? 'In ' . (string) $w['city'] : number_format($km < 100 ? round($km) : round($km, -1)) . ' km · ' . (string) $w['city'];
+            $nc = (string) ($w['near_city'] ?? $w['city']);
+            $away = $km < 15 ? 'In ' . $nc : number_format($km < 100 ? round($km) : round($km, -1)) . ' km · ' . $nc;
             echo wedding_card($w, $away . ' · ' . Wedding::short($w), Site::tier((string) $w['plan']), '', $ranks[(int) $w['id']] ?? 0);
         }
         echo '</div>';
@@ -180,13 +181,15 @@ final class WeddingController
         View::render('wedding/show', [
             'wed'      => true,
             'wtpl'     => $design['key'],
+            'sheets'   => $design['key'] === 'lace' ? ['assets/css/lace.css'] : [],
+            'scripts'  => $design['key'] === 'lace' ? ['assets/js/lace.js'] : [],
             'fixTheme' => $design['theme'] === 'auto' ? null : $design['theme'],
             'tone'     => (string) $w['plan'] === 'free' ? 'mono' : '',
             'ink'      => $design['ink'] === 'dark' ? 'dark' : '',
             'themeColor'      => $design['theme'] === 'auto' ? ((string) $w['plan'] === 'free' ? '#6E6E6E' : '#6F8590') : $design['swatch'][0],
             'themeColorNight' => $design['theme'] === 'auto' ? ((string) $w['plan'] === 'free' ? '#141414' : '#1E242E') : $design['swatch'][0],
             // The preview is the couple: their photo, names, date and city. A private page keeps the brand's.
-            'ogImage'  => (string) $w['visibility'] === 'public' ? Share::url('w', (string) $w['slug'], implode('|', [$w['cover'], Wedding::names($w), $w['wed_date'], $w['city'], $w['country'], $w['plan'], $w['design']])) : null,
+            'ogImage'  => (string) $w['visibility'] === 'public' ? Share::url('w', (string) $w['slug'], implode('|', [$w['cover'], Wedding::names($w), $w['wed_date'], $w['wed_time'], $w['city'], $w['cities'] ?? '', $w['country'], $w['venue'], $w['plan'], Share::hashtag($w), implode(',', $design['swatch'])])) : null,
             'ogTitle'  => Wedding::names($w) . ' are getting married',
             'ogDesc'   => trim(Wedding::when($w) . ' · ' . Wedding::place($w), ' ·') . '. ' . (trim((string) $w['tagline']) !== '' ? trim((string) $w['tagline']) . ' ' : '') . 'RSVP, send a gift and leave them a note.',
             'ogAlt'    => Wedding::names($w) . ', ' . Wedding::when($w),
@@ -572,6 +575,10 @@ final class WeddingController
         if (!$qs) {
             self::back($slug, 'quiz');
         }
+        if (Quiz::shut(Quiz::meta($w)[$side])) {
+            Guard::flash('bad', $who . '’s quiz is closed, so it no longer takes answers.');
+            self::back($slug, 'quiz');
+        }
         if (!empty($_SESSION['quiz'][(int) $w['id']][$side])) {
             Guard::flash('bad', 'You have already played ' . $who . '’s quiz. Your score is on the leaderboard.');
             self::back($slug, 'quiz');
@@ -599,6 +606,39 @@ final class WeddingController
         $line = $score === $total ? 'Full marks. ' : ($score >= $total - 1 ? 'So close. ' : '');
         Guard::flash('ok', $line . 'You scored ' . $score . ' out of ' . $total . ' on ' . $who . '’s quiz. You are number ' . $rank . ' on the leaderboard.');
         self::back($slug, 'quiz');
+    }
+
+    /** One partner's leaderboard as it stands, for the page to refresh while the quiz is on screen. */
+    public function quizBoard(string $slug): void
+    {
+        $w = Wedding::bySlug($slug);
+        $mine = $w && Auth::check() && (int) $w['owner_id'] === Auth::id();
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        if (!$w || !Wedding::has($w, 'squad') || ((string) $w['visibility'] !== 'public' && !$mine && !Wedding::unlocked($w))) {
+            http_response_code(404);
+            echo '{"ok":false}';
+            exit;
+        }
+        $side = ($_GET['side'] ?? '') === 'b' ? 'b' : 'a';
+        $me = $_SESSION['quiz'][(int) $w['id']][$side] ?? null;   // to mark the guest's own row
+        $rows = [];
+        foreach (Quiz::board((int) $w['id'], $side, 10) as $i => $b) {
+            $rows[] = [
+                'rank'  => $i + 1,
+                'name'  => (string) $b['name'],
+                'score' => (int) $b['score'],
+                'total' => (int) $b['total'],
+                'me'    => $me && (string) $b['name'] === (string) $me['name'] && (int) $b['score'] === (int) $me['score'],
+            ];
+        }
+        echo json_encode([
+            'ok'      => true,
+            'side'    => $side,
+            'players' => Quiz::players((int) $w['id'], $side),
+            'closed'  => Quiz::shut(Quiz::meta($w)[$side]),
+            'rows'    => $rows,
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /** "Remind me": an email when the livestream link is added, and again just before it starts. */

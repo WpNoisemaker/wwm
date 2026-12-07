@@ -111,7 +111,7 @@ final class Wedding
     private static function blob(): string
     {
         return "CONCAT_WS(' ', w.partner_a, w.partner_b, w.hashtag, w.tagline, w.template, w.venue,"
-             . " w.city, w.state, w.country, w.slug,"
+             . " w.city, w.cities, w.state, w.country, w.slug,"
              . " COALESCE((SELECT GROUP_CONCAT(CONCAT_WS(' ', p.title, p.kind, p.venue) SEPARATOR ' ')"
              . " FROM programs p WHERE p.wedding_id = w.id), ''))";
     }
@@ -157,8 +157,8 @@ final class Wedding
 
         $city = trim((string) ($f['city'] ?? ''));
         if ($city !== '') {
-            $where[] = 'w.city = ?';
-            $args[]  = $city;
+            $where[] = self::inCity('w.');
+            array_push($args, ...self::inCityArgs($city));
         }
 
         $country = trim((string) ($f['country'] ?? ''));
@@ -257,10 +257,18 @@ final class Wedding
     {
         $here = Places::nearest($lat, $lng);
         $out = [];
-        foreach (Db::all("SELECT * FROM weddings WHERE visibility = 'public' AND city <> ''") as $w) {
-            $at = Places::at((string) $w['city']);
-            if ($at) {
-                $w['km'] = Places::km($lat, $lng, $at[0], $at[1]);
+        foreach (Db::all("SELECT * FROM weddings WHERE visibility = 'public' AND (city <> '' OR cities <> '')") as $w) {
+            foreach (self::cities($w) as $c) {
+                $at = Places::at($c);
+                if ($at) {
+                    $km = Places::km($lat, $lng, $at[0], $at[1]);
+                    if (!isset($w['km']) || $km < $w['km']) {
+                        $w['km'] = $km;
+                        $w['near_city'] = $c;
+                    }
+                }
+            }
+            if (isset($w['km'])) {
                 $out[] = $w;
             }
         }
@@ -320,11 +328,59 @@ final class Wedding
     public static function cityList(int $n = 24, string $country = ''): array
     {
         $in = $country !== '' ? ' AND country = ?' : '';
-        return Db::all(
-            "SELECT city, COUNT(*) n FROM weddings
-             WHERE visibility = 'public' AND city <> ''$in GROUP BY city ORDER BY n DESC, city LIMIT ?",
-            $country !== '' ? [$country, $n] : [$n]
-        );
+        $count = [];
+        foreach (Db::all("SELECT city, cities FROM weddings WHERE visibility = 'public' AND (city <> '' OR cities <> '')$in", $country !== '' ? [$country] : []) as $r) {
+            foreach (self::cities($r) as $c) {
+                $count[$c] = ($count[$c] ?? 0) + 1;
+            }
+        }
+        uksort($count, static fn ($a, $b) => [$count[$b], $a] <=> [$count[$a], $b]);
+        $out = [];
+        foreach (array_slice($count, 0, $n, true) as $c => $k) {
+            $out[] = ['city' => (string) $c, 'n' => $k];
+        }
+        return $out;
+    }
+
+    /** SQL for "this wedding happens in that city": its main city, or one of the other cities it lists. */
+    public static function inCity(string $alias = ''): string
+    {
+        return "({$alias}city = ? OR CONCAT(',', {$alias}cities, ',') LIKE ?)";
+    }
+
+    /** @return array{0:string,1:string} the two values for inCity(). */
+    public static function inCityArgs(string $city): array
+    {
+        return [$city, '%,' . str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $city) . ',%'];
+    }
+
+    /**
+     * Every city the celebrations happen in, in the couple's order: "Kano, Ilorin" gives both.
+     * Falls back to the main city.
+     *
+     * @return list<string>
+     */
+    public static function cities(array $w): array
+    {
+        $list = array_filter(array_map('trim', explode(',', (string) ($w['cities'] ?? ''))), static fn ($c) => $c !== '');
+        $main = trim((string) ($w['city'] ?? ''));
+        if (!$list && $main !== '') {
+            $list = [$main];
+        }
+        return array_values(array_unique($list));
+    }
+
+    /** The cities list cleaned for saving: "kano ,  Ilorin" becomes "Kano,Ilorin". */
+    public static function cleanCities(string $raw): string
+    {
+        $list = [];
+        foreach (preg_split('/[,;&\/]+|\band\b/i', $raw) ?: [] as $c) {
+            $c = trim(preg_replace('/\s+/', ' ', $c) ?? '');
+            if ($c !== '' && mb_strlen($c) <= 60) {
+                $list[mb_strtolower($c)] = mb_convert_case($c, MB_CASE_TITLE);
+            }
+        }
+        return mb_substr(implode(',', array_slice(array_values($list), 0, 4)), 0, 255);
     }
 
     /**
@@ -685,7 +741,7 @@ final class Wedding
     /** "Lagos" at home, "London, United Kingdom" abroad: the city, and the country when it is not Nigeria. */
     public static function place(array $w): string
     {
-        $city = trim((string) ($w['city'] ?? ''));
+        $city = implode(' & ', self::cities($w));
         $country = trim((string) ($w['country'] ?? ''));
         if ($country === '' || $country === 'Nigeria') {
             return $city;
@@ -702,7 +758,8 @@ final class Wedding
     /** Where it is happening, as one line, skipping the parts that are blank. */
     public static function where(array $w): string
     {
-        $bits = array_filter([trim((string) $w['venue']), trim((string) $w['city']), trim((string) $w['state'])]);
+        $many = count(self::cities($w)) > 1;
+        $bits = array_filter([trim((string) $w['venue']), implode(' & ', self::cities($w)), $many ? '' : trim((string) $w['state'])]);
         $bits = array_values(array_unique($bits));
         return $bits ? implode(' · ', $bits) : '';
     }

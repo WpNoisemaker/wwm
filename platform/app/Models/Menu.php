@@ -18,6 +18,7 @@ final class Menu
             ['Buzz Chart', '/rankings', 'chart'],
             ['Vendors', '/vendors', 'store'],
             ['Services', '/services', 'bag'],
+            ['Love Shop', '/shop', 'gift'],
             ['Counselling', '/counselling', 'heart'],
             ['Anonymous Community', '/community', 'chat'],
             ['Blog', '/blog', 'book'],
@@ -25,13 +26,12 @@ final class Menu
         ],
         'phone' => [
             ['Search', '/search', 'search'],
-            ['Services', '/services', 'bag'],
             ['About us', '/about', 'info'],
             ['Help', '/help', 'shield'],
         ],
         'footer' => [
             ['Platform', [['Wedding pages', '/weddings'], ['Buzz Chart', '/rankings'], ['Anonymous Community', '/community'], ['Blog', '/blog']]],
-            ['Services', [['Wedding services', '/services'], ['Counselling', '/counselling'], ['Vendors', '/vendors'], ['Pricing', '/pricing']]],
+            ['Services', [['Wedding services', '/services'], ['Love Shop', '/shop'], ['Counselling', '/counselling'], ['Vendors', '/vendors'], ['Pricing', '/pricing']]],
             ['Samples', [['Premium page', '/w/ibrahim-ummi'], ['Free page', '/w/kola-lara']]],
             ['Help', [['Help', '/help'], ['About', '/about'], ['Team', '/about/team'], ['Terms & conditions', '/terms'], ['Privacy policy', '/privacy'],
                       ['Refund policy', '/refunds'], ['Community guidelines', '/community-guidelines'], ['Cookies', '/cookies']]],

@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1'];
 
     public static function run(): void
     {
@@ -43,6 +43,9 @@ final class Upgrade
                     'demo-auto-1'          => self::demoAuto(),
                     'addons-1'             => self::addons(),
                     'rename-twa-1'         => self::renameBrand(),
+                    'cities-1'             => Db::val("SHOW COLUMNS FROM weddings LIKE 'cities'") ?: Db::run("ALTER TABLE weddings ADD COLUMN cities VARCHAR(255) NOT NULL DEFAULT '' AFTER city"),
+                    'iu-society-1'         => self::ibrahimUmmiSociety(),
+                    'shop-menu-1'          => self::shopMenu(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -92,6 +95,55 @@ final class Upgrade
         }
         $set['design'] = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         Db::update('weddings', $set, 'id = ?', [$w['id']]);
+    }
+
+    /**
+     * Ibrahim & Ummi move to High Society in their own design, Just U and I: their crest, their
+     * hashtag, both their cities, a sample livestream video and a few wishes on the wall. Only fills
+     * what is still empty, so anything the couple has set themselves stays.
+     */
+    private static function ibrahimUmmiSociety(): void
+    {
+        $w = Db::one("SELECT id, plan, template, hashtag, city, cities, design FROM weddings WHERE slug = 'ibrahim-ummi'");
+        if (!$w) {
+            return;
+        }
+        $d = json_decode((string) $w['design'], true) ?: [];
+        $custom = array_filter(array_map('trim', explode(',', (string) ($d['custom'] ?? ''))));
+        $d['custom'] = implode(',', array_unique(array_merge($custom, ['ivory', 'lace'])));
+        $d += ['crest' => 'UI', 'crest_line' => 'Ummi + Ibrahim'];
+        if (trim((string) ($d['live_url'] ?? '')) === '' && empty($d['live_video'])) {
+            $d['live_video'] = 'video/iu-live-sample.mp4';
+            $d['live_poster'] = 'video/iu-live-sample.jpg';
+        }
+        $set = ['plan' => 'society', 'design' => json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)];
+        if (in_array((string) $w['template'], ['', 'ivory'], true)) {
+            $set['template'] = 'lace';
+        }
+        if (trim((string) $w['hashtag']) === '') {
+            $set['hashtag'] = '#JustUandI';
+        }
+        if (trim((string) $w['cities']) === '') {
+            $set['cities'] = 'Kano,Ilorin';
+        }
+        Db::update('weddings', $set, 'id = ?', [$w['id']]);
+
+        if ((int) Db::val("SELECT COUNT(*) FROM wall WHERE wedding_id = ? AND kind IN ('note','voice')", [$w['id']]) === 0) {
+            $wishes = [
+                ['Aisha B.', 'Barakallahu lakuma wa baraka alaikuma. May your home be full of peace, patience and laughter.'],
+                ['Tunde A.', 'Ibrahim and Ummi, may your table never be empty and your hearts never be far apart.'],
+                ['Halima S.', 'Kano to Ilorin, we are coming! So happy for you both. #JustUandI'],
+                ['Yusuf M.', 'Wishing you a lifetime of friendship, mercy and love. Congratulations!'],
+                ['Mariam O.', 'Two kind hearts, one beautiful road. May it be easy and blessed for you.'],
+                ['Kemi A.', 'Congratulations to a graceful couple. See you at the Wolimah!'],
+                ['Abdullahi K.', 'May your love grow stronger with every year. Ameen.'],
+                ['Zainab I.', 'Just U and I, and all of us cheering you on. Congratulations!'],
+            ];
+            foreach ($wishes as $i => [$name, $body]) {
+                Db::insert('wall', ['wedding_id' => $w['id'], 'kind' => 'note', 'name' => $name, 'body' => $body, 'status' => 'live',
+                    'created_at' => date('Y-m-d H:i:s', time() - (count($wishes) - $i) * 5400)]);
+            }
+        }
     }
 
     /**
@@ -345,6 +397,46 @@ final class Upgrade
     {
         foreach (['author', 'body', 'source'] as $col) {
             Db::run("UPDATE posts SET `$col` = REPLACE(REPLACE(`$col`, 'Wedding Websites &amp; More', 'Top Weddings Africa'), 'Wedding Websites & More', 'Top Weddings Africa') WHERE `$col` LIKE '%Wedding Websites%'");
+        }
+    }
+
+    /** The Love Shop joins the main menu and the footer on a site whose menus HQ has already saved. */
+    private static function shopMenu(): void
+    {
+        $menus = json_decode(Site::setting('menus', ''), true);
+        if (!is_array($menus)) {
+            return;   // nothing saved: the default menus already list the shop
+        }
+        $url = static fn ($r): string => is_array($r) ? rtrim((string) ($r[1] ?? ''), '/') : '';
+        // Into a list of links: after Services when it is there, otherwise at the end.
+        $add = static function (array $rows, array $row) use ($url): array {
+            $at = array_search('/services', array_map($url, $rows), true);
+            array_splice($rows, $at === false ? count($rows) : $at + 1, 0, [$row]);
+            return $rows;
+        };
+        $changed = false;
+        if (is_array($menus['main'] ?? null) && $menus['main'] && !in_array('/shop', array_map($url, $menus['main']), true)) {
+            $menus['main'] = $add(array_values($menus['main']), ['Love Shop', '/shop', 'gift']);
+            $changed = true;
+        }
+        if (is_array($menus['footer'] ?? null) && $menus['footer']) {
+            $groups = array_values($menus['footer']);
+            $links = array_map(static fn ($g) => array_map($url, array_values((array) ($g[1] ?? []))), $groups);
+            if (!in_array('/shop', array_merge(...$links), true)) {
+                $pick = 0;
+                foreach ($links as $i => $l) {
+                    if (in_array('/services', $l, true)) {
+                        $pick = $i;
+                        break;
+                    }
+                }
+                $groups[$pick][1] = $add(array_values((array) ($groups[$pick][1] ?? [])), ['Love Shop', '/shop']);
+                $menus['footer'] = $groups;
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            Db::run('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', ['menus', json_encode($menus, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)]);
         }
     }
 }

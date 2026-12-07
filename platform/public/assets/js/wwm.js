@@ -807,6 +807,67 @@
 			r.closest('.quiz__opts').querySelectorAll('label').forEach(function (l) { l.classList.toggle('is-on', l.contains(r)); });
 			buzz();
 		});
+		// Closed: the form goes, the chip says so and the board is final. The server refuses late answers anyway.
+		var qShut = function (side) {
+			var f = side.querySelector('form.quiz');
+			if (f) {
+				var n = d.createElement('div'); n.className = 'glass glass--plain quiz quiz--shut';
+				n.innerHTML = '<span class="quiz-shut__i" aria-hidden="true">' + ico('lock') + '</span><p class="quiz-shut__t">This quiz is closed</p><p class="quiz__score">It no longer takes answers. See how everyone did on the leaderboard.</p>';
+				f.parentNode.replaceChild(n, f);
+			}
+			var c = side.querySelector('[data-quiz-when]');
+			if (c && !c.classList.contains('is-shut')) { c.removeAttribute('data-closes'); c.classList.add('is-shut'); c.innerHTML = ico('lock') + '<span>Closed</span>'; }
+			var l = side.querySelector('[data-board-live]'); if (l) { l.classList.add('is-final'); l.textContent = 'Final'; }
+		};
+		// "Closes in 3d 4h", counted down on the page.
+		var qLeft = function (s) {
+			var dd = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.max(1, Math.floor(s % 3600 / 60));
+			return dd > 0 ? dd + 'd ' + h + 'h' : (h > 0 ? h + 'h ' + m + 'm' : m + 'm');
+		};
+		var qTick = function () {
+			d.querySelectorAll('[data-quiz-when][data-closes]').forEach(function (c) {
+				var s = +c.getAttribute('data-closes') - Date.now() / 1000, side = c.closest('[data-quiz-side]');
+				if (s <= 0) { if (side) { qShut(side); } return; }
+				var b = c.querySelector('[data-quiz-left]'); if (b) { b.textContent = qLeft(s); }
+			});
+		};
+		qTick(); setInterval(qTick, 30000);
+		// Each leaderboard refreshes in place while it is on screen and the tab is in view.
+		d.querySelectorAll('[data-quiz-board]').forEach(function (box) {
+			var side = box.closest('[data-quiz-side]'), list = box.querySelector('[data-board-list]'), empty = box.querySelector('[data-board-empty]'), count = box.querySelector('[data-board-n]');
+			var seen = false, busy = false, sig = '';
+			var draw = function (j) {
+				var s = JSON.stringify([j.rows, j.players, j.closed]); if (s === sig) { return; }
+				sig = s;
+				var old = {}; list.querySelectorAll('[data-row]').forEach(function (r) { old[r.getAttribute('data-row')] = 1; });
+				var frag = d.createDocumentFragment();
+				j.rows.forEach(function (r, i) {
+					var li = d.createElement('li'), key = r.name + '|' + r.score;
+					li.className = 'board__row' + (i === 0 ? ' is-top' : '') + (r.me ? ' is-me' : '') + (old[key] ? '' : ' is-new');
+					li.setAttribute('data-row', key);
+					var a = d.createElement('span'); a.className = 'board__rank'; a.textContent = r.rank;
+					var b = d.createElement('span'); b.className = 'board__name'; b.textContent = r.name;
+					var c = d.createElement('span'); c.className = 'board__score'; c.textContent = r.score;
+					var t = d.createElement('span'); t.textContent = '/' + r.total; c.appendChild(t);
+					li.appendChild(a); li.appendChild(b); li.appendChild(c); frag.appendChild(li);
+				});
+				list.innerHTML = ''; list.appendChild(frag);
+				list.hidden = !j.rows.length; if (empty) { empty.hidden = !!j.rows.length; }
+				if (count) { count.textContent = j.players + ' played'; }
+				if (j.closed && side) { qShut(side); }
+			};
+			var check = function () {
+				if (!seen || d.hidden || busy) { return; }
+				busy = true;
+				fetch(box.getAttribute('data-quiz-board'), { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+					.then(function (r) { return r.ok ? r.json() : null; })
+					.then(function (j) { if (j && j.ok) { draw(j); } })
+					.catch(function () {}).then(function () { busy = false; });
+			};
+			if ('IntersectionObserver' in W) { new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) { check(); } }).observe(box); } else { seen = true; }
+			setInterval(check, 12000);
+			d.addEventListener('visibilitychange', check);
+		});
 	}
 
 	/* ---------- voice notes on the wall: record in the browser, play like a message ---------- */

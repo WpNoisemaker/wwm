@@ -101,6 +101,92 @@ final class Quiz
         );
     }
 
+    /* ------------------------------------------------------------ reward, closing time, winner */
+
+    /**
+     * The couple's settings for each partner's quiz, kept in the design JSON under 'quiz_meta':
+     * a cash reward for whoever tops the board, when it closes, whether they closed it by hand,
+     * and the winner once announced ([name, score, total, proof, note, at]).
+     *
+     * @return array{a:array,b:array}
+     */
+    public static function meta(array $w): array
+    {
+        $raw = Wedding::design($w)['quiz_meta'] ?? [];
+        $out = [];
+        foreach (['a', 'b'] as $side) {
+            $m = is_array($raw[$side] ?? null) ? $raw[$side] : [];
+            $win = $m['winner'] ?? null;
+            $out[$side] = [
+                'prize'  => max(0, (int) ($m['prize'] ?? 0)),
+                'closes' => self::closes((string) ($m['closes'] ?? '')),
+                'closed' => !empty($m['closed']),
+                'winner' => is_array($win) && trim((string) ($win['name'] ?? '')) !== '' ? $win : null,
+            ];
+        }
+        return $out;
+    }
+
+    /** No more answers: closed by hand, the closing time has passed, or a winner is out. */
+    public static function shut(array $m): bool
+    {
+        return $m['closed'] || $m['winner'] !== null || ($m['closes'] !== '' && (int) strtotime($m['closes']) <= time());
+    }
+
+    /** Save one partner's settings into the design as it stands now, so nothing else is overwritten. */
+    public static function putMeta(int $weddingId, string $side, array $m): void
+    {
+        $d = Wedding::design(['design' => Db::val('SELECT design FROM weddings WHERE id = ?', [$weddingId], '')]);
+        $all = is_array($d['quiz_meta'] ?? null) ? $d['quiz_meta'] : [];
+        $all[$side] = ['prize' => (int) $m['prize'], 'closes' => (string) $m['closes'], 'closed' => (bool) $m['closed'], 'winner' => $m['winner']];
+        $d['quiz_meta'] = $all;
+        Db::update('weddings', ['design' => json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)], 'id = ?', [$weddingId]);
+    }
+
+    /** "100,000" or "100000" as a whole number; anything else is no reward. */
+    public static function amount(string $raw): int
+    {
+        $raw = str_replace([',', ' ', '_'], '', trim($raw));
+        return preg_match('/^\d{1,12}(\.\d+)?$/', $raw) ? (int) floor((float) $raw) : 0;
+    }
+
+    /** A closing time from the form ("2026-12-23T18:00") or the store ("2026-12-23 18:00"); '' when there is none. */
+    public static function closes(string $raw): string
+    {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/', trim($raw), $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1]) || (int) $m[4] > 23 || (int) $m[5] > 59) {
+            return '';
+        }
+        return "$m[1]-$m[2]-$m[3] $m[4]:$m[5]";
+    }
+
+    /** "3d 4h", "5h 20m", "12m": how long until it closes. */
+    public static function left(string $closes): string
+    {
+        $s = max(0, (int) strtotime($closes) - time());
+        $d = intdiv($s, 86400);
+        $h = intdiv($s % 86400, 3600);
+        $m = max(1, intdiv($s % 3600, 60));
+        return $d > 0 ? $d . 'd ' . $h . 'h' : ($h > 0 ? $h . 'h ' . $m . 'm' : $m . 'm');
+    }
+
+    /** "Wed 23 Dec, 6:00pm". */
+    public static function at(string $closes): string
+    {
+        return date('D j M, g:ia', (int) strtotime($closes));
+    }
+
+    /** Remove an announced winner's transfer screenshot and its copies. */
+    public static function dropProof(string $proof): void
+    {
+        if (!preg_match('#^uploads/quiz/\d+/[a-f0-9]+\.jpg$#', $proof)) {
+            return;
+        }
+        $stem = App::root() . '/public/assets/' . substr($proof, 0, -4);
+        foreach (['.jpg', '.webp', '-640.jpg', '-640.webp'] as $ext) {
+            @unlink($stem . $ext);
+        }
+    }
+
     /**
      * Cleans what the couple typed in the quiz editor: up to eight questions per partner, each with
      * two to four answers and one of them marked right. Blank rows are dropped.

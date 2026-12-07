@@ -31,6 +31,10 @@ $og    = $ogImage ?? img_url(timg('site.image.share', 'brand/og.jpg'));
 $origin = (string) preg_replace('#^(https?://[^/]+).*$#', '$1', (string) App::config('url'));
 $canon  = $canonical ?? ($origin . strtok((string) ($_SERVER['REQUEST_URI'] ?? '/'), '?'));
 $ogTitle = $ogTitle ?? ($title ?? 'Top Weddings Africa');
+// A wedding with a hashtag is shared as "Ibrahim & Ummi · #JustUandI".
+if ($wed && !empty($w['slug']) && Share::hashtag($w) !== '') {
+    $ogTitle = Wedding::names($w) . ' · ' . Share::hashtag($w);
+}
 $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the invitation, RSVP, gifts, spraying and livestream on one link.');
 ?>
 <!doctype html>
@@ -67,7 +71,8 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <meta name="twitter:image" content="<?= e($og) ?>">
 <link rel="preload" as="font" type="font/woff2" href="<?= e(App::url('assets/fonts/urbanist-latin.woff2')) ?>" crossorigin>
 <link rel="stylesheet" href="<?= e(App::asset('assets/css/wwm.css')) ?>">
-<?php if (!$fixTheme): ?>
+<?php foreach (($sheets ?? []) as $sheet): ?><link rel="stylesheet" href="<?= e(App::asset($sheet)) ?>">
+<?php endforeach; ?><?php if (!$fixTheme): ?>
 <script>(function(){var t='night',q=new URLSearchParams(location.search).get('theme');try{if(localStorage.getItem('wwm-theme')==='day')t='day'}catch(e){}if(q==='day'||q==='night')t=q;document.documentElement.setAttribute('data-theme',t)})()</script>
 <?php endif; ?>
 <script type="speculationrules"><?= json_encode(['prefetch' => [[
@@ -119,5 +124,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <?php endif; ?>
 <?php if (Fx::$used): ?><script type="application/json" id="fx-rates" data-cur="<?= e(Fx::pick()) ?>" data-src="<?= e(Fx::$src) ?>"><?= Fx::forScript() ?></script><?php endif; ?>
 <script src="<?= e(App::asset('assets/js/wwm.js')) ?>" defer></script>
+<?php foreach (($scripts ?? []) as $js): ?><script src="<?= e(App::asset($js)) ?>" defer></script>
+<?php endforeach; ?>
 </body>
 </html>

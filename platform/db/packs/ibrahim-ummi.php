@@ -2,7 +2,7 @@
 /**
  * Couple pack: Ibrahim Bello & Ummahani Musa Tahir ("Ibrahim & Ummi").
  *
- * Their Premium page in the Ivory & Gold design, carried over from the old site with everything
+ * Their High Society page in their own design, Just U and I (Ivory & Gold is kept as a choice), carried over from the old site with everything
  * they had written: the five events, the diary of their story, the squad, the registry and the
  * quiz. It is added once and never overwrites a page or an account that already exists. The
  * password is kept only as the hash the old site stored, so their existing password still works.
@@ -17,24 +17,29 @@ return [
         'slug'      => 'ibrahim-ummi',
         'partner_a' => 'Ibrahim',
         'partner_b' => 'Ummi',
-        'hashtag'   => '',
+        'hashtag'   => '#JustUandI',
         'tagline'   => 'From a friend’s introduction to a Wolimah in Ilorin.',
         'story'     => "A friend was certain we would suit each other. She was right. The first conversation ran late into the night, and by morning we both knew this was a road worth walking.",
         'wed_date'  => '2026-12-24',
         'wed_time'  => '18:00:00',
         'city'      => 'Ilorin',
+        'cities'    => 'Kano,Ilorin',
         'state'     => 'Kwara',
         'country'   => 'Nigeria',
         'venue'     => 'Are Osan',
         'cover'     => 'couples/ibrahim-ummi/couple-terrace.jpg',
-        'plan'      => 'premium',
-        'template'  => 'ivory',
+        'plan'      => 'society',
+        'template'  => 'lace',
         'currency'  => 'NGN',
         'visibility'=> 'public',
         'buzz'      => 4890,
         'views'     => 8600,
         'design'    => [
-            'custom'   => 'ivory',
+            'custom'   => 'ivory,lace',
+            'crest'    => 'UI',
+            'crest_line' => 'Ummi + Ibrahim',
+            'live_video' => 'video/iu-live-sample.mp4',
+            'live_poster' => 'video/iu-live-sample.jpg',
             'primary'  => '#7A5C3A',
             'accent'   => '#C3A46A',
             'photo2'   => 'couples/ibrahim-ummi/couple-together.jpg',

@@ -69,7 +69,7 @@ $filtered = $f['q'] !== '' || $f['plan'] !== '' || $f['city'] !== '';
 		<div class="cards gap-t-sm">
 			<?php foreach ($rows as $ci => $w): ?>
 				<?php if ($ci === 6): ?><?= Promo::html('cards', 2) ?><?php endif; ?>
-				<?= wedding_card($w, trim(Wedding::short($w) . ' · ' . (string) $w['city'], ' ·'), Site::tier((string) $w['plan']), '', $ranks[(int) $w['id']] ?? 0) ?>
+				<?= wedding_card($w, trim(Wedding::short($w) . ' · ' . implode(' & ', Wedding::cities($w)), ' ·'), Site::tier((string) $w['plan']), '', $ranks[(int) $w['id']] ?? 0) ?>
 			<?php endforeach; ?>
 		</div>
 		<?= pager($page, $pages, ['q' => $f['q'], 'plan' => $f['plan'], 'city' => $f['city'], 'sort' => $f['sort'] === 'trending' ? '' : $f['sort']]) ?>

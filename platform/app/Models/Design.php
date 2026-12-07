@@ -29,6 +29,7 @@ final class Design
         'keepsake' => ['Keepsake', 'premium', 'Like an album: two prints tilted on the page, held with tape, and small hearts.', 'day', 'dark', 'album', ['#F3EDE3', '#3E5C76']],
         'savannah' => ['Savannah', 'premium', 'The day sky at golden hour: amber into terracotta, a round sun photo and an acacia on the horizon.', 'day', 'light', 'horizon', ['#E8A06A', '#F3CF96']],
         'owambe'   => ['Owambe',   'premium', 'The party: deep emerald, confetti tiles, chunky buttons and everything a little louder.', 'night', 'light', 'party', ['#0B5A47', '#F4B400']],
+        'lace'     => ['Just U and I', 'custom', 'Made for Ibrahim & Ummi: cream and gold lace, a sealed envelope that opens, and drawings that sketch themselves in as you scroll.', 'day', 'dark', 'lace', ['#F7EFE4', '#9C7A3C']],
         'ivory'    => ['Ivory & Gold', 'custom', 'Made for Ibrahim & Ummi: ivory, beige and champagne gold, an invitation card and a diary of their story.', 'day', 'dark', 'invite', ['#FBF7EF', '#C3A46A']],
     ];
 
@@ -53,8 +54,7 @@ final class Design
         }
         if (self::ALL[$want][1] === 'custom') {
             // A custom design belongs to the couple it was made for.
-            $d = Wedding::design($w);
-            if (($d['custom'] ?? '') !== $want) {
+            if (!in_array($want, self::custom($w), true)) {
                 return self::get('royal');
             }
         }
@@ -67,11 +67,17 @@ final class Design
         $out = [];
         foreach (self::ALL as $k => $row) {
             if ($row[1] === 'custom') {
-                if ((Wedding::design($w)['custom'] ?? '') === $k) { $out[$k] = $row[0]; }
+                if (in_array($k, self::custom($w), true)) { $out[$k] = $row[0]; }
                 continue;
             }
             $out[$k] = $row[0];
         }
         return $out;
+    }
+
+    /** The custom designs made for this couple: "ivory,lace" gives both. @return list<string> */
+    public static function custom(array $w): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', (string) (Wedding::design($w)['custom'] ?? '')))));
     }
 }

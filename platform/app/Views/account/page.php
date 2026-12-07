@@ -23,6 +23,7 @@ $isPremium = Wedding::rank((string) $w['plan']) >= Wedding::rank('premium');
 				<label class="field span-2"><span>Venue</span><input class="input" name="venue" value="<?= e($w['venue']) ?>"></label>
 				<label class="field"><span>City</span><input class="input" name="city" value="<?= e($w['city']) ?>"></label>
 				<label class="field"><span>State or region</span><input class="input" name="state" value="<?= e($w['state']) ?>"></label>
+				<label class="field span-2"><span>All the cities, if the celebrations are in more than one</span><input class="input" name="cities" maxlength="255" value="<?= e(implode(', ', array_filter(explode(',', (string) ($w['cities'] ?? ''))))) ?>" placeholder="Kano, Ilorin"></label>
 				<label class="field span-2"><span>Country</span><select class="input" name="country"><?php foreach (Wedding::COUNTRIES as $c): ?><option<?= (string) $w['country'] === $c ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?></select></label>
 			</div>
 		</section>

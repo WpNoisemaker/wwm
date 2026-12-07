@@ -12,18 +12,23 @@ final class Share
     public const W = 1200;
     public const H = 630;
 
+    /** Raise it when the drawing changes: every card is drawn again and gets a new address. */
+    private const VERSION = 2;
+
     /** The address of a page's preview. The stamp changes with the content, so apps fetch it afresh. */
     public static function url(string $kind, string $key, string $stamp = ''): string
     {
-        return App::url('og/' . $kind . '/' . rawurlencode($key) . '.jpg') . '?v=' . substr(md5($stamp), 0, 8);
+        return App::url('og/' . $kind . '/' . rawurlencode($key) . '.jpg') . '?v=' . substr(md5(self::VERSION . '|' . $stamp), 0, 8);
     }
 
-    /** "weddingwebsites.io": the address people can type, for the watermark. */
+    /** "topweddings.africa": the address people can type, for the watermark. A live site's own domain wins. */
     public static function host(): string
     {
         $h = strtolower((string) parse_url((string) App::config('url'), PHP_URL_HOST));
         $h = (string) preg_replace('/^www\./', '', $h);
-        return $h === '' || $h === 'localhost' || filter_var($h, FILTER_VALIDATE_IP) ? 'weddingwebsites.io' : $h;
+        $local = $h === '' || !str_contains($h, '.') || filter_var($h, FILTER_VALIDATE_IP)
+            || preg_match('/\.(local|localhost|test|example|invalid|internal|lan|home\.arpa)$/', $h);
+        return $local ? 'topweddings.africa' : $h;
     }
 
     public static function serve(string $kind, string $key): void
@@ -34,7 +39,7 @@ final class Share
         }
         [$stamp, $draw] = $job;
         $dir  = App::root() . '/public/assets/uploads/og';
-        $file = $dir . '/' . $kind . '-' . substr(md5($kind . '|' . $key . '|' . $stamp), 0, 16) . '.jpg';
+        $file = $dir . '/' . $kind . '-' . substr(md5(self::VERSION . '|' . $kind . '|' . $key . '|' . $stamp . '|' . self::host()), 0, 16) . '.jpg';
         if (!is_file($file)) {
             $im = $draw();
             if (!is_dir($dir)) {
@@ -68,12 +73,26 @@ final class Share
                 if (!$w || (string) $w['visibility'] !== 'public') {
                     return null;   // a private page never shows its couple to a link preview
                 }
-                $d = Wedding::design($w);
-                $cols = [(string) ($d['primary'] ?? '#2A3C66'), (string) ($d['accent'] ?? '#94AFD9')];
-                $eyebrow = trim(Wedding::when($w) . ' · ' . Wedding::place($w), ' ·');
+                // The page's own colours: its design's background and accent.
+                $sw = Design::forWedding($w)['swatch'] ?? [];
+                $cols = [(string) ($sw[0] ?? '#2A3C66'), (string) ($sw[1] ?? '#94AFD9')];
+                // "Thursday, 24 December 2026 · 6:00pm · Kano & Ilorin", leaving out whatever is not set.
+                $line = [];
+                if (!empty($w['wed_date'])) {
+                    $line[] = date('l, j F Y', (int) strtotime((string) $w['wed_date']));
+                    if (!empty($w['wed_time'])) {
+                        $line[] = date('g:ia', (int) strtotime((string) $w['wed_date'] . ' ' . (string) $w['wed_time']));
+                    }
+                }
+                $where = Wedding::place($w) !== '' ? Wedding::place($w) : trim((string) ($w['venue'] ?? ''));
+                if ($where !== '') {
+                    $line[] = $where;
+                }
+                $line = implode(' · ', $line);
                 $badge = Site::tier((string) $w['plan']) . ' page';
-                $stamp = implode('|', [$w['cover'], Wedding::names($w), $eyebrow, $badge, implode(',', $cols)]);
-                return [$stamp, static fn () => self::card((string) $w['cover'], $cols, $eyebrow, Wedding::names($w), (string) $w['hashtag'], $badge)];
+                $tag = self::hashtag($w);
+                $stamp = implode('|', [$w['cover'], Wedding::names($w), $line, $badge, $tag, implode(',', $cols)]);
+                return [$stamp, static fn () => self::wedding((string) $w['cover'], $cols, $line, Wedding::names($w), $tag, $badge)];
             case 't':
                 $t = Db::one("SELECT * FROM talks WHERE id = ? AND status = 'live'", [(int) $key]);
                 if (!$t) {
@@ -170,6 +189,99 @@ final class Share
         return $im;
     }
 
+    /** A wedding's hashtag, "#JustUandI", from the page or its design; '' when it has none. */
+    public static function hashtag(array $w): string
+    {
+        $tag = trim((string) ($w['hashtag'] ?? ''));
+        if ($tag === '') {
+            $tag = trim((string) (Wedding::design($w)['hashtag'] ?? ''));
+        }
+        $tag = ltrim((string) preg_replace('/\s+/', '', $tag), '#');
+        return $tag === '' ? '' : '#' . $tag;
+    }
+
+    /**
+     * A wedding's preview: the couple's photo, their plan in a pill, the date and place, their names
+     * large, and our address bottom right. Shadows and small type take the page's own colours.
+     */
+    private static function wedding(string $photo, array $cols, string $line, string $names, string $tag, string $badge): \GdImage
+    {
+        $bg = self::hex($cols[0], '#2A3C66');
+        $ac = self::hex($cols[1] ?? '', '#94AFD9');
+        $im = imagecreatetruecolor(self::W, self::H);
+        imagealphablending($im, true);
+        $src = self::load($photo);
+        if ($src) {
+            self::cover($im, $src);
+            imagedestroy($src);
+            // The accent, nearly black: dark at the foot and on the left where the words are, a little
+            // at the top for the pill.
+            $shade = self::mix($ac, [0, 0, 0], .84);
+            for ($y = 0; $y < self::H; $y++) {
+                $t = $y / self::H;
+                $foot = $t < .2 ? 0 : .9 * ((($t - .2) / .8) ** .8);
+                $head = $t < .24 ? .34 * (1 - $t / .24) : 0;
+                $a = min(.9, max($foot, $head) + .08);
+                imageline($im, 0, $y, self::W, $y, imagecolorallocatealpha($im, $shade[0], $shade[1], $shade[2], (int) round(127 * (1 - $a))));
+            }
+            for ($c = 0; $c < (int) (self::W * .75); $c++) {
+                $a = .36 * ((1 - $c / (self::W * .75)) ** 1.4);
+                imageline($im, $c, 0, $c, self::H, imagecolorallocatealpha($im, $shade[0], $shade[1], $shade[2], (int) round(127 * (1 - $a))));
+            }
+            $ink = [255, 255, 255];
+            $soft = self::mix($ac, [255, 255, 255], .62);
+            $dark = false;
+        } else {
+            self::gradient($im, [$bg, self::mix($bg, $ac, .4)]);
+            $dark = self::lum($bg) > .5;
+            $ink = $dark ? self::mix($ac, [0, 0, 0], .55) : [255, 255, 255];
+            $soft = $dark ? self::mix($ac, [0, 0, 0], .3) : self::mix($ac, [255, 255, 255], .62);
+        }
+        $x = 72;
+        $foot = self::H - 58;   // the hashtag on the left and our address on the right share this line
+        // The couple's names, as large as they fit in two lines.
+        $len = mb_strlen($names);
+        $size = $len <= 16 ? 84 : ($len <= 24 ? 70 : ($len <= 34 ? 58 : 48));
+        $lines = self::wrap($names, self::font(300), $size, self::W - 2 * $x, 2);
+        $lh = (int) round($size * 1.16);
+        $last = $foot - 62;
+        $first = $last - (count($lines) - 1) * $lh;
+        foreach ($lines as $i => $l) {
+            imagettftext($im, $size, 0, $x - (int) round($size / 18), $first + $i * $lh, imagecolorallocate($im, ...$ink), self::font(300), $l);
+        }
+        // The date and place above them, after a short rule.
+        $top = $first - (int) round($size * .74);
+        if ($line !== '') {
+            $base = $top - 40;
+            imagefilledrectangle($im, $x, $base - 46, $x + 44, $base - 44, imagecolorallocate($im, ...$soft));
+            imagettftext($im, 23, 0, $x, $base, imagecolorallocate($im, ...$soft), self::font(500), self::fit($line, 23, self::W - 2 * $x, self::font(500)));
+        }
+        if ($tag !== '') {
+            imagettftext($im, 22, 0, $x, $foot, imagecolorallocatealpha($im, $soft[0], $soft[1], $soft[2], 12), self::font(300), self::fit($tag, 22, self::W - 2 * $x - 360));
+        }
+        // The plan in a pill of the page's colours: its background with the accent for the words.
+        if ($badge !== '') {
+            $look = self::lum($bg) > .5
+                ? [$bg, 6, self::mix($ac, [0, 0, 0], .35)]
+                : [$ac, 6, self::lum($ac) > .5 ? self::mix($bg, [0, 0, 0], .2) : [255, 255, 255]];
+            self::pill($im, $x, 56, $badge, 'photo', $look);
+        }
+        self::mark($im, self::W - 72, $foot, 'right', $dark);
+        return $im;
+    }
+
+    /** @return array{0:int,1:int,2:int} $a moved towards $b by $t. */
+    private static function mix(array $a, array $b, float $t): array
+    {
+        return [(int) round($a[0] + ($b[0] - $a[0]) * $t), (int) round($a[1] + ($b[1] - $a[1]) * $t), (int) round($a[2] + ($b[2] - $a[2]) * $t)];
+    }
+
+    /** How light a colour looks, 0 to 1. */
+    private static function lum(array $c): float
+    {
+        return (.2126 * $c[0] + .7152 * $c[1] + .0722 * $c[2]) / 255;
+    }
+
     /** A community post, the way it looks on the site: its colour, its words, and our address under them. */
     private static function post(array $t): \GdImage
     {
@@ -220,13 +332,13 @@ final class Share
         imagettftext($im, $size, 0, $left + 40, $y, $ink, self::font(500), $host);
     }
 
-    /** A label in a capsule: dark glass on a photo, light glass on a colour, as on the site. */
-    private static function pill(\GdImage $im, int $x, int $y, string $text, string $on = 'photo'): void
+    /** A label in a capsule: dark glass on a photo, light glass on a colour, as on the site; or $look's [fill, alpha, ink]. */
+    private static function pill(\GdImage $im, int $x, int $y, string $text, string $on = 'photo', array $look = []): void
     {
         $size = 17;
         $h = 46;
         $w = self::width($text, $size, self::font(500)) + 48;
-        [$bg, $alpha, $ink] = match ($on) {
+        [$bg, $alpha, $ink] = $look ?: match ($on) {
             'cream'  => [[46, 58, 70], 108, [46, 58, 70]],
             'colour' => [[255, 255, 255], 100, [255, 255, 255]],
             default  => [[10, 14, 22], 56, [255, 255, 255]],

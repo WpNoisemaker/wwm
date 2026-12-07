@@ -1,11 +1,14 @@
 <?php
 /**
  * The quiz editor: a column for each partner. Each question has up to four answers and a tick on
- * the right one. Empty rows are ignored, so the couple can fill in as many as they like.
+ * the right one. Empty rows are ignored, so the couple can fill in as many as they like. Each quiz
+ * can carry a cash reward for the top scorer and a closing time; once closed, the couple announce
+ * the winner with a screenshot of the transfer.
  *
- * @var array $w @var array $quizzes @var array $players
+ * @var array $w @var array $quizzes @var array $players @var array $meta @var array $tops
  */
 $names = ['a' => (string) $w['partner_a'], 'b' => (string) $w['partner_b']];
+$sign  = trim(cur_sign((string) $w['currency']));
 ?>
 <?= View::partial('account/_head', ['h' => 'Who knows you best?', 'w' => $w, 'sub' => 'A quiz about each of you', 'now' => 'quiz']) ?>
 	<?php if (!Wedding::has($w, 'squad')): ?>
@@ -15,9 +18,16 @@ $names = ['a' => (string) $w['partner_a'], 'b' => (string) $w['partner_b']];
 	<form method="post" class="qe-form">
 		<?= Guard::field() ?>
 		<div class="qe-cols">
-			<?php foreach ($names as $side => $nm): $rows = $quizzes[$side]; $show = max(5, count($rows) + 1); ?>
+			<?php foreach ($names as $side => $nm): $rows = $quizzes[$side]; $show = max(5, count($rows) + 1); $m = $meta[$side]; ?>
 				<div class="form glass glass--plain glass--tight acct-card">
 					<div class="row row--between"><h2 class="h3">About <?= e($nm) ?></h2><span class="sub"><?= (int) $players[$side] ?> played</span></div>
+					<div class="qe-reward">
+						<label class="field"><span>Cash reward for the top scorer</span>
+							<span class="qe-cur"><span class="qe-cur__s" aria-hidden="true"><?= e($sign) ?></span><input class="input" name="meta[<?= $side ?>][prize]" inputmode="numeric" pattern="[0-9][0-9, ]*" maxlength="15" value="<?= $m['prize'] > 0 ? e(number_format($m['prize'])) : '' ?>" placeholder="100,000" aria-label="<?= e('Cash reward for the top scorer of ' . $nm . '’s quiz, in ' . $w['currency']) ?>"></span>
+						</label>
+						<label class="field"><span>Closes on</span><input class="input" type="datetime-local" name="meta[<?= $side ?>][closes]" value="<?= e($m['closes'] !== '' ? str_replace(' ', 'T', $m['closes']) : '') ?>"></label>
+					</div>
+					<p class="help">Both are optional. Guests see the reward and the closing time above the quiz. Once it closes, nobody can play and you can announce the winner.</p>
 					<?php for ($i = 0; $i < min(Quiz::MAX_QUESTIONS, $show); $i++):
 						$r = $rows[$i] ?? null;
 						$hint = str_replace('{name}', $nm, Quiz::PROMPTS[$i % count(Quiz::PROMPTS)]); ?>
@@ -43,4 +53,51 @@ $names = ['a' => (string) $w['partner_a'], 'b' => (string) $w['partner_b']];
 		</div>
 		<div class="form-actions gap-t-sm"><button class="pill" type="submit">Save both quizzes</button><a class="pill pill--glass" href="<?= e(App::url('/w/' . $w['slug'] . '#quiz')) ?>">See it on your page</a></div>
 	</form>
+
+	<?php $live = array_filter($names, static fn ($s) => !empty($quizzes[$s]), ARRAY_FILTER_USE_KEY); if ($live): ?>
+	<section class="qe-end">
+		<h2 class="h3">Close and announce</h2>
+		<p class="help qe-intro">The winner is whoever is top of the leaderboard when the quiz closes. On a tie, the one who played first wins. Close the quiz, send the reward, then announce the winner with a screenshot of the transfer.</p>
+		<div class="qe-cols">
+			<?php foreach ($live as $side => $nm): $m = $meta[$side]; $shut = Quiz::shut($m); $top = $tops[$side]; $win = $m['winner']; ?>
+				<div class="glass glass--plain glass--tight acct-card">
+					<div class="row row--between">
+						<h3 class="h3"><?= e($nm) ?>&rsquo;s quiz</h3>
+						<span class="badge<?= $shut ? '' : ' badge--solid' ?>"><?= $win ? 'Winner announced' : ($shut ? 'Closed' : 'Open') ?></span>
+					</div>
+					<?php if ($win): ?>
+						<div class="qe-win">
+							<?php if (!empty($win['proof'])): ?><a class="qe-win__proof" href="<?= e(App::url('assets/' . (string) $win['proof'])) ?>" target="_blank" rel="noopener"><?= photo((string) $win['proof'], 'Screenshot of the transfer', false, '120px') ?></a><?php endif; ?>
+							<div>
+								<p class="qe-win__name"><?= icon('s-crown') ?><?= e((string) $win['name']) ?></p>
+								<p class="sub"><?= (int) $win['score'] ?> of <?= (int) $win['total'] ?><?= $m['prize'] > 0 ? ' · won ' . money(number_format($m['prize']), (string) $w['currency']) : '' ?></p>
+								<?php if (trim((string) ($win['note'] ?? '')) !== ''): ?><p class="sub">&ldquo;<?= e((string) $win['note']) ?>&rdquo;</p><?php endif; ?>
+							</div>
+						</div>
+						<div class="form-actions">
+							<a class="pill pill--glass pill--sm" href="<?= e(App::url('/w/' . $w['slug'] . '#quiz')) ?>">See it on your page</a>
+							<form method="post"><?= Guard::field() ?><input type="hidden" name="do" value="unannounce"><input type="hidden" name="side" value="<?= $side ?>"><button class="pill pill--glass pill--sm" type="submit">Take the announcement down</button></form>
+						</div>
+					<?php else: ?>
+						<p class="qe-top"><?php if ($top): ?><span class="qe-top__k"><?= $shut ? 'The winner' : 'Top right now' ?></span><span class="qe-top__v"><?= e((string) $top['name']) ?>, <?= (int) $top['score'] ?> of <?= (int) $top['total'] ?></span><?php else: ?><span class="qe-top__k">Nobody has played yet</span><?php endif; ?></p>
+						<?php if (!$shut): ?>
+							<p class="help"><?= $m['closes'] !== '' ? 'Closes by itself on ' . e(Quiz::at($m['closes'])) . '. You can close it sooner.' : 'Open, with no closing time. Close it when you are ready to pick the winner.' ?></p>
+							<form method="post"><?= Guard::field() ?><input type="hidden" name="do" value="close"><input type="hidden" name="side" value="<?= $side ?>"><button class="pill pill--glass pill--sm" type="submit">Close this quiz now</button></form>
+						<?php else: ?>
+							<?php if ($top): ?>
+								<form method="post" class="qe-announce" enctype="multipart/form-data">
+									<?= Guard::field() ?><input type="hidden" name="do" value="announce"><input type="hidden" name="side" value="<?= $side ?>">
+									<label class="photo-pick"><input type="file" name="proof" accept="image/jpeg,image/png,image/webp" required data-photo-input><?= icon('camera') ?><span data-photo-name>Add a screenshot of the transfer</span></label>
+									<label class="field"><span>A short note (optional)</span><input class="input" name="note" maxlength="200" placeholder="Congratulations, and thank you for playing."></label>
+									<button class="pill" type="submit">Announce <?= e((string) $top['name']) ?> as the winner</button>
+								</form>
+							<?php endif; ?>
+							<form method="post"><?= Guard::field() ?><input type="hidden" name="do" value="open"><input type="hidden" name="side" value="<?= $side ?>"><button class="pill pill--glass pill--sm" type="submit">Reopen the quiz</button></form>
+						<?php endif; ?>
+					<?php endif; ?>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php endif; ?>
 </div>
