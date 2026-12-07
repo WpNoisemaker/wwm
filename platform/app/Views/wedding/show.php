@@ -358,7 +358,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		<?php $lv = trim((string) ($dz['live_video'] ?? '')); if ($yt === '' && $lv !== '' && is_file(App::root() . '/public/assets/' . $lv)): ?>
 			<div class="w-head reveal"><span class="eyebrow">Wherever you are</span><h2>Watch live</h2></div>
 			<div class="live-player live-player--video reveal">
-				<video controls playsinline preload="none" poster="<?= e(App::url('assets/' . (string) ($dz['live_poster'] ?? ''))) ?>" src="<?= e(App::url('assets/' . $lv)) ?>"></video>
+				<video controls playsinline preload="none" poster="<?= e(App::asset('assets/' . (string) ($dz['live_poster'] ?? ''))) ?>" src="<?= e(App::asset('assets/' . $lv)) ?>"></video>
 				<?php if (str_contains($lv, 'sample')): ?><span class="live-player__tag">Sample video · the real stream plays here on the day</span><?php endif; ?>
 			</div>
 			<?php $yt = 'video'; ?>
