@@ -76,11 +76,30 @@ final class App
         $jobs[] = $job;
     }
 
-    /** Cache-busted asset URL, so a year-long cache header is safe. */
+    /**
+     * Which upload of the site this is. build-zip.sh writes a fresh VERSION file into every zip, so
+     * each new upload changes every asset address (and the page cache and the service worker with
+     * them); browsers may then keep files for a year. Without the file (a local copy) it falls back
+     * to this file's date.
+     */
+    public static function version(): string
+    {
+        static $v = null;
+        if ($v === null) {
+            $file = self::root() . '/VERSION';
+            $v = is_readable($file) ? substr((string) preg_replace('/[^A-Za-z0-9._-]/', '', (string) file_get_contents($file)), 0, 32) : '';
+            if ($v === '') {
+                $v = (string) @filemtime(__FILE__);
+            }
+        }
+        return $v;
+    }
+
+    /** Cache-busted asset URL, so a year-long cache header is safe: new upload or new file, new address. */
     public static function asset(string $path): string
     {
         $file = self::root() . '/public/' . ltrim($path, '/');
-        $v    = is_readable($file) ? substr((string) filemtime($file), -6) : '1';
+        $v    = self::version() . (is_readable($file) ? '-' . substr((string) filemtime($file), -6) : '');
         return self::url($path) . '?v=' . $v;
     }
 }

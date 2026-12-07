@@ -2,14 +2,15 @@
 declare(strict_types=1);
 
 /**
- * Whole public pages, kept for a few minutes for visitors who are not signed in. Each saved copy
- * is for one page and one currency. The CSRF token in its forms is swapped for the visitor's own
- * token on the way out, so the cached copy works for everyone. Any change made in HQ, and any new
- * community post, clears the cache, and HQ can clear it by hand at any time.
+ * Whole public pages, kept for ten minutes for visitors who are not signed in. Each saved copy
+ * is for one page, one currency and one upload of the site (App::version()), so a new upload is
+ * never answered with a page the old one made. The CSRF token in its forms is swapped for the
+ * visitor's own token on the way out, so the cached copy works for everyone. Any change made in
+ * HQ, and any new community post, clears the cache, and HQ can clear it by hand at any time.
  */
 final class PageCache
 {
-    private const TTL = 300;
+    private const TTL = 600;
 
     /** Pages that look the same for every visitor. Anything else, and any query, is never cached. */
     private const PAGES = ['/', '/weddings', '/rankings', '/services', '/counselling', '/shop', '/pricing', '/about', '/blog', '/help', '/community'];
@@ -85,7 +86,7 @@ final class PageCache
 
     private static function file(string $uri): string
     {
-        return self::dir() . '/' . sha1($uri . '|' . Fx::pick()) . '.html';
+        return self::dir() . '/' . sha1($uri . '|' . Fx::pick() . '|' . App::version()) . '.html';
     }
 
     private static function dir(): string

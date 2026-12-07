@@ -183,7 +183,11 @@ function img_url(string $path): string
     if ($path === '' || str_starts_with($path, 'http')) {
         return $path;
     }
-    return App::url((str_starts_with($path, 'uploads/') ? 'assets/' : 'assets/img/') . ltrim($path, '/'));
+    // Uploads have unique names. Our own library can be replaced under the same name, so its address
+    // carries the upload's version and a new upload reaches browsers that cached the old picture.
+    return str_starts_with($path, 'uploads/')
+        ? App::url('assets/' . $path)
+        : App::url('assets/img/' . ltrim($path, '/')) . '?v=' . App::version();
 }
 
 /** A whole page HQ may have rewritten, in the blog's writing format; '' keeps the standard text. */

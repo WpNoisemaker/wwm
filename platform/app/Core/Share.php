@@ -259,11 +259,12 @@ final class Share
         if ($tag !== '') {
             imagettftext($im, 22, 0, $x, $foot, imagecolorallocatealpha($im, $soft[0], $soft[1], $soft[2], 12), self::font(300), self::fit($tag, 22, self::W - 2 * $x - 360));
         }
-        // The plan in a pill of the page's colours: its background with the accent for the words.
+        // The plan in a pill of the page's colours: its light background with the accent for the
+        // words on a photo; the accent with light words on the page's own colour or a dark design.
         if ($badge !== '') {
-            $look = self::lum($bg) > .5
+            $look = self::lum($bg) > .5 && $src
                 ? [$bg, 6, self::mix($ac, [0, 0, 0], .35)]
-                : [$ac, 6, self::lum($ac) > .5 ? self::mix($bg, [0, 0, 0], .2) : [255, 255, 255]];
+                : [self::mix($ac, [0, 0, 0], $dark ? .2 : 0), 6, self::lum($ac) > .5 && !$dark ? self::mix($bg, [0, 0, 0], .2) : [255, 255, 255]];
             self::pill($im, $x, 56, $badge, 'photo', $look);
         }
         self::mark($im, self::W - 72, $foot, 'right', $dark);

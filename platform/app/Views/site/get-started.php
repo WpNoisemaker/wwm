@@ -40,7 +40,7 @@ if (Auth::check()) {
 			<div class="glass glass--plain glass--tight acct-card">
 				<div class="lock-row">
 					<h3 class="h3"><?= e($name) ?></h3>
-					<span class="badge"><?= e(Fx::show(Addon::price($key), $currency)) ?></span>
+					<span class="badge"><?= Fx::show(Addon::price($key), $currency) ?></span>
 				</div>
 				<p class="help"><?= e($what) ?></p>
 			</div>

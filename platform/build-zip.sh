@@ -33,6 +33,12 @@ rsync -a \
 # The installer writes this; it must not ship with one already in place.
 rm -f "$OUT/$NAME/config/config.php"
 
+# This upload's version. App::version() reads it and puts it in every stylesheet, script and picture
+# address, the page cache and the service worker, so browsers keep files for a year yet fetch the
+# new ones the moment this zip goes up. Every build gets a new one.
+VERSION="$(date -u +%Y%m%d%H%M%S)"
+printf '%s\n' "$VERSION" > "$OUT/$NAME/VERSION"
+
 # The stylesheet and script that browsers download go out without their explanatory comments
 # (the copies in the repository keep them). Less to download, and much less for anyone to read.
 php -r '
@@ -53,6 +59,17 @@ foreach (explode("\n", file_get_contents($js)) as $line) {
 file_put_contents($js, implode("\n", $out) . "\n");
 ' "$OUT/$NAME/public/assets/css/wwm.css" "$OUT/$NAME/public/assets/js/wwm.js"
 
+# Pictures a stylesheet names (url("../img/...")) carry the version too, so one replaced under the
+# same name is fetched afresh. Fonts keep their plain address: the page preloads the main font by
+# it, and the two must match or it downloads twice.
+php -r '
+$v = $argv[1]; $q = chr(39);
+foreach (array_slice($argv, 2) as $f) {
+	$c = preg_replace("~url\((\"|$q|)(\.\./img/[^\"$q)?#\s]+)\\1\)~", "url(\${1}\${2}?v=$v\${1})", file_get_contents($f));
+	file_put_contents($f, $c);
+}
+' "$VERSION" "$OUT/$NAME"/public/assets/css/*.css
+
 # A writable spot for uploads, in case the host does not create it.
 mkdir -p "$OUT/$NAME/public/assets/uploads"
 cat > "$OUT/$NAME/public/assets/uploads/.htaccess" <<'HTA'
@@ -72,5 +89,5 @@ HTA
 ( cd "$OUT/$NAME" && zip -qr "../$NAME.zip" . -x '*.DS_Store' )
 rm -rf "$OUT/$NAME"
 
-echo "Built $OUT/$NAME.zip"
+echo "Built $OUT/$NAME.zip (version $VERSION)"
 du -h "$OUT/$NAME.zip" | cut -f1

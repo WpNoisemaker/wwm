@@ -6,12 +6,15 @@
  *   message. A copy of each public page is kept for when the signal drops.
  * - A link the visitor's finger has just landed on is fetched before the finger lifts, and that
  *   copy is used if they open it within a minute. Any form submission throws those copies away.
+ * - Every cache is named for this upload of the site (VERSION changes with each new zip), and the
+ *   caches of earlier uploads are deleted as soon as this one takes over.
  */
 const VERSION = '__VERSION__';
 const BASE = '__BASE__';
 const SHELL = __SHELL__;
 const OFFLINE = __OFFLINE__;
-const C_SHELL = 'wwm-shell-' + VERSION, C_ASSETS = 'wwm-assets', C_PAGES = 'wwm-pages', C_PRE = 'wwm-pre';
+const C_SHELL = 'wwm-shell-' + VERSION, C_ASSETS = 'wwm-assets-' + VERSION, C_PAGES = 'wwm-pages-' + VERSION, C_PRE = 'wwm-pre-' + VERSION;
+const KEEP = [C_SHELL, C_ASSETS, C_PAGES, C_PRE];
 const PRIVATE = /\/(account|hq|sign-in|join|forgot|reset|verify|sign-out|pay)(\/|$)/;
 const fresh = new Map();
 
@@ -22,7 +25,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
 	e.waitUntil((async () => {
 		for (const k of await caches.keys()) {
-			if (k.startsWith('wwm-shell-') && k !== C_SHELL) { await caches.delete(k); }
+			if (k.startsWith('wwm-') && !KEEP.includes(k)) { await caches.delete(k); }
 		}
 		if (self.registration.navigationPreload) { try { await self.registration.navigationPreload.enable(); } catch (_) {} }
 		await self.clients.claim();

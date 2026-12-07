@@ -88,7 +88,9 @@ function photo(?string $path, string $alt = '', bool $eager = false, string $siz
             return '';
         }
         $stem = (string) preg_replace('/\.(jpe?g|png)$/i', '', $path);
-        $url  = static fn (string $p): string => e(App::url($dir . $p));
+        // The library (not uploads, whose names are unique) carries the upload's version, so a photo
+        // replaced under the same name reaches browsers that keep files for a year.
+        $url  = static fn (string $p): string => e(App::url($dir . $p) . ($dir === 'assets/img/' ? '?v=' . App::version() : ''));
         if ($stem !== $path && is_file($disk . $stem . '-640.jpg')) {
             $webp = is_file($disk . $stem . '.webp') && is_file($disk . $stem . '-640.webp')
                 ? '<source type="image/webp" srcset="' . $url($stem . '-640.webp') . ' 640w, ' . $url($stem . '.webp') . ' 1600w" sizes="' . e($sizes) . '">'
