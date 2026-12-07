@@ -24,7 +24,7 @@ $cur = Fx::pick();
 			<div class="glass glass--plain glass--tight acct-card">
 				<div class="lock-row">
 					<h2 class="h3"><?= e($name) ?></h2>
-					<span class="badge"><?= e(Fx::show(Addon::price($key), $cur)) ?></span>
+					<span class="badge"><?= Fx::show(Addon::price($key), $cur) ?></span>
 				</div>
 				<p class="help"><?= e($what) ?></p>
 				<?php if ($has): ?>
@@ -45,7 +45,7 @@ $cur = Fx::pick();
 		<?php foreach ($open as $o): ?>
 			<div class="glass glass--plain glass--tight acct-card pay-instructions">
 				<dl class="pay-dl">
-					<dt>Amount</dt><dd class="pay-amount"><?= e(Fx::show((int) $o['amount'], $cur)) ?></dd>
+					<dt>Amount</dt><dd class="pay-amount"><?= Fx::show((int) $o['amount'], $cur) ?></dd>
 					<dt>Bank</dt><dd><?= e($bank) ?></dd>
 					<dt>Account number</dt><dd class="pay-acct"><strong><?= e($acctNum) ?></strong></dd>
 					<dt>Account name</dt><dd><?= e($acctName) ?></dd>
