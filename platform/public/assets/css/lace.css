@@ -485,17 +485,17 @@ html.env-on, html.env-on body { overflow: hidden; }
 .wed-stats .buzz-panel::before, .wed-stats .buzz-panel::after { content: none !important; display: none !important; }
 
 /* =====================================================================
-   Majestic: deep emerald, polished gold that catches the light, jewels.
+   Majestic: brown and polished gold that catches the light, jewels, with emerald only in small touches.
    ===================================================================== */
 [data-tpl="lace"] {
 	--emerald: #0F4A38; --emerald-d: #072A20; --emerald-l: #1F7A5C; --gold-hi: #F6E3A8;
 	--metal: linear-gradient(100deg, #7A5A22 0%, #C9A24E 16%, #FBEBB5 30%, #D6AE57 44%, #8F6A27 58%, #E9CD84 74%, #FFF4CF 86%, #A67E33 100%);
 	--metal-ring: conic-gradient(from 210deg, #8F6A27, #FBEBB5, #C9A24E, #7A5A22, #F3DB9A, #B08A3E, #FFF4CF, #8F6A27);
-	--band: radial-gradient(90% 70% at 50% 0%, rgba(46, 140, 106, .55), transparent 65%), radial-gradient(60% 50% at 85% 100%, rgba(201, 162, 78, .18), transparent 70%), linear-gradient(180deg, #0F4A38 0%, #0A3629 55%, #06231A 100%);
-	--pill: #0F4A38; --tile-line: rgba(156, 122, 60, .3);
+	--band: radial-gradient(90% 70% at 50% 0%, rgba(243, 219, 154, .28), transparent 65%), radial-gradient(60% 50% at 85% 100%, rgba(255, 236, 190, .12), transparent 70%), linear-gradient(180deg, #8E6E36 0%, #7A5C2A 55%, #5E4520 100%);
+	--pill: #8A6A33; --tile-line: rgba(156, 122, 60, .3);
 }
 [data-tpl="lace"] body { background:
-	radial-gradient(70vw 50vw at 0% 0%, rgba(31, 122, 92, .09), transparent 70%),
+	radial-gradient(70vw 50vw at 0% 0%, rgba(31, 122, 92, .05), transparent 70%),
 	radial-gradient(60vw 40vw at 100% 30%, rgba(201, 162, 78, .12), transparent 70%), var(--cream); background-attachment: fixed; }
 
 /* polished gold lettering that catches the light */
@@ -504,24 +504,24 @@ html.env-on, html.env-on body { overflow: hidden; }
 	animation: metal 7s ease-in-out infinite alternate; }
 .lace-names__amp, .std__names i { -webkit-text-fill-color: transparent; }
 @keyframes metal { from { background-position: 0% 0; } to { background-position: 100% 0; } }
-.wed--lace .w-head h2 { color: var(--emerald-d); }
+.wed--lace .w-head h2 { color: var(--brown); }
 .wed--lace .eyebrow { color: var(--gold); }
 
 /* buttons: emerald velvet with a gold edge and a sheen */
 .wed--lace .pill:not(.pill--glass), .lace-btn:not(.lace-btn--line):not(.lace-btn--light) {
-	background: linear-gradient(160deg, #1B6B51 0%, #0F4A38 45%, #082E23 100%) !important; color: var(--gold-hi) !important;
-	box-shadow: inset 0 0 0 1px rgba(233, 205, 132, .75), inset 0 1px 0 rgba(255, 244, 207, .35), 0 14px 28px -14px rgba(7, 42, 32, .7); position: relative; overflow: hidden; }
+	background: linear-gradient(160deg, #A9843F 0%, #8A6A33 45%, #66491F 100%) !important; color: #FFF6DF !important;
+	box-shadow: inset 0 0 0 1px rgba(243, 219, 154, .7), inset 0 1px 0 rgba(255, 244, 207, .4), 0 14px 28px -14px rgba(90, 64, 26, .7); position: relative; overflow: hidden; }
 .lace-btn:not(.lace-btn--line):not(.lace-btn--light)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 244, 207, .38) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: glint 5s ease-in-out 2s infinite; pointer-events: none; }
-.lace-btn--line { color: var(--emerald) !important; border: 1px solid transparent !important; background: linear-gradient(var(--cream-2), var(--cream-2)) padding-box, var(--metal) border-box !important; }
-.lace-band .lace-btn--light, .lace-btn--light { background: var(--metal) !important; color: var(--emerald-d) !important; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .55); }
-[data-tpl="lace"] .wed-bar > :first-child { background: linear-gradient(160deg, #1B6B51, #0A3629) !important; color: var(--gold-hi) !important; box-shadow: inset 0 0 0 1px rgba(233, 205, 132, .6); }
-[data-tpl="lace"] .wed-bar a, [data-tpl="lace"] .wed-bar button { color: var(--emerald); }
+.lace-btn--line { color: var(--gold-d) !important; border: 1px solid transparent !important; background: linear-gradient(var(--cream-2), var(--cream-2)) padding-box, var(--metal) border-box !important; }
+.lace-band .lace-btn--light, .lace-btn--light { background: var(--metal) !important; color: var(--brown) !important; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .55); }
+[data-tpl="lace"] .wed-bar > :first-child { background: linear-gradient(160deg, #A9843F, #6E5226) !important; color: #FFF6DF !important; box-shadow: inset 0 0 0 1px rgba(233, 205, 132, .6); }
+[data-tpl="lace"] .wed-bar a, [data-tpl="lace"] .wed-bar button { color: var(--gold-d); }
 
 /* the oval: a polished gold ring set with an emerald glow */
 .lace-cameo { border: 3px solid transparent; background: radial-gradient(closest-side, #FFFDF8 72%, #FAF1E1 100%) padding-box, var(--metal-ring) border-box;
-	box-shadow: 0 0 0 8px rgba(251, 246, 238, .9), 0 0 0 9.5px rgba(201, 162, 78, .8), 0 0 60px -10px rgba(31, 122, 92, .35), 0 34px 60px -30px rgba(7, 42, 32, .5); }
+	box-shadow: 0 0 0 8px rgba(251, 246, 238, .9), 0 0 0 9.5px rgba(201, 162, 78, .8), 0 0 60px -10px rgba(201, 162, 78, .35), 0 34px 60px -30px rgba(90, 64, 26, .5); }
 .lace-cameo::after { border-color: rgba(201, 162, 78, .85); }
-.lace-date b { border-color: var(--gold); color: var(--emerald-d); }
+.lace-date b { border-color: var(--gold); color: var(--brown); }
 .lace-k { color: var(--gold-d); }
 .lace-tag { color: var(--emerald); }
 
@@ -538,7 +538,7 @@ html.env-on, html.env-on body { overflow: hidden; }
 .lace-band .lace-k, .wed-stats__k { color: #E9CD84; }
 .lace-band .lace-art, .wed-foot--own .crest { color: #E9CD84; }
 .lace-band .lace-art { background: #E9CD84; }
-.lace-cd__row > * { border: 1px solid transparent !important; background: linear-gradient(rgba(6, 35, 26, .55), rgba(6, 35, 26, .55)) padding-box, var(--metal) border-box !important; }
+.lace-cd__row > * { border: 1px solid transparent !important; background: linear-gradient(rgba(60, 42, 14, .45), rgba(60, 42, 14, .45)) padding-box, var(--metal) border-box !important; }
 
 /* gold dust that twinkles over the emerald and the hero */
 .lace-band::after, .wed-foot--own::after, .lace-dust { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -561,8 +561,8 @@ html.env-on, html.env-on body { overflow: hidden; }
 .lace-hero { padding-top: clamp(80px, 11vw, 140px) !important; }
 
 /* the save-the-date in emerald and gold */
-.std { color: var(--gold-hi); background: radial-gradient(70% 55% at 50% 40%, rgba(46, 140, 106, .55), transparent 70%), radial-gradient(50% 40% at 50% 100%, rgba(201, 162, 78, .22), transparent 70%), linear-gradient(180deg, #0F4A38, #06231A); }
-.std::before { border-color: rgba(233, 205, 132, .7); box-shadow: inset 0 0 0 5px rgba(6, 35, 26, .4), inset 0 0 0 6px rgba(233, 205, 132, .45); }
+.std { color: var(--gold-hi); background: radial-gradient(70% 55% at 50% 40%, rgba(243, 219, 154, .3), transparent 70%), radial-gradient(50% 40% at 50% 100%, rgba(31, 122, 92, .18), transparent 70%), linear-gradient(180deg, #8A6A33, #4E3818); }
+.std::before { border-color: rgba(233, 205, 132, .7); box-shadow: inset 0 0 0 5px rgba(60, 42, 14, .35), inset 0 0 0 6px rgba(233, 205, 132, .45); }
 .std::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(1.6px 1.6px at 14% 24%, #FFF4CF, transparent), radial-gradient(2px 2px at 82% 16%, #FFF4CF, transparent), radial-gradient(1.4px 1.4px at 70% 84%, #F3DB9A, transparent), radial-gradient(1.8px 1.8px at 22% 78%, #FFF4CF, transparent), radial-gradient(1.2px 1.2px at 50% 6%, #F3DB9A, transparent); animation: twinkle 3.5s ease-in-out infinite alternate; }
 .std__k { color: #E9CD84; }
 .std__line { color: rgba(251, 246, 238, .86); }
@@ -570,17 +570,8 @@ html.env-on, html.env-on body { overflow: hidden; }
 .crest--std { color: #E9CD84; }
 .std__dots i { background: rgba(233, 205, 132, .25); } .std__dots i.is-on { background: #E9CD84; }
 .std .env__skip { background: rgba(255, 244, 207, .12); color: var(--gold-hi); }
-.std .lace-btn--line { color: var(--gold-hi) !important; background: linear-gradient(#0A3629, #0A3629) padding-box, var(--metal) border-box !important; }
-.std .std__cal summary { background: var(--metal) !important; color: var(--emerald-d) !important; }
-
-/* the story scroll in emerald velvet with gold rods' caps */
-.scroll__rod { background: linear-gradient(180deg, #03170F 0%, #0B3A2C 18%, #1F7A5C 38%, #3FA07E 46%, #17654C 58%, #0A3629 82%, #03170F 100%); }
-.scroll__silk { background: linear-gradient(90deg, #052219, #0B3A2C 8%, #12553F 22%, #1A6C51 50%, #12553F 78%, #0B3A2C 92%, #052219);
-	box-shadow: inset 2px 0 0 rgba(240, 210, 130, .8), inset -2px 0 0 rgba(240, 210, 130, .8), inset 7px 0 0 #0A3629, inset -7px 0 0 #0A3629, inset 8px 0 0 rgba(240, 210, 130, .55), inset -8px 0 0 rgba(240, 210, 130, .55); }
-.scroll__sheet::before { background: linear-gradient(180deg, rgba(3, 23, 15, .5), transparent); }
-.scroll__sheet::after { background: linear-gradient(0deg, rgba(3, 23, 15, .55), transparent); }
-.scroll__title, .scroll__head { color: var(--emerald-d) !important; }
-.scroll__text:first-child::first-letter, .scroll__part > .scroll__text::first-letter { color: var(--emerald); }
+.std .lace-btn--line { color: var(--gold-hi) !important; background: linear-gradient(#5E4520, #5E4520) padding-box, var(--metal) border-box !important; }
+.std .std__cal summary { background: var(--metal) !important; color: var(--brown) !important; }
 
 @media (prefers-reduced-motion: reduce) {
 	.lace-names, .std__names, .std__big, .std__date b, .lace-band .lace-script, .wed-foot__script, .lace-cd__row b, .lace-garland .swag, .lace-garland .drop,
@@ -590,3 +581,15 @@ html.env-on, html.env-on body { overflow: hidden; }
 .lace-names { background-image: linear-gradient(100deg, #6E4F1A 0%, #A8822F 20%, #E3C474 34%, #9C7A3C 48%, #6E4F1A 62%, #C9A24E 80%, #7A5A22 100%); }
 [data-tpl="lace"] .wed-bar > :first-child { border-radius: 26px; }
 .lace-names__amp { background: none !important; -webkit-text-fill-color: #A8822F; color: #A8822F !important; }
+
+/* emerald, only in small touches: the jewels, the hashtag, the timeline dots, the live dot and the active tab */
+.lace-tag, .wed-head__title--own small { color: var(--emerald) !important; }
+.wed--lace .steps li::before { border-color: var(--emerald-l); background: #E7F2EC; }
+.wed--lace .chips .is-on, .wed--lace .chip[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(31, 122, 92, .55); }
+.plan-flag--own::before, .plan-flag--own::after { background: linear-gradient(90deg, transparent, var(--emerald-l)); }
+.scroll__rule span, .lace-scroll { color: var(--emerald-l); }
+/* on the brown bands and the save-the-date, the gold lettering is a lighter, brighter gold */
+.lace-band .lace-script, .wed-foot__script, .wed--lace .w-live-sec .w-head h2, .lace-cd__row b, .std__names, .std__big, .std__date b {
+	background-image: linear-gradient(100deg, #F3DB9A 0%, #FFF6DA 22%, #E9CD84 40%, #FFF1C4 58%, #DDBE6E 78%, #FFF6DA 100%); }
+.lace-cd__row > * { background: linear-gradient(rgba(52, 36, 12, .55), rgba(52, 36, 12, .55)) padding-box, var(--metal) border-box !important; }
+.lace-band .lace-btn--light, .lace-btn--light { color: #4E3818 !important; }

@@ -89,5 +89,10 @@ HTA
 ( cd "$OUT/$NAME" && zip -qr "../$NAME.zip" . -x '*.DS_Store' )
 rm -rf "$OUT/$NAME"
 
-echo "Built $OUT/$NAME.zip (version $VERSION)"
+# The live update: the same zip without the installer, named with its version so it cannot be
+# mixed up with an older one. After uploading, /version on the site shows this number.
+rm -f "$OUT"/wwm-update*.zip
+cp "$OUT/$NAME.zip" "$OUT/wwm-update-$VERSION.zip"
+zip -qd "$OUT/wwm-update-$VERSION.zip" install.php START-AFRESH.md >/dev/null 2>&1 || true
+echo "Built $OUT/$NAME.zip and $OUT/wwm-update-$VERSION.zip (version $VERSION)"
 du -h "$OUT/$NAME.zip" | cut -f1

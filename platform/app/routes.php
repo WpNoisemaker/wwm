@@ -179,6 +179,7 @@ $r->any('/hq/blog/{id:\d+}',    [HqController::class, 'blogEdit']);
 // --- The app: install, offline, and the design gallery -------------------------------------
 $r->get('/templates',           [SiteController::class, 'templates']);
 $r->get('/manifest.webmanifest', [SiteController::class, 'manifest']);
+$r->get('/version',             [SiteController::class, 'version']);
 $r->get('/sw.js',               [SiteController::class, 'sw']);
 $r->get('/offline',             [SiteController::class, 'offline']);
 $r->get('/og/{kind:[a-z]}/{key:[A-Za-z0-9_%-]+}.jpg', [SiteController::class, 'og']);   // link-preview pictures

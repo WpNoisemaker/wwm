@@ -99,6 +99,15 @@ final class SiteController
      * always names the current versions: when a stylesheet changes, this file changes, and every
      * phone picks up the new site on its next visit.
      */
+    /** Which upload of the site is running: the number in the update zip's name. For checking an upload took. */
+    public function version(): void
+    {
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo App::version(), "\n";
+        exit;
+    }
+
     public function sw(): void
     {
         $base  = (string) parse_url(App::url('/'), PHP_URL_PATH);
