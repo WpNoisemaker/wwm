@@ -1267,3 +1267,23 @@
 		bankF.addEventListener('change', bankCheck);
 	}
 })();
+
+/* The wedding page stats panel keeps itself current while someone is looking at it. */
+(function () {
+	'use strict';
+	var p = document.querySelector('[data-live-stats]'); if (!p || !window.fetch) { return; }
+	var seen = false;
+	if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(p); } else { seen = true; }
+	function pull() {
+		if (!seen || document.hidden) { return; }
+		fetch(p.dataset.liveStats, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+			if (!d || !d.ok) { return; }
+			p.querySelectorAll('[data-stat]').forEach(function (el) {
+				var v = d[el.dataset.stat]; if (v === undefined || v === null) { return; }
+				var t = Number(v).toLocaleString('en-GB'); if (el.textContent !== t) { el.textContent = t; el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
+			});
+		}).catch(function () {});
+	}
+	setInterval(pull, 15000);
+	document.addEventListener('visibilitychange', pull);
+})();

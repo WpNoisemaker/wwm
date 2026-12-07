@@ -2836,3 +2836,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 	.buzz-panel { margin: 0 auto 20px; max-width: var(--content, 760px); }
 	.buzz-panel__factors { grid-template-columns: repeat(2, 1fr); gap: 8px 20px; }
 }
+.buzz-panel [data-stat]{font:inherit;color:inherit}.buzz-panel .is-bump{animation:statBump .6s ease}@keyframes statBump{40%{color:var(--accent,#9C7A3C);transform:scale(1.08)}}
+/* the quiz reward and close date sit together, centred, on every design */
+.quiz-bar { justify-content: center !important; flex-wrap: wrap; gap: 10px 14px; }

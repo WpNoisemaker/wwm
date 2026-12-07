@@ -581,6 +581,58 @@ final class Wedding
     }
 
     /** @return array{guests:int,heads:int,gifts:int,raised:int,target:int,notes:int,photos:int} */
+    /**
+     * The wedding as one calendar event, for "save the date": it starts with the first celebration
+     * on the wedding day (or 10am), with links for Google and Outlook and the page's .ics for
+     * Apple Calendar and every other app.
+     */
+    public static function saveDate(array $w, array $programs): ?array
+    {
+        if (empty($w['wed_date'])) {
+            return null;
+        }
+        $day   = substr((string) $w['wed_date'], 0, 10);
+        $start = (int) strtotime($day . ' 10:00:00');
+        $where = self::place($w);
+        foreach ($programs as $p) {
+            if (!empty($p['starts_at']) && substr((string) $p['starts_at'], 0, 10) === $day) {
+                $start = (int) strtotime((string) $p['starts_at']);
+                $where = trim(implode(', ', array_filter([(string) $p['venue'], (string) $p['address']]))) ?: $where;
+                break;
+            }
+        }
+        $end   = $start + 4 * 3600;
+        $title = self::names($w) . "'s wedding";
+        $page  = App::url('/w/' . $w['slug']);
+        $z     = static fn (int $t): string => gmdate('Ymd\THis\Z', $t);
+        $iso   = static fn (int $t): string => gmdate('Y-m-d\TH:i:s\Z', $t);
+        $about = 'Celebrate with ' . self::names($w) . '. Details, RSVP and gifts: ' . $page;
+        return [
+            'start'   => $start,
+            'end'     => $end,
+            'title'   => $title,
+            'where'   => $where,
+            'about'   => $about,
+            'google'  => 'https://calendar.google.com/calendar/render?' . http_build_query(['action' => 'TEMPLATE', 'text' => $title, 'dates' => $z($start) . '/' . $z($end), 'details' => $about, 'location' => $where]),
+            'outlook' => 'https://outlook.live.com/calendar/0/deeplink/compose?' . http_build_query(['path' => '/calendar/action/compose', 'rru' => 'addevent', 'subject' => $title, 'startdt' => $iso($start), 'enddt' => $iso($end), 'body' => $about, 'location' => $where]),
+            'ics'     => App::url('/w/' . $w['slug'] . '/save-the-date.ics'),
+        ];
+    }
+
+    /** The page's counters as they stand right now, all from real records: for the stats panel and its live refresh. */
+    public static function stats(array $w): array
+    {
+        $id = (int) $w['id'];
+        $r  = Db::one("SELECT views, buzz FROM weddings WHERE id = ?", [$id]) ?: [];
+        return [
+            'views'  => (int) ($r['views'] ?? 0),
+            'buzz'   => (int) ($r['buzz'] ?? 0),
+            'wishes' => (int) Db::val("SELECT COUNT(*) FROM wall WHERE wedding_id = ? AND kind IN ('note','voice') AND status = 'live'", [$id], 0),
+            'gifts'  => (int) Db::val("SELECT COUNT(*) FROM payments WHERE wedding_id = ? AND purpose IN ('gift','spray') AND status IN ('paid','released')", [$id], 0),
+            'photos' => (int) Db::val("SELECT COUNT(*) FROM wall WHERE wedding_id = ? AND kind = 'photo' AND status = 'live'", [$id], 0),
+        ];
+    }
+
     public static function tally(int $id): array
     {
         $g = Db::one(

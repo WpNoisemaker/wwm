@@ -32,8 +32,8 @@ return [
         'template'  => 'lace',
         'currency'  => 'NGN',
         'visibility'=> 'public',
-        'buzz'      => 4890,
-        'views'     => 8600,
+        'buzz'      => 0,
+        'views'     => 0,
         'design'    => [
             'custom'   => 'ivory,lace',
             'crest'    => 'UI',

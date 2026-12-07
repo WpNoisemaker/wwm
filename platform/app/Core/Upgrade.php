@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1'];
 
     public static function run(): void
     {
@@ -46,6 +46,7 @@ final class Upgrade
                     'cities-1'             => Db::val("SHOW COLUMNS FROM weddings LIKE 'cities'") ?: Db::run("ALTER TABLE weddings ADD COLUMN cities VARCHAR(255) NOT NULL DEFAULT '' AFTER city"),
                     'iu-society-1'         => self::ibrahimUmmiSociety(),
                     'shop-menu-1'          => self::shopMenu(),
+                    'iu-squad-stats-1'     => self::ibrahimUmmiSquadStats(),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -401,6 +402,29 @@ final class Upgrade
     }
 
     /** The Love Shop joins the main menu and the footer on a site whose menus HQ has already saved. */
+    /**
+     * Ibrahim & Ummi: photos for the first four on each side of the squad, and the page counters
+     * brought back to what real visitors did (the demo pack had started them at 8,600 visits and
+     * 4,890 buzz coins).
+     */
+    private static function ibrahimUmmiSquadStats(): void
+    {
+        $w = Db::one("SELECT id FROM weddings WHERE slug = 'ibrahim-ummi'");
+        if (!$w) {
+            return;
+        }
+        $id = (int) $w['id'];
+        foreach (['bride' => 'bridesmaid', 'groom' => 'groomsman'] as $side => $file) {
+            $rows = Db::all("SELECT id, photo FROM squad WHERE wedding_id = ? AND side = ? ORDER BY sort, id LIMIT 4", [$id, $side]);
+            foreach ($rows as $i => $r) {
+                if ((string) $r['photo'] === '') {
+                    Db::run('UPDATE squad SET photo = ? WHERE id = ?', ['couples/ibrahim-ummi/squad-' . $file . '-' . ($i + 1) . '.jpg', (int) $r['id']]);
+                }
+            }
+        }
+        Db::run('UPDATE weddings SET views = GREATEST(0, CAST(views AS SIGNED) - 8600), buzz = GREATEST(0, CAST(buzz AS SIGNED) - 4890) WHERE id = ? AND views >= 8600', [$id]);
+    }
+
     private static function shopMenu(): void
     {
         $menus = json_decode(Site::setting('menus', ''), true);

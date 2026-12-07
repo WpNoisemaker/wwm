@@ -608,6 +608,25 @@ final class WeddingController
         self::back($slug, 'quiz');
     }
 
+    /** The page's live counters, for the stats panel to refresh itself while it is on screen. */
+    public function stats(string $slug): void
+    {
+        $w = Wedding::bySlug($slug);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        if (!$w || ((string) $w['visibility'] !== 'public' && !(Auth::check() && (int) $w['owner_id'] === Auth::id()) && !Wedding::unlocked($w))) {
+            http_response_code(404);
+            echo '{"ok":false}';
+            exit;
+        }
+        $out = Wedding::stats($w) + ['ok' => true];
+        if ((string) $w['visibility'] === 'public') {
+            $out['rank'] = Wedding::ranks()[(int) $w['id']] ?? null;
+        }
+        echo json_encode($out);
+        exit;
+    }
+
     /** One partner's leaderboard as it stands, for the page to refresh while the quiz is on screen. */
     public function quizBoard(string $slug): void
     {
@@ -668,6 +687,47 @@ final class WeddingController
         $r = Reminder::stop($token);
         Guard::flash('ok', $r ? 'You will not get any more livestream reminders.' : 'Those reminders have already been stopped.');
         header('Location: ' . App::url($r ? '/w/' . $r['slug'] : '/'));
+        exit;
+    }
+
+    /** Save the date: every celebration as a calendar event, with a reminder the day before. Opens in Apple Calendar, Outlook and the rest. */
+    public function saveDate(string $slug): void
+    {
+        $w = Wedding::bySlug($slug);
+        if (!$w || (string) $w['visibility'] !== 'public') {
+            self::notFound();
+        }
+        $programs = Wedding::programs((int) $w['id']);
+        $main = Wedding::saveDate($w, $programs);
+        if (!$main) {
+            self::notFound();
+        }
+        $page = App::url('/w/' . $w['slug']);
+        $esc = static fn (string $t): string => str_replace(["\\", ';', ',', "\n"], ['\\\\', '\\;', '\\,', '\\n'], $t);
+        $events = [];
+        foreach ($programs as $p) {
+            if (empty($p['starts_at'])) {
+                continue;
+            }
+            $t = (int) strtotime((string) $p['starts_at']);
+            $events[] = ['p' . (int) $p['id'], $t, $t + 4 * 3600, Wedding::names($w) . ': ' . (string) $p['title'],
+                trim(implode(', ', array_filter([(string) $p['venue'], (string) $p['address']]))), trim((string) $p['note'] . ' ' . $page)];
+        }
+        if (!$events) {
+            $events[] = ['day', $main['start'], $main['end'], $main['title'], $main['where'], $main['about']];
+        }
+        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Top Weddings Africa//Save the date//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' . $esc(Wedding::names($w))];
+        foreach ($events as [$uid, $a, $b, $title, $where, $about]) {
+            array_push($lines, 'BEGIN:VEVENT', 'UID:' . $uid . '-' . (int) $w['id'] . '@' . Share::host(), 'DTSTAMP:' . gmdate('Ymd\THis\Z'),
+                'DTSTART:' . gmdate('Ymd\THis\Z', $a), 'DTEND:' . gmdate('Ymd\THis\Z', $b), 'SUMMARY:' . $esc($title),
+                'LOCATION:' . $esc($where), 'DESCRIPTION:' . $esc($about), 'URL:' . $page,
+                'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' . $esc($title . ' is tomorrow'), 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
+        }
+        $lines[] = 'END:VCALENDAR';
+        header('Content-Type: text/calendar; charset=utf-8');
+        header('Content-Disposition: inline; filename="' . preg_replace('/[^a-z0-9-]/', '', (string) $w['slug']) . '.ics"');
+        header('Cache-Control: no-store');
+        echo implode("\r\n", $lines) . "\r\n";
         exit;
     }
 

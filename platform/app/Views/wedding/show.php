@@ -69,12 +69,54 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<svg class="env__wax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#E9CF93"/><stop offset=".45" stop-color="#B08A45"/><stop offset="1" stop-color="#6E5226"/></radialGradient></defs><path fill="url(#wax)" d="M95.8 44.7Q95.1 50.0 94.1 54.9Q93.1 59.8 92.6 65.1Q92.2 70.3 88.2 73.8Q84.2 77.3 81.5 81.7Q78.8 86.1 74.2 88.5Q69.7 90.8 64.7 91.7Q59.7 92.6 54.9 94.3Q50.0 96.0 45.1 94.3Q40.3 92.5 35.2 91.8Q30.2 91.1 26.5 87.7Q22.7 84.2 19.2 80.8Q15.7 77.4 12.3 73.6Q8.9 69.8 6.2 65.2Q3.5 60.6 4.7 55.3Q6.0 50.0 6.3 45.0Q6.6 40.1 7.3 34.9Q8.0 29.8 10.1 24.8Q12.2 19.9 16.6 16.8Q21.1 13.7 25.7 11.4Q30.3 9.0 34.7 5.9Q39.2 2.7 44.6 4.5Q50.0 6.4 55.3 4.8Q60.7 3.3 65.1 6.4Q69.5 9.5 73.5 12.5Q77.5 15.5 81.0 19.0Q84.4 22.6 87.5 26.5Q90.5 30.5 93.5 34.9Q96.4 39.4 95.8 44.7Z"/><circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,240,205,.45)" stroke-width="1"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(70,48,18,.35)" stroke-width=".8"/></svg>
 			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--seal']) ?>
 		</button>
-		<p class="env__hint" aria-hidden="true"><span class="env__finger"></span>Tap to open</p>
+		<p class="env__hint" aria-hidden="true">Touch the seal</p>
 	</div>
 
 	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
-<script>try{if(sessionStorage.getItem('env-<?= (int) $w['id'] ?>')||location.hash.length>1||matchMedia('print').matches){document.getElementById('env').remove()}else{document.documentElement.classList.add('env-on')}}catch(e){}</script>
+<?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0; ?>
+<div class="std" id="std" data-std role="dialog" aria-modal="true" aria-label="Save the date" hidden>
+	<div class="std__stage">
+		<div class="std__slide" data-std-slide>
+			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--std']) ?>
+			<p class="std__k"><?= e(trim((string) ($dz['hosts'] ?? '')) ?: 'Together with their families') ?></p>
+			<p class="std__names"><span><?= e(trim((string) $w['partner_a'])) ?></span><i>&amp;</i><span><?= e(trim((string) $w['partner_b'])) ?></span></p>
+		</div>
+		<div class="std__slide" data-std-slide>
+			<p class="std__k">Dear friend</p>
+			<p class="std__big">You are invited</p>
+			<p class="std__line">to the wedding celebrations of <?= e($names) ?></p>
+		</div>
+		<?php if ($stT): ?>
+		<div class="std__slide" data-std-slide>
+			<p class="std__k"><?= e(date('l', $stT)) ?></p>
+			<p class="std__date"><b><?= e(date('j', $stT)) ?></b><span><?= e(date('F', $stT)) ?></span><span><?= e(date('Y', $stT)) ?></span></p>
+			<p class="std__line"><?= e(Wedding::place($w)) ?></p>
+		</div>
+		<?php endif; ?>
+		<div class="std__slide std__slide--end" data-std-slide>
+			<p class="std__big">Save the date</p>
+			<p class="std__line"><?= e($names) ?><?= $stT ? ' · ' . e(date('j F Y', $stT)) : '' ?></p>
+			<div class="std__acts">
+				<?php if ($std && (string) $w['visibility'] === 'public'): ?>
+				<details class="std__cal">
+					<summary class="pill lace-btn"><?= icon('calendar') ?>Save to calendar</summary>
+					<div class="std__cals">
+						<a href="<?= e($std['ics']) ?>" data-no-prefetch>Apple Calendar <small>iPhone, iPad, Mac</small></a>
+						<a href="<?= e($std['google']) ?>" target="_blank" rel="noopener">Google Calendar <small>Android and web</small></a>
+						<a href="<?= e($std['outlook']) ?>" target="_blank" rel="noopener">Outlook <small>Windows and web</small></a>
+						<a href="<?= e($std['ics']) ?>" download data-no-prefetch>Any other calendar <small>Download the .ics file</small></a>
+					</div>
+				</details>
+				<?php endif; ?>
+				<button class="pill lace-btn lace-btn--line" type="button" data-std-enter>Enter the wedding page</button>
+			</div>
+		</div>
+	</div>
+	<div class="std__dots" aria-hidden="true"></div>
+	<button class="env__skip std__skip" type="button" data-std-enter>Skip</button>
+</div>
+<script>try{if(location.hash.length>1||matchMedia('print').matches){document.getElementById('env').remove();document.getElementById('std').remove()}else{document.documentElement.classList.add('env-on')}}catch(e){}</script>
 <?php endif; ?>
 
 <?php $sprayNotes = array_values(array_filter(array_map(static fn ($k) => Site::setting('spray_note_' . $k, ''), ['front', 'back']))); ?>
@@ -107,7 +149,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	$planLine = $isFree ? 'black &amp; white' : ($key === 'classic' ? 'their own colours' : e($design['name']) . ' design');
 	$addonNames = array_map(static fn (string $f): string => Addon::FEATURES[$f][0], $bought); ?>
 	<?php if ($own): ?>
-	<div class="plan-flag plan-flag--society plan-flag--own"><span><?= icon('s-crown') ?><b>High Society Wedding Plan</b> · our most exclusive plan</span></div>
+	<p class="plan-flag--own"><span>High Society Wedding Plan</span></p>
 	<?php else: ?>
 	<div class="plan-flag plan-flag--<?= e((string) $w['plan']) ?>">
 		<span><?php if (Wedding::has($w, 'badge')): ?><?= icon('s-shield') ?><?php endif; ?><b><?= e($planName) ?> page</b> · <?= $planLine ?><?php if ($addonNames): ?> · Add-ons: <?= e(implode(', ', $addonNames)) ?><?php endif; ?><?php if ($isFree && $mine): ?> <a href="<?= e(App::url('/account/addons')) ?>">Add features</a> · <a href="<?= e(App::url('/pricing#premium')) ?>" data-upgrade="pro" data-feature="Your colours">Add colour</a><?php endif; ?></span>
@@ -115,42 +157,44 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<?php endif; ?>
 	<?php
 	$buzzPlan    = (string) $w['plan'];
-	$buzzCoins   = (int) $w['buzz'];
-	$notesCount  = count(array_filter($notes, static fn ($n) => (string) $n['kind'] === 'note'));
-	$giftsCount  = (int) ($tally['gifts'] ?? 0);
-	$photosCount = count($photos);
+	$live        = Wedding::stats($w);
+	$buzzCoins   = $live['buzz'];
+	$wviews      = $live['views'];
+	$notesCount  = $live['wishes'];
+	$giftsCount  = $live['gifts'];
+	$photosCount = $live['photos'];
 	$planBonus   = ['free' => '', 'pro' => '2× on visits', 'premium' => '3× on visits', 'society' => '5× on visits'];
 	$planBonusLine = $planBonus[$buzzPlan] ?? '';
 	?>
 	<?php ob_start(); ?>
-	<div class="buzz-panel glass<?= (string) $w['visibility'] !== 'public' ? ' buzz-panel--private' : '' ?><?= $own ? ' buzz-panel--foot' : '' ?>">
+	<div data-live-stats="<?= e(App::url('/w/' . $w['slug'] . '/stats')) ?>" class="buzz-panel glass<?= (string) $w['visibility'] !== 'public' ? ' buzz-panel--private' : '' ?><?= $own ? ' buzz-panel--foot' : '' ?>">
 		<div class="buzz-panel__head">
-			<span class="buzz-panel__title"><?= icon('s-crown') ?> Buzz Chart<?php if ($rank !== null): ?> <span class="buzz-panel__pos">#<?= (int) $rank ?></span><?php endif; ?></span>
-			<span class="buzz-panel__total"><strong><?= number_format($buzzCoins) ?></strong> buzz coins</span>
+			<span class="buzz-panel__title"><?= icon('s-crown') ?> Buzz Chart<?php if ($rank !== null): ?> <span class="buzz-panel__pos">#<b data-stat="rank"><?= (int) $rank ?></b></span><?php endif; ?></span>
+			<span class="buzz-panel__total"><strong data-stat="buzz"><?= number_format($buzzCoins) ?></strong> buzz coins</span>
 		</div>
 		<ul class="buzz-panel__factors">
 			<li>
 				<span class="buzz-panel__icon"><?= icon('s-eye') ?></span>
 				<span class="buzz-panel__label">Page visits</span>
-				<span class="buzz-panel__val"><?= number_format($wviews) ?><?= $planBonusLine !== '' ? ' <span class="buzz-panel__bonus">(' . e($planBonusLine) . ')</span>' : '' ?></span>
+				<span class="buzz-panel__val"><b data-stat="views"><?= number_format($wviews) ?></b><?= $planBonusLine !== '' ? ' <span class="buzz-panel__bonus">(' . e($planBonusLine) . ')</span>' : '' ?></span>
 			</li>
 			<li>
 				<span class="buzz-panel__icon"><?= icon('heart') ?></span>
 				<span class="buzz-panel__label">Wall of love</span>
-				<span class="buzz-panel__val"><?= number_format($notesCount) ?> <?= $notesCount === 1 ? 'wish' : 'wishes' ?></span>
+				<span class="buzz-panel__val"><b data-stat="wishes"><?= number_format($notesCount) ?></b> <?= $notesCount === 1 ? 'wish' : 'wishes' ?></span>
 			</li>
 			<?php if ($giftsCount > 0): ?>
 			<li>
 				<span class="buzz-panel__icon"><?= icon('s-gift') ?></span>
 				<span class="buzz-panel__label">Gifts &amp; spraying</span>
-				<span class="buzz-panel__val"><?= number_format($giftsCount) ?> <?= $giftsCount === 1 ? 'gift' : 'gifts' ?></span>
+				<span class="buzz-panel__val"><b data-stat="gifts"><?= number_format($giftsCount) ?></b> <?= $giftsCount === 1 ? 'gift' : 'gifts' ?></span>
 			</li>
 			<?php endif; ?>
 			<?php if ($photosCount > 0): ?>
 			<li>
 				<span class="buzz-panel__icon"><?= icon('s-camera') ?></span>
 				<span class="buzz-panel__label">Guest photos</span>
-				<span class="buzz-panel__val"><?= number_format($photosCount) ?> <?= $photosCount === 1 ? 'photo' : 'photos' ?></span>
+				<span class="buzz-panel__val"><b data-stat="photos"><?= number_format($photosCount) ?></b> <?= $photosCount === 1 ? 'photo' : 'photos' ?></span>
 			</li>
 			<?php endif; ?>
 			<li>
@@ -209,8 +253,10 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<?php ob_start(); ?>
 	<?php $chapters = is_array($dz['chapters'] ?? null) ? $dz['chapters'] : []; ?>
 	<section class="sec wrap w-story" id="story">
-		<div class="w-head reveal"><span class="eyebrow"><?= $chapters ? 'Our diary' : 'How it started' ?></span><h2>Our story</h2></div>
-		<?php if ($chapters): ?>
+		<?php if (!$lace): ?><div class="w-head reveal"><span class="eyebrow"><?= $chapters ? 'Our diary' : 'How it started' ?></span><h2>Our story</h2></div><?php else: ?><h2 class="sr">Our story</h2><?php endif; ?>
+		<?php if ($lace): ?>
+			<?= View::partial('wedding/scroll', compact('w', 'chapters')) ?>
+		<?php elseif ($chapters): ?>
 			<ol class="diary">
 				<?php foreach ($chapters as $i => [$when, $title, $text, $sign, $img]): ?>
 					<li class="diary__item reveal">
@@ -283,7 +329,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<?php ob_start(); ?>
 	<?php if ($squad): ?>
 	<section class="sec wrap" id="squad">
-		<div class="w-head reveal"><span class="eyebrow"><?= count($squad) ?> people holding it together</span><h2>The squad</h2></div>
+		<div class="w-head reveal"><span class="eyebrow"><?= $lace ? 'Standing with them' : count($squad) . ' people holding it together' ?></span><h2>The squad</h2></div>
 		<?php
 		$tagsOf = static fn (array $s): string => (string) $s['side'] === 'both' ? 'bride groom' : (string) $s['side'];
 		$hasB = (bool) array_filter($squad, static fn ($s) => (string) $s['side'] !== 'groom');
@@ -298,7 +344,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			</div>
 		<?php endif; ?>
 		<div class="squad reveal" id="squad-list">
-			<?php foreach ($squad as $s): $tags = $tagsOf($s); [$net, $handle] = social_label((string) ($s['social'] ?? '')); ?>
+			<?php $per = []; foreach ($squad as $s): if ($lace) { $sd = (string) $s['side'] === 'groom' ? 'g' : 'b'; $per[$sd] = ($per[$sd] ?? 0) + 1; if ($per[$sd] > 4) { continue; } } $tags = $tagsOf($s); [$net, $handle] = social_label((string) ($s['social'] ?? '')); ?>
 				<div class="squad__item" data-tags="<?= e($tags) ?>"<?= $tabs && !str_contains($tags, 'bride') ? ' hidden' : '' ?>>
 					<?php if ((string) $s['photo'] !== ''): ?><?= sq((string) $s['photo'], (string) $s['name'], 'squad__pic') ?><?php else: ?><span class="squad__av" aria-hidden="true"><?= e(mb_strtoupper(mb_substr(trim((string) $s['name']), 0, 1))) ?></span><?php endif; ?>
 					<span class="squad__name"><?= e($s['name']) ?></span>
@@ -561,7 +607,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<p class="wed-foot__when"><?= e(Wedding::when($w)) ?><?= Wedding::place($w) !== '' ? ' · ' . e(Wedding::place($w)) : '' ?></p>
 			<?php if (!empty($dz['sign'])): ?><p class="wed-foot__sign"><?= e($dz['sign']) ?></p><?php endif; ?>
 			<div class="wed-stats">
-				<p class="wed-stats__k">This page so far</p>
+				<p class="wed-stats__k">Page stats</p>
 				<?= $buzzHtml ?>
 			</div>
 			<p class="wed-powered">Powered by <a href="<?= e(App::url('/')) ?>">Top Weddings Africa</a></p>
