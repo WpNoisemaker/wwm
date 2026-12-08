@@ -524,6 +524,30 @@
 	if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 		swReady = navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(function () { return null; });
 	}
+	/* Cache busting: a page left open in a tab, or brought back with the Back button, checks which upload
+	   is live and reloads itself when a newer one has gone up since it was opened. Never while someone
+	   is typing, and at most once per upload. */
+	(function () {
+		var m = d.querySelector('meta[name="wwm-version"]'), mine = m && m.content, last = 0;
+		if (!mine || !W.fetch) { return; }
+		var check = function () {
+			if (Date.now() - last < 60000) { return; }
+			last = Date.now();
+			fetch(BASE + 'version', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+				var live = (t || '').trim();
+				if (!/^[A-Za-z0-9._-]{4,32}$/.test(live) || live === mine) { return; }
+				var a = d.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+				var key = 'wwm-reloaded-' + live, done = false;
+				try { done = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (_) {}
+				if (typing || done) { return; }
+				var go = function () { location.reload(); };
+				if (swReady) { swReady.then(function (reg) { return reg && reg.update(); }).then(go, go); } else { go(); }
+			}).catch(function () {});
+		};
+		W.addEventListener('pageshow', function (e) { if (e.persisted) { last = 0; check(); } });
+		d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'visible') { check(); } });
+		setTimeout(check, 4000);
+	})();
 	/* Chrome reads the prefetch rules in the page head. Everywhere else, a finger landing on a link
 	   asks the service worker to fetch that page, so it is already here when the finger lifts. */
 	var specOK = W.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules');

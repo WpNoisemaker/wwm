@@ -85,6 +85,13 @@ try {
     error_log('[wwm] upgrades: ' . $e->getMessage());
 }
 
+// Cache busting: after a new upload, the server's and each visitor's old copies are dropped once.
+try {
+    Fresh::run();
+} catch (Throwable $e) {
+    error_log('[wwm] fresh: ' . $e->getMessage());
+}
+
 // After a new upload, empty Cloudflare's cache once (when HQ turned that on). The call to Cloudflare
 // runs after the page has gone out, so it never holds a visitor up.
 try {

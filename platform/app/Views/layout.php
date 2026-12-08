@@ -42,6 +42,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="wwm-version" content="<?= e(App::version()) ?>">
 <title><?= e($title ?? 'Top Weddings Africa') ?></title>
 <?php if (!empty($desc)): ?><meta name="description" content="<?= e($desc) ?>"><?php endif; ?>
 <meta name="theme-color" content="<?= e($fixTheme ? ($themeColor ?? '#6F8590') : ($themeColorNight ?? '#1E242E')) ?>" data-day="<?= e($themeColor ?? '#6F8590') ?>" data-night="<?= e($themeColorNight ?? '#1E242E') ?>">
