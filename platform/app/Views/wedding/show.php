@@ -80,7 +80,6 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		</div>
 	</div>
 	<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
-	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
 <?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0;
 	$legs = Wedding::legs($programs ?? []); $legLine = $legs ? Wedding::legsLine($legs) : ''; ?>
@@ -150,7 +149,6 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	</div>
 	<div class="std__dots" aria-hidden="true"></div>
 	<p class="twa-by twa-by--std">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
-	<button class="env__skip std__skip" type="button" data-std-enter>Skip</button>
 </div>
 <script>try{if(location.hash.length>1||matchMedia('print').matches){document.getElementById('env').remove();document.getElementById('std').remove()}else{document.documentElement.classList.add('env-on')}}catch(e){}</script>
 <?php endif; ?>

@@ -1204,3 +1204,27 @@ html.env-on, html.env-on body { overflow: hidden; }
 .lace-hall .lace-chand, .std--ivory .std__chand { left: 50%; margin: 0 !important; translate: -50% 0; transform: none; animation: chSwing2 4.2s ease-in-out infinite alternate; }
 @keyframes chSwing2 { from { rotate: -2deg; } to { rotate: 2deg; } }
 @media (prefers-reduced-motion: reduce) { .lace-hall .lace-chand, .std--ivory .std__chand { animation: none; } }
+
+/* ── Opening page: a polished, glowing medallion and a call to open that draws the eye ── */
+.doors__crest { border-radius: 50%; overflow: visible; }
+.doors__crest::before { content: ""; position: absolute; inset: -7%; border-radius: 50%; pointer-events: none;
+	box-shadow: 0 0 18px 4px rgba(255, 204, 104, .55), 0 0 44px 10px rgba(255, 196, 90, .28); animation: medGlow 2.8s ease-in-out infinite; }
+.doors__crest::after { content: ""; position: absolute; inset: -8%; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+	background: linear-gradient(115deg, transparent 40%, rgba(255, 246, 214, .85) 50%, transparent 60%) -170% 0 / 260% 100% no-repeat; animation: medSheen 4.2s ease-in-out infinite; }
+@keyframes medGlow { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes medSheen { 0%, 45% { background-position: -170% 0; } 85%, 100% { background-position: 270% 0; } }
+.doors__cta { position: relative; overflow: hidden; isolation: isolate; color: #3A2612 !important; font-weight: 700; letter-spacing: .04em; text-shadow: 0 1px 0 rgba(255, 246, 214, .7);
+	background: linear-gradient(180deg, #FCEBB6 0%, #E8C474 38%, #C99A45 62%, #E9C97A 100%) !important; border: 1px solid #FFF1C4 !important;
+	box-shadow: 0 0 0 3px rgba(201, 154, 69, .35), 0 0 26px 6px rgba(255, 210, 120, .65), 0 12px 28px -10px rgba(70, 40, 10, .7), inset 0 1px 0 #FFF8E0 !important;
+	animation: ctaGlow 2.2s ease-in-out infinite !important; }
+.doors__cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .9) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: medSheen 2.6s ease-in-out infinite; }
+.doors__cta:hover { background: linear-gradient(180deg, #FFF2C8 0%, #F0CF82 38%, #D4A650 62%, #F2D58A 100%) !important; }
+@keyframes ctaGlow { 0%, 100% { box-shadow: 0 0 0 3px rgba(201, 154, 69, .35), 0 0 18px 4px rgba(255, 210, 120, .45), 0 12px 28px -10px rgba(70, 40, 10, .7), inset 0 1px 0 #FFF8E0; scale: 1; }
+	50% { box-shadow: 0 0 0 6px rgba(201, 154, 69, .22), 0 0 42px 14px rgba(255, 214, 128, .85), 0 12px 28px -10px rgba(70, 40, 10, .7), inset 0 1px 0 #FFF8E0; scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .doors__crest::before, .doors__crest::after, .doors__cta, .doors__cta::after { animation: none !important; } }
+/* Desktop save-the-date: "Enter the wedding page" wears exactly the "Save to calendar" look */
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 500px) {
+	.std.std--ivory .std__acts [data-std-enter].lace-btn { height: 60px !important; padding: 0 30px !important; font-size: 17px !important; color: rgb(63, 49, 29) !important;
+		border: 1px solid rgba(255, 255, 255, .85) !important; background: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .34)) !important;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 16px 30px -18px rgba(90, 64, 26, .55) !important; }
+}

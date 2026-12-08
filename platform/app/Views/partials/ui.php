@@ -53,7 +53,13 @@ function sq(?string $path, string $alt = '', string $cls = '', bool $eager = fal
 {
     // Wide and tall photos fill most of the screen, so they ask for the big copy sooner.
     $big = (bool) preg_match('/\bsq--(wide|tall|round)\b|profile__pic/', $cls);
-    $img = photo($path, $alt, $eager, $big ? '(min-width: 960px) 60vw, 100vw' : '');
+    // Squad portraits sit in tabs and side-scrollers, where lazy loading starts late: fetch the small
+    // copy straight away (no high priority, so the hero still goes first).
+    $squad = str_contains($cls, 'squad__pic');
+    $img = photo($path, $alt, $eager, $big ? '(min-width: 960px) 60vw, 100vw' : ($squad ? '(min-width: 960px) 240px, 34vw' : ''));
+    if ($squad) {
+        $img = str_replace('loading="lazy"', 'loading="eager"', $img);
+    }
     if ($img === '' && $fallback !== '') {
         $img = '<span class="fill-art" aria-hidden="true">' . $fallback . '</span>';
     }
