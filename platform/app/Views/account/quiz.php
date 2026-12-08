@@ -11,7 +11,7 @@ $names = ['a' => (string) $w['partner_a'], 'b' => (string) $w['partner_b']];
 $sign  = trim(cur_sign((string) $w['currency']));
 ?>
 <?= View::partial('account/_head', ['h' => 'Who knows you best?', 'w' => $w, 'sub' => 'A quiz about each of you', 'now' => 'quiz']) ?>
-	<?php if (!Wedding::has($w, 'squad')): ?>
+	<?php if (!Quiz::on($w)): ?>
 		<p class="note"><?= icon('lock') ?><span>The quiz shows on your page from the Pro plan upwards. Write it now and it will appear when you upgrade. </span><?= up_tag('pro', 'The quiz') ?></p>
 	<?php endif; ?>
 	<p class="help qe-intro">Ask what family and friends should know about each of you: a nickname, a favourite food, a hometown, a fear, a football club. Leave how you met out of it; this is about who knows each of you best. Guests pick the person they know, answer the questions and land on that person&rsquo;s leaderboard.</p>

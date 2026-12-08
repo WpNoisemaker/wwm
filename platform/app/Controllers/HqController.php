@@ -258,7 +258,7 @@ final class HqController
                 'pro_price'     => Site::setting('pro_price', '198000'),
                 'premium_price' => Site::setting('premium_price', '448000'),
                 'fee_gift'      => Site::setting('fee_gift', '4'),
-                'email'         => Site::setting('email', ''),
+                'email'         => Site::setting('email', 'joy@topweddings.africa'),
                 'whatsapp'      => Site::setting('whatsapp', ''),
             ],
             'fx'     => Fx::rates(),

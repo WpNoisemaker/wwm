@@ -5,7 +5,7 @@
 	<?= Blog::toHtml($override) ?>
 </article>
 <?php return; endif; ?>
-<?php $mail = Site::setting('email', 'more@' . Share::host()); ?>
+<?php $mail = Site::setting('email', 'joy@topweddings.africa'); ?>
 <article class="page wrap prose">
 	<span class="eyebrow">Last updated 23 November 2026</span>
 	<h1 class="prose__h">Refund policy</h1>

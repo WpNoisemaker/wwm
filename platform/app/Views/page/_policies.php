@@ -1,6 +1,6 @@
 <?php
 /** The policies, linked from each other. @var string $now */
-$mail = Site::setting('email', 'more@' . Share::host());
+$mail = Site::setting('email', 'joy@topweddings.africa');
 $all = [['terms', 'Terms & conditions'], ['privacy', 'Privacy policy'], ['refunds', 'Refund policy'], ['community-guidelines', 'Community guidelines'], ['cookies', 'Cookie policy']];
 ?>
 <nav class="chips chips--center policy-nav" aria-label="Policies">

@@ -562,7 +562,7 @@ final class WeddingController
     {
         Guard::must();
         $w = Wedding::bySlug($slug);
-        if (!$w || !Wedding::has($w, 'squad')) {
+        if (!$w || !Quiz::on($w)) {
             self::notFound();
         }
         $mine = Auth::check() && (int) $w['owner_id'] === Auth::id();
@@ -634,7 +634,7 @@ final class WeddingController
         $mine = $w && Auth::check() && (int) $w['owner_id'] === Auth::id();
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
-        if (!$w || !Wedding::has($w, 'squad') || ((string) $w['visibility'] !== 'public' && !$mine && !Wedding::unlocked($w))) {
+        if (!$w || !Quiz::on($w) || ((string) $w['visibility'] !== 'public' && !$mine && !Wedding::unlocked($w))) {
             http_response_code(404);
             echo '{"ok":false}';
             exit;

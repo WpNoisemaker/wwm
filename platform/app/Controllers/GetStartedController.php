@@ -48,6 +48,7 @@ final class GetStartedController
             'Live countdown timer',
             'Livestream reminder emails',
             'Vendor reviews from guests',
+            'Who-Knows-Them-Best quiz with cash rewards and a live leaderboard',
             'Basic photo gallery (up to 100 photos)',
         ],
         'premium' => [
@@ -57,7 +58,6 @@ final class GetStartedController
             'Video gallery',
             'Guest photo uploads',
             'Spray and gifting via bank transfer',
-            'Who-Knows-Them-Best quiz with leaderboard',
             'Private page with access codes',
             'Direct WhatsApp and email to our team for changes',
         ],

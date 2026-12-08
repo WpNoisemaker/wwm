@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1'];
 
     public static function run(): void
     {
@@ -47,6 +47,8 @@ final class Upgrade
                     'iu-society-1'         => self::ibrahimUmmiSociety(),
                     'shop-menu-1'          => self::shopMenu(),
                     'iu-squad-stats-1'     => self::ibrahimUmmiSquadStats(),
+                    'iu-invitation-1'      => self::ibrahimUmmiInvitation(),
+                    'contact-email-1'      => Db::run("INSERT INTO settings (k, v) VALUES ('email', 'joy@topweddings.africa') ON DUPLICATE KEY UPDATE v = 'joy@topweddings.africa'"),
                 };
             } catch (Throwable $e) {
                 error_log('[wwm] upgrade ' . $step . ': ' . $e->getMessage());
@@ -407,6 +409,30 @@ final class Upgrade
      * brought back to what real visitors did (the demo pack had started them at 8,600 visits and
      * 4,890 buzz coins).
      */
+    /** Ibrahim & Ummi: the details as their printed invitation has them (Wolimah / Are Osan is an event, not a venue). */
+    private static function ibrahimUmmiInvitation(): void
+    {
+        $w = Db::one("SELECT id, design FROM weddings WHERE slug = 'ibrahim-ummi'");
+        if (!$w) {
+            return;
+        }
+        $id = (int) $w['id'];
+        Db::run("UPDATE programs SET title = 'Wolimah / Are Osan', venue = '' WHERE wedding_id = ? AND title = 'Wolimah'", [$id]);
+        Db::run("UPDATE weddings SET venue = '' WHERE id = ? AND venue = 'Are Osan'", [$id]);
+        $d = json_decode((string) $w['design'], true);
+        if (is_array($d)) {
+            $d['names'] = ['Ibrahim Bello', 'Ummahani Musa Tahir'];
+            if (($d['invite'] ?? '') === 'request the honour of your presence at the wedding celebrations of') {
+                $d['invite'] = 'request the honour of your presence at the celebration of the marriage of';
+            }
+            if (isset($d['timeline']['Wolimah']) && !isset($d['timeline']['Wolimah / Are Osan'])) {
+                $d['timeline']['Wolimah / Are Osan'] = $d['timeline']['Wolimah'];
+                unset($d['timeline']['Wolimah']);
+            }
+            Db::run('UPDATE weddings SET design = ? WHERE id = ?', [json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id]);
+        }
+    }
+
     private static function ibrahimUmmiSquadStats(): void
     {
         $w = Db::one("SELECT id FROM weddings WHERE slug = 'ibrahim-ummi'");

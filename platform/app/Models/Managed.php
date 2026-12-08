@@ -54,7 +54,7 @@ final class Managed
     {
         self::table();
         Db::insert('page_requests', ['wedding_id' => $w['id'], 'user_id' => $uid, 'body' => mb_substr($body, 0, 4000), 'files' => json_encode($files, JSON_UNESCAPED_SLASHES)]);
-        $to = Site::setting('email', '');
+        $to = Site::setting('email', 'joy@topweddings.africa');
         if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
             $names = Wedding::names($w);
             App::later(static fn () => Mailer::send($to, 'Change request from ' . $names,

@@ -3,7 +3,7 @@
 ?>
 	<?php
 	// Who knows them best: one quiz per partner, written by the couple, and a leaderboard for each.
-	$qz = Wedding::has($w, 'squad') ? Quiz::forWedding($w) : ['a' => [], 'b' => []];
+	$qz = Quiz::on($w) ? Quiz::forWedding($w) : ['a' => [], 'b' => []];
 	$qSides = array_keys(array_filter($qz));
 	$played = $_SESSION['quiz'][(int) $w['id']] ?? [];
 	$qOn = isset($played['b']) && !isset($played['a']) && in_array('b', $qSides, true) ? 'b' : ($qSides[0] ?? 'a');
@@ -121,7 +121,7 @@
 		<?php endforeach; ?>
 		</div>
 	</section>
-	<?php elseif ($mine && Wedding::has($w, 'squad')): ?>
+	<?php elseif ($mine && Quiz::on($w)): ?>
 	<section class="sec wrap" id="quiz">
 		<div class="glass glass--plain quiz-empty reveal">
 			<span class="eyebrow">Only you can see this</span>

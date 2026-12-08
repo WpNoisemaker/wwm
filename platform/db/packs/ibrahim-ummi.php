@@ -26,7 +26,7 @@ return [
         'cities'    => 'Kano,Ilorin',
         'state'     => 'Kwara',
         'country'   => 'Nigeria',
-        'venue'     => 'Are Osan',
+        'venue'     => '',
         'cover'     => 'couples/ibrahim-ummi/couple-terrace.jpg',
         'plan'      => 'society',
         'template'  => 'lace',
@@ -49,7 +49,7 @@ return [
             'music_volume' => 20,
             'names'    => ['Ibrahim Bello', 'Ummahani Musa Tahir'],
             'hosts'    => 'Together with their families',
-            'invite'   => 'request the honour of your presence at the wedding celebrations of',
+            'invite'   => 'request the honour of your presence at the celebration of the marriage of',
             'sign'     => 'With love & gratitude',
             'palette'  => [['Ivory', '#FBF7EF'], ['Beige', '#EEE4D3'], ['Carton', '#A9845A'], ['Gold', '#C3A46A'], ['Champagne', '#E9D4A7']],
             'live'     => 'We will stream the Kamu and the Wedding Dinner in Kano live, right here.',
@@ -62,7 +62,7 @@ return [
                 ['The hall that kept our secret', 'Google DevFest', "We sat in the very hall that will host our reception, with no idea what it would one day mean to us. Now we are simply excited for the life ahead. Bismillah.", 'Ibrahim & Ummi', 'couples/ibrahim-ummi/dancefloor.jpg'],
             ],
             'timeline' => [
-                'Wolimah' => [
+                'Wolimah / Are Osan' => [
                     ['11:00 AM', 'Wolimah Celebration', 'A joyful gathering to celebrate the union with prayers, warmth and shared blessings.'],
                     ['1:30 PM', 'Prayer Break', 'A quiet pause for prayer before the celebration continues.'],
                     ['2:00 PM', 'Food & Photos', 'Guests enjoy the meal, take pictures and share beautiful moments with the couple.'],
@@ -75,7 +75,7 @@ return [
         ['title' => 'Kamu', 'kind' => 'Islamic wedding (Nikkah)', 'starts_at' => '2026-12-18 10:00:00', 'venue' => '', 'address' => 'Kano', 'dress' => 'Modest traditional attire', 'note' => 'The solemnisation of our marriage before family, friends and Allah.'],
         ['title' => 'Wedding Dinner', 'kind' => 'Reception', 'starts_at' => '2026-12-19 19:00:00', 'venue' => '', 'address' => 'Kano', 'dress' => 'Elegant evening wear', 'note' => 'An evening of dinner, music and dancing. Bring your spraying hands.'],
         ['title' => 'Aisun', 'kind' => 'Eve of the wedding', 'starts_at' => '2026-12-24 18:00:00', 'venue' => '', 'address' => 'Ilorin', 'dress' => 'Traditional attire', 'note' => 'The night before the Wolimah, with family, friends and good food.'],
-        ['title' => 'Wolimah', 'kind' => 'Wedding celebration', 'starts_at' => '2026-12-25 11:00:00', 'venue' => 'Are Osan', 'address' => 'Ilorin, Kwara State', 'dress' => 'Ivory, beige & gold', 'note' => 'A joyful gathering to celebrate the union with prayers, food and blessings.'],
+        ['title' => 'Wolimah / Are Osan', 'kind' => 'Wedding celebration', 'starts_at' => '2026-12-25 11:00:00', 'venue' => '', 'address' => 'Ilorin, Kwara State', 'dress' => 'Ivory, beige & gold', 'note' => 'A joyful gathering to celebrate the union with prayers, food and blessings.'],
         ['title' => 'Welcome Party', 'kind' => 'Welcome party', 'starts_at' => '2026-12-26 18:00:00', 'venue' => '', 'address' => 'Ilorin', 'dress' => 'Smart & festive', 'note' => 'Welcoming the bride home with music, dancing and joy.'],
     ],
     'squad' => [

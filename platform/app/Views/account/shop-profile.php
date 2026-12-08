@@ -69,7 +69,7 @@ $projects = $v ? Market::projects($v) : [];
 					<p class="help">Premium sellers choose their colours and font and add their logo. Every invoice, payment link and receipt they send then looks like it came from their own shop.</p>
 					<?php if ($price): ?><p><b><?= money(number_format($price)) ?></b> a month</p><?php endif; ?>
 					<?php if ($wa !== ''): ?><a class="pill pill--block" href="https://wa.me/<?= e($wa) ?>?text=<?= rawurlencode('Hello, I sell on your marketplace as ' . $v['name'] . '. I would like Premium for my invoices.') ?>" target="_blank" rel="noopener"><?= icon('chat') ?>Ask us about Premium</a>
-					<?php else: ?><a class="pill pill--block" href="mailto:<?= e(Site::setting('email', '')) ?>?subject=<?= rawurlencode('Premium for ' . $v['name']) ?>"><?= icon('mail') ?>Ask us about Premium</a><?php endif; ?>
+					<?php else: ?><a class="pill pill--block" href="mailto:<?= e(Site::setting('email', 'joy@topweddings.africa')) ?>?subject=<?= rawurlencode('Premium for ' . $v['name']) ?>"><?= icon('mail') ?>Ask us about Premium</a><?php endif; ?>
 				<?php endif; ?>
 			</div>
 			<?php endif; ?>

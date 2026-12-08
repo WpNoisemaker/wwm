@@ -606,7 +606,7 @@ final class Wedding
         $page  = App::url('/w/' . $w['slug']);
         $z     = static fn (int $t): string => gmdate('Ymd\THis\Z', $t);
         $iso   = static fn (int $t): string => gmdate('Y-m-d\TH:i:s\Z', $t);
-        $about = 'Celebrate with ' . self::names($w) . '. Details, RSVP and gifts: ' . $page;
+        $about = 'Celebrate with ' . self::names($w) . '. Details, RSVP and gifts: ' . $page . ' (powered by topweddings.africa)';
         return [
             'start'   => $start,
             'end'     => $end,

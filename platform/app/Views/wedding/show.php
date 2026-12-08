@@ -40,7 +40,10 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 ?>
 <header class="wed-head<?= $own ? ' wed-head--own' : '' ?>" data-hero="<?= e($hero) ?>">
 	<?php if ($own): ?>
-	<a class="wed-head__crest" href="#top" aria-label="<?= e($names) ?>, back to the top"><?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--head']) ?></a>
+	<div class="wed-head__brands">
+		<a class="cbtn wed-head__twa" href="<?= e(App::url('/')) ?>" aria-label="Top Weddings Africa, home" title="Top Weddings Africa"><span class="logo">&amp;</span></a>
+		<a class="wed-head__crest" href="#top" aria-label="<?= e($names) ?>, back to the top"><?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--head']) ?></a>
+	</div>
 	<p class="wed-head__title wed-head__title--own"><span><?= e($names) ?></span><?php if (trim((string) $w['hashtag']) !== ''): ?><small><?= e($w['hashtag']) ?></small><?php endif; ?></p>
 	<?php else: ?>
 	<a class="cbtn" href="<?= e(App::url('/')) ?>" aria-label="Made on Top Weddings Africa"><span class="logo">&amp;</span></a>
@@ -70,11 +73,15 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--seal']) ?>
 		</button>
 		<p class="env__hint" aria-hidden="true">Touch the seal</p>
+		<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 	</div>
 
 	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
-<?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0; ?>
+<?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0;
+	$days = array_values(array_filter(array_map(fn ($p) => !empty($p['starts_at']) ? strtotime(substr((string) $p['starts_at'], 0, 10)) : 0, $programs ?? [])));
+	$d0 = $days ? min($days) : 0; $d1 = $days ? max($days) : 0;
+	$span = $d0 && $d1 > $d0 && date('Ym', $d0) === date('Ym', $d1) ? date('j', $d0) . '–' . date('j', $d1) : ''; ?>
 <div class="std" id="std" data-std role="dialog" aria-modal="true" aria-label="Save the date" hidden>
 	<div class="std__stage">
 		<div class="std__slide" data-std-slide>
@@ -89,14 +96,19 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		</div>
 		<?php if ($stT): ?>
 		<div class="std__slide" data-std-slide>
+			<?php if ($span !== ''): ?>
+			<p class="std__k">From <?= e(date('l j', $d0)) ?> to <?= e(date('l j', $d1)) ?></p>
+			<p class="std__date"><b><?= e($span) ?></b><span><?= e(date('F', $d0)) ?></span><span><?= e(date('Y', $d0)) ?></span></p>
+			<?php else: ?>
 			<p class="std__k"><?= e(date('l', $stT)) ?></p>
 			<p class="std__date"><b><?= e(date('j', $stT)) ?></b><span><?= e(date('F', $stT)) ?></span><span><?= e(date('Y', $stT)) ?></span></p>
+			<?php endif; ?>
 			<p class="std__line"><?= e(Wedding::place($w)) ?></p>
 		</div>
 		<?php endif; ?>
 		<div class="std__slide std__slide--end" data-std-slide>
 			<p class="std__big">Save the date</p>
-			<p class="std__line"><?= e($names) ?><?= $stT ? ' · ' . e(date('j F Y', $stT)) : '' ?></p>
+			<p class="std__line"><?= e($names) ?><?= $span !== '' ? ' · ' . e($span . ' ' . date('F Y', $d0)) : ($stT ? ' · ' . e(date('j F Y', $stT)) : '') ?></p>
 			<div class="std__acts">
 				<?php if ($std && (string) $w['visibility'] === 'public'): ?>
 				<details class="std__cal">
@@ -114,6 +126,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		</div>
 	</div>
 	<div class="std__dots" aria-hidden="true"></div>
+	<p class="twa-by twa-by--std">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 	<button class="env__skip std__skip" type="button" data-std-enter>Skip</button>
 </div>
 <script>try{if(location.hash.length>1||matchMedia('print').matches){document.getElementById('env').remove();document.getElementById('std').remove()}else{document.documentElement.classList.add('env-on')}}catch(e){}</script>
@@ -215,7 +228,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		<p class="wed-owner wrap"><?= icon('lock') ?><span>This is your page<?= (string) $w['visibility'] !== 'public' ? ', and it is private' : '' ?>. <a href="<?= e(App::url('/account/page')) ?>">Edit it</a></span></p>
 	<?php endif; ?>
 
-	<?= $lace ? View::partial('wedding/lace-hero', compact('w', 'dz', 'names', 'photo2', 'next')) : View::partial('wedding/hero', compact('w', 'design', 'dz', 'names', 'photo2', 'next', 'premium')) ?>
+	<?= $lace ? View::partial('wedding/lace-hero', compact('w', 'dz', 'names', 'photo2', 'next', 'programs')) : View::partial('wedding/hero', compact('w', 'design', 'dz', 'names', 'photo2', 'next', 'premium')) ?>
 
 	<?php /* Each part below the invite is drawn into its own block, then shown in the order the couple chose. */
 	$blocks = []; $layout = Wedding::sections($w); $shows = static fn (string $k): bool => !in_array($k, $layout['hidden'], true); ?>
@@ -405,7 +418,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<div class="w-head reveal"><span class="eyebrow">Wherever you are</span><h2>Watch live</h2></div>
 			<div class="live-player live-player--video reveal">
 				<video controls playsinline preload="none" poster="<?= e(App::asset('assets/' . (string) ($dz['live_poster'] ?? ''))) ?>" src="<?= e(App::asset('assets/' . $lv)) ?>"></video>
-				<?php if (str_contains($lv, 'sample')): ?><span class="live-player__tag">Sample video · the real stream plays here on the day</span><?php endif; ?>
+				<?php if (str_contains($lv, 'sample')): ?><span class="live-player__live"><i aria-hidden="true"></i>Live · Sample</span><span class="live-player__tag">Sample video · the real stream plays here on the day</span><?php endif; ?>
 			</div>
 			<?php $yt = 'video'; ?>
 		<?php endif; ?>
@@ -610,7 +623,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 				<p class="wed-stats__k">Page stats</p>
 				<?= $buzzHtml ?>
 			</div>
-			<p class="wed-powered">Powered by <a href="<?= e(App::url('/')) ?>">Top Weddings Africa</a></p>
+			<p class="wed-powered">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 		</div>
 	</footer>
 	<?php else: ?>

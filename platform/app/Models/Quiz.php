@@ -13,6 +13,19 @@ final class Quiz
 {
     public const MAX_QUESTIONS = 8;
 
+    /**
+     * The lowest plan whose pages show the quiz, with everything it carries: the cash reward, the
+     * closing time, the winner's announcement and the live leaderboard. Pro, Premium and High
+     * Society get all of it, in every design; a free page gets none of it.
+     */
+    public const FROM = 'pro';
+
+    /** True when this page's plan shows the quiz. */
+    public static function on(array $w): bool
+    {
+        return Wedding::rank((string) ($w['plan'] ?? 'free')) >= Wedding::rank(self::FROM);
+    }
+
     /** Question prompts offered to a couple writing a quiz. {name} becomes the partner's name. */
     public const PROMPTS = [
         "What is {name}'s nickname at home?",

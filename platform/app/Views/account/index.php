@@ -60,7 +60,7 @@ $url     = App::url('/w/' . $w['slug']);
 			       . "Wedding page: " . $url . "\nAccount email: " . (string) ($me['email'] ?? '') . "\nPlan: " . $plan . "\n\n"
 			       . "I give Top Weddings Africa express permission to sign in to our account and make these changes to our wedding page on our behalf.\n\n" . Wedding::names($w);
 			$wa    = preg_replace('/\D+/', '', Site::setting('whatsapp', ''));
-			$mail  = Site::setting('email', 'more@' . Share::host());
+			$mail  = Site::setting('email', 'joy@topweddings.africa');
 			$subj  = 'Changes to our wedding page: ' . Wedding::names($w);
 		?>
 		<div class="gap-t" id="managed">

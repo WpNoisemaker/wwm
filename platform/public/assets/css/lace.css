@@ -625,3 +625,90 @@ html.env-on, html.env-on body { overflow: hidden; }
 /* squad portraits: rounded corners, as the site's photos are */
 .wed--lace .squad__item .squad__pic, .wed--lace .squad__item .squad__pic img { border-radius: 20px !important; }
 .wed--lace .squad__item .squad__pic img { border-radius: 15px !important; }
+
+/* ---------- Top Weddings Africa mark beside the couple's crest ---------- */
+.wed-head--own { grid-template-columns: auto minmax(0, 1fr) auto; }
+.wed-head__brands { display: flex; align-items: center; gap: 4px; }
+.wed-head__brands .wed-head__twa { width: 38px; height: 38px; flex: none; position: relative; }
+.wed-head__brands .wed-head__twa .logo { font-size: 21px; }
+.wed-head__brands .wed-head__twa::after { content: ""; position: absolute; right: -4px; top: 9px; bottom: 9px; width: 1px; background: rgba(156, 122, 60, .3); }
+@media (max-width: 520px) {
+	.wed-head__brands .wed-head__twa { width: 34px; height: 34px; }
+	.wed-head__brands .wed-head__twa .logo { font-size: 19px; }
+	.wed-head__brands .wed-head__crest { width: 40px; height: 40px; }
+	.wed-head__brands .crest--head { width: 40px; height: 40px; }
+}
+
+/* ---------- powered by topweddings.africa: small, quiet, always there ---------- */
+.twa-by { margin: 0; font-family: var(--font); font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: rgba(110, 82, 38, .78); }
+.twa-by a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(156, 122, 60, .45); text-underline-offset: 3px; }
+.twa-by--std { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center; z-index: 3; }
+.twa-by--env { position: absolute; z-index: 6; left: 0; right: 0; bottom: 20px; text-align: center; color: rgba(110, 82, 38, .8); }
+.std .std__dots { bottom: calc(42px + env(safe-area-inset-bottom)) !important; }
+
+/* ---------- photos take the site's squircle, with a polished gold edge ---------- */
+.lace-arch, .wed--lace .squad__item .squad__pic { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px !important;
+	background: linear-gradient(150deg, #F6E3A8, #B58A3C 28%, #FFF1C8 52%, #A27A34 74%, #EED38C) !important;
+	-webkit-mask: var(--squircle) center / 100% 100% no-repeat; mask: var(--squircle) center / 100% 100% no-repeat; }
+.lace-arch { aspect-ratio: 4 / 5; }
+.lace-arch img, .lace-arch picture, .wed--lace .squad__item .squad__pic img, .wed--lace .squad__item .squad__pic picture { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important;
+	-webkit-mask: var(--squircle) center / 100% 100% no-repeat; mask: var(--squircle) center / 100% 100% no-repeat; }
+.lace-hero__grid > .lace-arch { filter: none; }
+.lace-win { border-radius: 0 !important; box-shadow: none !important; border: 2px solid transparent;
+	background: radial-gradient(closest-side, #FFFDF8, #F6EDDD) padding-box, linear-gradient(150deg, #E9CD84, #A8822F 50%, #E9CD84) border-box;
+	-webkit-mask: var(--squircle) center / 100% 100% no-repeat; mask: var(--squircle) center / 100% 100% no-repeat; aspect-ratio: 1 / 1; width: 44%; }
+
+/* ---------- formal names under the first names, as on the printed invitation ---------- */
+.lace-names small { display: block; margin: 2px 0 6px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.2; letter-spacing: .02em;
+	color: #7A5C2A; -webkit-text-fill-color: #7A5C2A; background: none; }
+@media (max-width: 520px) { .lace-names small { font-size: 15px; margin-bottom: 4px; } }
+
+/* ---------- the story scroll: nearly as wide as it is long on big screens ---------- */
+@media (min-width: 960px) {
+	.scroll { --w: min(100%, 1060px); }
+	.scroll__paper { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; padding: 54px 64px 46px; }
+	.scroll__paper > .scroll__title, .scroll__paper > .scroll__rule { grid-column: 1 / -1; }
+	.scroll__part { text-align: left; }
+	.scroll__part .scroll__when, .scroll__part .scroll__head { text-align: left; }
+	.scroll__part .scroll__sign { text-align: right; }
+}
+
+/* ---------- livestream: the LIVE · Sample badge sits well inside the rounded frame ---------- */
+.live-player__live { position: absolute; left: 22px; top: 20px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 11px;
+	border-radius: 99px; background: rgba(20, 14, 8, .62); border: 1px solid rgba(255, 240, 210, .28); color: #FBF6EE; font: 600 12px/1 var(--font); letter-spacing: .08em; text-transform: uppercase;
+	-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; white-space: nowrap; }
+.live-player__live i { width: 8px; height: 8px; border-radius: 50%; background: #E2483F; box-shadow: 0 0 0 3px rgba(226, 72, 63, .25); animation: livePulse 1.6s ease-in-out infinite; }
+@keyframes livePulse { 50% { opacity: .35; } }
+.live-player__tag { left: 22px !important; bottom: 18px !important; max-width: calc(100% - 44px); }
+@media (max-width: 520px) { .live-player__live { left: 14px; top: 12px; font-size: 11px; padding: 6px 11px 6px 9px; } .live-player__tag { left: 14px !important; bottom: 12px !important; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .live-player__live i { animation: none; } }
+
+/* ---------- embossed damask, after the couple's save-the-date video: raised tone-on-tone acanthus
+   on champagne for the envelope, heavy at the edges and plain in the middle on the ivory
+   save-the-date card, and a quiet relief on the brown bands ---------- */
+.env__door { background: url("../img/lace/damask-light.svg") 0 0 / 176px auto, linear-gradient(160deg, #F1E5CD 0%, #E7D5B3 55%, #DCC59E 100%) !important; }
+.env__door--r { background-position: 88px 0, 0 0 !important; }
+.env__lace { opacity: .55; }
+
+.std { color: var(--brown) !important;
+	background: radial-gradient(58% 44% at 50% 47%, #FBF7EE 0%, rgba(251, 247, 238, .96) 45%, rgba(251, 247, 238, 0) 80%),
+		url("../img/lace/damask-light.svg") 0 0 / 176px auto,
+		linear-gradient(170deg, #F5EDDF 0%, #EBDCC1 100%) !important; }
+.std::before { border-color: rgba(176, 138, 60, .75) !important; box-shadow: inset 0 0 0 5px rgba(251, 247, 238, .55), inset 0 0 0 6px rgba(176, 138, 60, .4) !important; }
+.std::after { opacity: .45; }
+.std__k { color: #8A6524 !important; }
+.std__line { color: #5C4A2E !important; }
+.std__date span { color: #6E5226 !important; }
+.std__names, .std__big, .std__date b { background-image: linear-gradient(100deg, #6E4F1A 0%, #A8822F 20%, #D9B865 34%, #8C6A2C 48%, #6E4F1A 62%, #B8923F 80%, #7A5A22 100%) !important; }
+.std__names i { color: #A8822F !important; -webkit-text-fill-color: #A8822F !important; }
+.std__dots i { background: rgba(110, 82, 38, .25) !important; } .std__dots i.is-on { background: #8A6524 !important; }
+.std .lace-btn--line { color: #5E4520 !important; background: linear-gradient(#FBF7EE, #FBF7EE) padding-box, var(--metal) border-box !important; }
+.std .std__skip { color: #6E5226; background: rgba(251, 247, 238, .7); border-color: rgba(156, 122, 60, .35); }
+.twa-by--std { color: rgba(110, 82, 38, .82); }
+
+.lace-band, .wed--lace .w-live-sec, .wed-foot--own { background: url("../img/lace/damask-dark.svg") 0 0 / 200px auto, var(--band) !important; }
+.std__date { flex-wrap: wrap; row-gap: 4px; }
+.std__date b { white-space: nowrap; font-size: clamp(66px, 19vw, 140px); }
+@media (max-width: 520px) { .std__date b { flex-basis: 100%; } }
+.env__door--l .env__frame, .env__door--r .env__frame { border-radius: 3px !important; }
+@media (max-width: 520px) { .plan-flag--own span { font-size: 11.5px; letter-spacing: .14em; white-space: nowrap; padding: 7px 14px; } }

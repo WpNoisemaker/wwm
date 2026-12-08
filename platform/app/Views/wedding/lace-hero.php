@@ -14,6 +14,19 @@ $place = Wedding::place($w);
 $tag   = trim((string) $w['hashtag']);
 $cover = (string) $w['cover'];
 $two   = $photo2 !== '' && $photo2 !== $cover ? $photo2 : '';
+// The formal names as the printed invitation has them: first name large, family name beneath.
+$full  = array_values((array) ($dz['names'] ?? []));
+$split = static function (string $n, string $short): array {
+    $p = preg_split('/\s+/', trim($n), 2);
+    return $p && $p[0] !== '' ? [$p[0], $p[1] ?? ''] : [$short, ''];
+};
+[$fa, $sa] = $split((string) ($full[0] ?? ''), $a);
+[$fb, $sb] = $split((string) ($full[1] ?? ''), $b);
+// The span of the celebrations, when the programme runs over several days of one month.
+$days  = array_values(array_filter(array_map(fn ($p) => !empty($p['starts_at']) ? strtotime(substr((string) $p['starts_at'], 0, 10)) : 0, $programs ?? [])));
+$d0    = $days ? min($days) : 0;
+$d1    = $days ? max($days) : 0;
+$span  = $d0 && $d1 > $d0 && date('Ym', $d0) === date('Ym', $d1);
 ?>
 <section class="lace-hero" id="top">
 <?php
@@ -58,8 +71,10 @@ foreach ([300, 600, 900] as $j => $x) {
 			<div class="lace-cameo__in">
 				<p class="lace-k lace-up" style="--d:.35s"><?= e($hosts) ?></p>
 				<p class="lace-inv lace-up" style="--d:.5s"><?= e($inv) ?></p>
-				<h1 class="lace-names lace-up" style="--d:.65s"><span><?= e($a) ?></span><span class="lace-names__amp">&amp;</span><span><?= e($b) ?></span></h1>
-				<?php if ($t): ?>
+				<h1 class="lace-names lace-up" style="--d:.65s"><span><?= e($fa) ?><?php if ($sa !== ''): ?><small><?= e($sa) ?></small><?php endif; ?></span><span class="lace-names__amp">&amp;</span><span><?= e($fb) ?><?php if ($sb !== ''): ?><small><?= e($sb) ?></small><?php endif; ?></span></h1>
+				<?php if ($span): ?>
+				<p class="lace-date lace-up" style="--d:.85s"><span><?= e(date('F', $d0)) ?></span><b><?= e(date('j', $d0) . '–' . date('j', $d1)) ?></b><span><?= e(date('Y', $d0)) ?></span></p>
+				<?php elseif ($t): ?>
 				<p class="lace-date lace-up" style="--d:.85s"><span><?= e(date('l', $t)) ?></span><b><?= e(date('j', $t)) ?></b><span><?= e(date('F Y', $t)) ?></span></p>
 				<?php endif; ?>
 				<div class="lace-win lace-up" style="--d:.95s" aria-hidden="true"><i class="lace-art lace-art--couple"></i><span class="lace-win__s lace-win__s--l"></span><span class="lace-win__s lace-win__s--r"></span></div>

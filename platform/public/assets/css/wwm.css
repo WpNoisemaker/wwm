@@ -2839,3 +2839,19 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .buzz-panel [data-stat]{font:inherit;color:inherit}.buzz-panel .is-bump{animation:statBump .6s ease}@keyframes statBump{40%{color:var(--accent,#9C7A3C);transform:scale(1.08)}}
 /* the quiz reward and close date sit together, centred, on every design */
 .quiz-bar { justify-content: center !important; flex-wrap: wrap; gap: 10px 14px; }
+
+/* ==== The quiz on every paid page (Pro, Premium and High Society), in every design ====
+   The quiz, its cash reward, closing time, winner and live leaderboard are drawn by wedding/quiz.php
+   with the quiz rules above, whatever the design. What it needed here: on a High Society page in a
+   design other than lace, the couple's crest in the sticky header had no size (lace.css sizes it
+   only for lace), so it grew to several hundred pixels, hung over the page and caught the taps meant
+   for the quiz below it. These rules give it the header's size on those designs only. */
+html:not(:has(.wed--lace)) .wed-head--own { grid-template-columns: auto minmax(0, 1fr) auto; }
+html:not(:has(.wed--lace)) .wed-head__brands { display: flex; align-items: center; gap: 6px; min-width: 0; }
+html:not(:has(.wed--lace)) .wed-head__crest { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: inherit; }
+html:not(:has(.wed--lace)) .crest--head { display: block; width: 100%; height: 100%; overflow: visible; }
+html:not(:has(.wed--lace)) .crest--head .crest__line { display: none; }
+@media (max-width: 520px) { html:not(:has(.wed--lace)) .wed-head__crest { width: 40px; height: 40px; } }
+html:not(:has(.wed--lace)) .wed-head__title--own { display: grid; justify-items: center; line-height: 1.1; min-width: 0; }
+html:not(:has(.wed--lace)) .wed-head__title--own small { font-size: 11px; font-weight: 600; letter-spacing: .12em; opacity: .75; }
+html:not(:has(.wed--lace)) .plan-flag--own { margin: 12px auto 0; text-align: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
