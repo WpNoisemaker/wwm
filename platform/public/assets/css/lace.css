@@ -804,3 +804,13 @@ html.env-on, html.env-on body { overflow: hidden; }
 /* curly type stays where it belongs: the scroll and its headings go back to Cormorant */
 .wed--lace .scroll__title, .wed--lace .scroll__head, .wed--lace .scroll__part h3, .wed--lace .scroll h2, .wed--lace .scroll h3 {
 	font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: .01em !important; }
+
+/* the livestream section on cream with dark brown type, so every line reads clearly */
+.wed--lace .w-live-sec { background: linear-gradient(180deg, #F6ECD9, #EFE0C2) !important; color: var(--brown); }
+.wed--lace .w-live-sec::before, .wed--lace .w-live-sec::after { background: var(--cream) !important; }
+.wed--lace .w-live-sec .w-head h2 { background: none !important; -webkit-text-fill-color: var(--brown) !important; color: var(--brown) !important; }
+.wed--lace .w-live-sec .eyebrow, .wed--lace .w-live-sec .w-head p, .wed--lace .w-live-sec p, .wed--lace .w-live-sec .help, .wed--lace .w-live-sec .after-pill { color: #4A3820 !important; }
+.wed--lace .w-live-sec .tile { background: linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35)); border: 1px solid rgba(255, 255, 255, .9); color: var(--brown);
+	-webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 24px 50px -30px rgba(90, 64, 26, .5); }
+.wed--lace .w-live-sec .tile .k, .wed--lace .w-live-sec .tile :is(span, small, b, strong, li) { color: var(--brown) !important; }
+.wed--lace .w-live-sec .pill, .wed--lace .w-live-sec .lace-btn { color: var(--brown) !important; border-color: rgba(255, 255, 255, .85) !important; background: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .34)) !important; }
