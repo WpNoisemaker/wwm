@@ -63,8 +63,9 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	</div>
 </header>
 <?php if ($lace): ?>
-<?php /* Two heavy banquet-hall doors: damask above a gold filigree band, the couple’s crest in the
-	medallion where the doors meet, brown pinstripes below. Touch the crest and they swing slowly open. */
+<?php /* Two heavy banquet-hall doors, as in the couple's chosen design: damask above, a gold filigree band with a
+	round medallion where the doors meet (their logo alone in it), fine brown pinstripes below. The names and the
+	call to open sit at the top; the doors swing slowly open on their hinges. */
 	$doorArt = '<picture><source media="(orientation: landscape)" srcset="' . e(App::asset('assets/img/lace/doors-wide.webp')) . '"><img class="door__img" src="' . e(App::asset('assets/img/lace/doors-tall.webp')) . '" alt="" decoding="async" fetchpriority="high"></picture>'
 		. View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--door']); ?>
 <div class="env env--doors" id="env" data-env data-key="env-<?= (int) $w['id'] ?>" role="dialog" aria-modal="true" aria-label="Your invitation from <?= e($names) ?>">
@@ -73,8 +74,10 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		<div class="door door--l" aria-hidden="true"><div class="door__scene"><?= $doorArt ?></div><i class="door__shade"></i></div>
 		<div class="door door--r" aria-hidden="true"><div class="door__scene"><?= $doorArt ?></div><i class="door__shade"></i></div>
 		<button class="doors__crest env__seal" type="button" data-env-open aria-label="Open the doors to <?= e($names) ?>’s wedding"></button>
-		<p class="doors__names"><?= e($names) ?></p>
-		<p class="env__hint doors__hint" aria-hidden="true">Touch the crest to enter</p>
+		<div class="doors__top">
+			<p class="doors__names"><?= e($names) ?></p>
+			<button class="doors__cta" type="button" data-env-open><span class="doors__cta-click">Click to open</span><span class="doors__cta-tap">Tap to open</span></button>
+		</div>
 	</div>
 	<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 	<button class="env__skip" type="button" data-env-open>Skip</button>

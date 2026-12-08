@@ -1029,34 +1029,6 @@ html.env-on, html.env-on body { overflow: hidden; }
 @media (min-width: 760px) { .std.std--ivory { --sch: clamp(200px, 26svh, 300px); } }
 .std--ivory .std__stage { width: min(100%, 440px, calc((100svh - var(--sch) * .72 - 120px) * .684)); }
 .std--ivory .std__legs { max-width: 100%; }
-/* Big screens: a wider, bigger card. The art stays pinned to the bottom so the ribbon and stripes keep
-   their shape; only plain damask is trimmed from the top. Ribbon top sits ~.52 x card width from the bottom. */
-@media (min-width: 900px) and (orientation: landscape) {
-	.std--ivory .std__stage { aspect-ratio: 5 / 6; width: min(calc(100% - 40px), 680px, calc((100svh - var(--sch) * .72 - 112px) * 1.2));
-		padding: 5% 9% 56%; background: url("../img/lace/card-damask.webp") center bottom / 100% auto no-repeat, url("../img/lace/damask-ivory.webp") center top / 260px repeat, #F1E9DC !important; }
-	.std--ivory .std__stage::before { inset: 0 0 48%; }
-	.std--ivory .std__day b { font-size: 34px; }
-	.std--ivory .std__legs { gap: 10px 34px; }
-	.std--ivory .std__caps { font-size: 46px; }
-	.std--ivory .std__big { font-size: 60px !important; }
-	.std--ivory .std__mono span { font-size: 118px; }
-}
-@media (min-width: 900px) and (orientation: landscape) {
-	.std.std--ivory { --sch: clamp(170px, 20svh, 250px); padding-bottom: 66px !important; }
-	.std--ivory .std__stage { aspect-ratio: 10 / 11; width: min(calc(100% - 40px), 720px, calc((100svh - var(--sch) * .72 - 104px) * .909)); }
-	.std--ivory .std__stage::before { inset: 0 0 44%; }
-	.std--ivory .std__legs { grid-template-columns: 1fr 1fr; }
-}
-@media (min-width: 900px) and (orientation: landscape) {
-	.std--ivory .std__stage { --cdw: min(calc(100vw - 60px), 720px, calc((100svh - var(--sch) * .72 - 100px) * .909)); width: var(--cdw);
-		padding: calc(var(--cdw) * .07) calc(var(--cdw) * .09) calc(var(--cdw) * .56); }
-	.std--ivory .std__slide { zoom: 1.18; }
-}
-@media (min-width: 900px) and (orientation: landscape) {
-	.std--ivory .std__stage { padding-bottom: calc(var(--cdw) * .39);
-		background: url("../img/lace/card-damask.webp") center calc(var(--cdw) * -.2) / 100% auto no-repeat, #F1E9DC !important; }
-	.std--ivory .std__stage::before { inset: 0 0 36%; }
-}
 /* ── Big screens: Ibrahim & Ummi's page grows wider and bigger, keeping its proportions. ── */
 @media (min-width: 1200px) {
 	.wed--lace { --max: 1320px; }
@@ -1090,3 +1062,145 @@ html.env-on, html.env-on body { overflow: hidden; }
 	.wed--lace .lace-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(520px, 640px) minmax(0, 1fr); gap: 80px; }
 	.wed--lace .lace-hero__grid > .lace-arch { max-width: 420px; }
 }
+
+/* ── Opening page, as the couple's chosen design (Dec 8, round 2): damask above, the gold band with a round medallion,
+      even brown pinstripes below. Their logo alone sits in the medallion (no ring, no circular lettering, no crown).
+      Names and the call to open at the top; "Powered by" clearly visible at the foot. ── */
+.env.env--doors { --myf: .6453; --cw: .30; --dk: .2514; }
+@media (orientation: landscape) { .env.env--doors { --myf: .698; --cw: .165; --dk: .1376; } }
+.crest--door { color: #F1DA9C; filter: drop-shadow(0 1px 0 rgba(50, 30, 10, .85)) drop-shadow(0 0 10px rgba(255, 222, 150, .3)); animation: logoGlow 3.6s ease-in-out infinite; }
+.crest--door .crest__ring, .crest--door .crest__line { display: none; }
+@keyframes logoGlow { 0%, 100% { filter: drop-shadow(0 1px 0 rgba(50, 30, 10, .85)) drop-shadow(0 0 6px rgba(255, 222, 150, .2)); }
+	50% { filter: drop-shadow(0 1px 0 rgba(50, 30, 10, .85)) drop-shadow(0 0 16px rgba(255, 226, 160, .55)); } }
+.doors__crest { width: calc(var(--sw) * var(--dk)); animation: none !important; box-shadow: none !important; background: transparent !important; }
+.doors__top { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + clamp(40px, 13svh, 140px)); z-index: 3; margin: 0 auto; padding: 0 20px;
+	display: grid; justify-items: center; gap: clamp(12px, 2.6svh, 26px); text-align: center; transition: opacity .4s; }
+.doors__top::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(760px, 110vw); height: 190%; translate: -50% -50%; pointer-events: none;
+	background: radial-gradient(closest-side, rgba(255, 251, 240, .9), rgba(255, 251, 240, .55) 55%, rgba(255, 251, 240, 0)); }
+.env--doors .doors__names { position: static; translate: none; top: auto; margin: 0; pointer-events: none; font-family: var(--script); line-height: 1.12;
+	font-size: clamp(40px, min(12vw, 11svh), 96px); color: #4A3020;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 0 14px rgba(255, 251, 240, .95), 0 0 34px rgba(255, 251, 240, .9); }
+.doors__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 32px; border-radius: 999px; cursor: pointer;
+	font-family: var(--font); font-size: 16px; font-weight: 600; letter-spacing: .05em; color: #FFF4D8;
+	background: linear-gradient(180deg, #7A5638, #4E3320); border: 1px solid rgba(240, 210, 140, .9);
+	box-shadow: inset 0 1px 0 rgba(255, 235, 190, .45), 0 0 0 4px rgba(255, 251, 240, .7), 0 12px 26px -12px rgba(60, 36, 14, .7); animation: ctaCall 2.6s ease-in-out infinite; }
+.doors__cta:hover { background: linear-gradient(180deg, #86603F, #563824); }
+.doors__cta:focus-visible { outline: 2px solid #4E3320; outline-offset: 5px; }
+@keyframes ctaCall { 0%, 100% { transform: none; } 50% { transform: scale(1.04); } }
+.doors__cta-tap { display: none; }
+@media (hover: none) and (pointer: coarse) { .doors__cta-tap { display: inline; } .doors__cta-click { display: none; } }
+.env--doors .twa-by--env { left: 50%; right: auto; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 3; white-space: nowrap;
+	padding: 9px 18px; border-radius: 999px; font-size: 13px; letter-spacing: .05em; color: #F6E7C4 !important;
+	background: rgba(32, 20, 10, .62); border: 1px solid rgba(233, 205, 132, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.env--doors .twa-by--env a { color: #FFE3A0 !important; text-decoration-color: rgba(255, 227, 160, .6); }
+.env--doors.is-open .doors__top { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .doors__cta, .crest--door { animation: none; } }
+.doors__cta { min-height: clamp(48px, 3.4vw, 62px); padding: 0 clamp(28px, 2.4vw, 44px); font-size: clamp(15px, 1.05vw, 19px); }
+@media (orientation: landscape) and (max-height: 520px) { .env--doors .twa-by--env { bottom: 8px; padding: 6px 14px; font-size: 12px; } .env--doors .doors__top { top: 26px; } }
+
+/* ── Save-the-date card: one size variable (--cdw) drives the card and every word on it, so the text
+   always fits inside, with a clear margin from the edges and from the ribbon (--rib = ribbon top as a
+   share of the card's height). Phones and portrait tablets: the tall card. Wide screens: a landscape card. */
+.std--ivory .std__stage { --cdw: min(calc(100vw - 32px), 560px, calc((100svh - var(--sch) * .72 - 118px) * .684)); --rib: .588;
+	width: var(--cdw); aspect-ratio: 640 / 935; min-height: 0; zoom: 1; box-sizing: border-box;
+	padding: calc(var(--cdw) * .09) calc(var(--cdw) * .09) calc(var(--cdw) * .66);
+	background: url("../img/lace/card-damask.webp") center / 100% 100% no-repeat, #F6EFE3 !important; }
+.std--ivory .std__stage::before { inset: 0 0 calc(100% - var(--rib) * 100%); }
+.std--ivory .std__slide { zoom: 1; gap: calc(var(--cdw) * .022); width: 100%; min-width: 0; }
+.std--ivory .std__k { font-size: max(10.5px, calc(var(--cdw) * .031)); letter-spacing: .26em; }
+.std--ivory .std__k--sm { font-size: max(10px, calc(var(--cdw) * .029)); }
+.std--ivory .std__mono span { font-size: calc(var(--cdw) * .25); }
+.std--ivory .std__mono i { font-size: calc(var(--cdw) * .07); }
+.std--ivory .std__dt { font-size: calc(var(--cdw) * .052); letter-spacing: .2em; margin: 0; }
+.std--ivory .std__rings { width: calc(var(--cdw) * .2); }
+.std--ivory .std__caps { font-size: calc(var(--cdw) * .088); }
+.std--ivory .std__big { font-size: calc(var(--cdw) * .118) !important; }
+.std--ivory .std__line { font-size: max(13px, calc(var(--cdw) * .041)); line-height: 1.4; max-width: 100%; }
+.std--ivory .std__legs { gap: calc(var(--cdw) * .03) calc(var(--cdw) * .04); max-width: 100%; grid-template-columns: repeat(auto-fit, minmax(calc(var(--cdw) * .3), 1fr)); }
+.std--ivory .std__leg { gap: calc(var(--cdw) * .014); padding-left: calc(var(--cdw) * .03); }
+.std--ivory .std__city { font-size: max(10px, calc(var(--cdw) * .028)); }
+.std--ivory .std__day { gap: calc(var(--cdw) * .022); }
+.std--ivory .std__day b { font-size: calc(var(--cdw) * .07); }
+.std--ivory .std__day span { font-size: max(9px, calc(var(--cdw) * .024)); }
+.std--ivory .std__day em { font-size: max(12px, calc(var(--cdw) * .036)); }
+.std--ivory .std__acts { gap: calc(var(--cdw) * .022); margin-top: calc(var(--cdw) * .012); }
+.std--ivory .lace-btn, .std--ivory .std__cal summary { height: max(40px, calc(var(--cdw) * .115)) !important; padding: 0 calc(var(--cdw) * .055) !important; font-size: max(13px, calc(var(--cdw) * .04)) !important; }
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 500px) {
+	.std.std--ivory { --sch: clamp(160px, 19svh, 240px); padding-bottom: 64px !important; }
+	.std--ivory .std__stage { --cdw: min(calc(100vw - 96px), 1120px, calc((100svh - var(--sch) * .72 - 100px) * 1.6)); --rib: .6758;
+		aspect-ratio: 1.6; padding: calc(var(--cdw) * .045) calc(var(--cdw) * .08) calc(var(--cdw) * .245);
+		background: url("../img/lace/card-wide.webp") center / 100% 100% no-repeat, #F1E9DC !important; }
+	.std--ivory .std__slide { gap: calc(var(--cdw) * .013); }
+	.std--ivory .std__k { font-size: calc(var(--cdw) * .017); }
+	.std--ivory .std__k--sm { font-size: calc(var(--cdw) * .0155); }
+	.std--ivory .std__mono { display: flex; align-items: center; gap: .12em; }
+	.std--ivory .std__mono span { font-size: calc(var(--cdw) * .125); }
+	.std--ivory .std__mono i { font-size: calc(var(--cdw) * .045); margin: 0; }
+	.std--ivory .std__dt { font-size: calc(var(--cdw) * .03); }
+	.std--ivory .std__rings { width: calc(var(--cdw) * .095); }
+	.std--ivory .std__caps { display: flex; align-items: baseline; gap: .35em; font-size: calc(var(--cdw) * .056); }
+	.std--ivory .std__big { font-size: calc(var(--cdw) * .084) !important; }
+	.std--ivory .std__line { font-size: calc(var(--cdw) * .022); }
+	.std--ivory .std__legs { grid-template-columns: repeat(auto-fit, minmax(calc(var(--cdw) * .2), 1fr)); max-width: calc(var(--cdw) * .7); gap: calc(var(--cdw) * .012) calc(var(--cdw) * .04); }
+	.std--ivory .std__leg { gap: calc(var(--cdw) * .006); padding-left: calc(var(--cdw) * .016); }
+	.std--ivory .std__city { font-size: calc(var(--cdw) * .015); }
+	.std--ivory .std__day { gap: calc(var(--cdw) * .01); }
+	.std--ivory .std__day b { font-size: calc(var(--cdw) * .04); }
+	.std--ivory .std__day span { font-size: calc(var(--cdw) * .013); }
+	.std--ivory .std__day em { font-size: calc(var(--cdw) * .019); }
+	.std--ivory .std__acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: calc(var(--cdw) * .014); margin-top: calc(var(--cdw) * .008); }
+	.std--ivory .lace-btn, .std--ivory .std__cal summary { height: calc(var(--cdw) * .058) !important; padding: 0 calc(var(--cdw) * .032) !important; font-size: calc(var(--cdw) * .021) !important; }
+	.std--ivory .std__cals { position: absolute; left: 50%; translate: -50% 0; z-index: 5; }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+	.std.std--ivory { --sch: 0px; padding: 14px 18px 0 !important; }
+	.std--ivory .std__chand { display: none; }
+	.std--ivory .std__dots { bottom: 26px !important; } .std--ivory .twa-by--std { bottom: 6px; font-size: 11px; }
+	.std--ivory .std__stage { --cdw: min(calc(100vw - 150px), calc((100svh - 84px) * 1.6)); --rib: .6758; aspect-ratio: 1.6;
+		padding: calc(var(--cdw) * .04) calc(var(--cdw) * .07) calc(var(--cdw) * .245);
+		background: url("../img/lace/card-wide.webp") center / 100% 100% no-repeat, #F1E9DC !important; }
+	.std--ivory .std__slide { gap: 5px; }
+	.std--ivory .std__k, .std--ivory .std__k--sm, .std--ivory .std__city { font-size: 9px; }
+	.std--ivory .std__mono { display: flex; align-items: center; gap: .12em; }
+	.std--ivory .std__mono span { font-size: calc(var(--cdw) * .1); }
+	.std--ivory .std__mono i { font-size: 16px; margin: 0; }
+	.std--ivory .std__dt { font-size: 14px; }
+	.std--ivory .std__rings { width: 44px; }
+	.std--ivory .std__caps { display: flex; align-items: baseline; gap: .35em; font-size: calc(var(--cdw) * .05); }
+	.std--ivory .std__big { font-size: calc(var(--cdw) * .066) !important; }
+	.std--ivory .std__line { font-size: 11.5px; }
+	.std--ivory .std__legs { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); max-width: 80%; gap: 4px 20px; }
+	.std--ivory .std__leg { gap: 3px; padding-left: 8px; }
+	.std--ivory .std__day { gap: 6px; } .std--ivory .std__day b { font-size: 17px; }
+	.std--ivory .std__day span { font-size: 8px; } .std--ivory .std__day em { font-size: 10.5px; }
+	.std--ivory .std__acts { display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin-top: 2px; }
+	.std--ivory .lace-btn, .std--ivory .std__cal summary { height: 32px !important; padding: 0 14px !important; font-size: 12px !important; }
+	.std--ivory .std__cals { position: absolute; left: 50%; translate: -50% 0; z-index: 5; }
+}
+
+/* ── The opening page's design carried through the wedding page: damask wallpaper throughout, brown
+   pinstripe bands edged in gold, and the gold band with its medallion (the logo inside) as the footer. ── */
+.wed--lace { background: linear-gradient(rgba(251, 247, 239, .5), rgba(251, 247, 239, .5)), url("../img/lace/damask-ivory.webp") center top / 380px repeat, #F5EEE2; }
+.lace-band, .wed--lace .w-live-sec { background: linear-gradient(180deg, rgba(40, 24, 12, .38), rgba(40, 24, 12, .5)), url("../img/lace/pinstripe.webp") center top / 1344px auto repeat, #5E3E28 !important;
+	border-block: 6px solid transparent; border-image: linear-gradient(90deg, #8A6A2C, #E9CD84 30%, #F6E3A8 50%, #E9CD84 70%, #8A6A2C) 1; }
+.lace-band::before, .wed--lace .w-live-sec::before, .wed--lace .w-live-sec::after { content: none !important; }
+.lace-band, .wed--lace .w-live-sec, .lace-band p, .wed--lace .w-live-sec p { text-shadow: 0 1px 2px rgba(30, 18, 8, .55); }
+/* words on the damask: a soft cream halo keeps them crisp over the pattern */
+.wed--lace .w-head h2, .wed--lace .w-head p, .wed--lace .lace-hero__grid p, .wed--lace .lace-names { text-shadow: 0 0 10px rgba(255, 252, 245, .95), 0 0 2px rgba(255, 252, 245, .9); }
+.wed-foot--own { --fw: max(100cqw, 1000px); container-type: inline-size; margin-top: calc(max(100vw, 1000px) * .084 + 40px); padding: calc(var(--fw) * .184 + 28px) 0 120px !important; border-top: 0;
+	background: url("../img/lace/foot-band.webp") center calc(var(--fw) * -.084) / max(100%, 1000px) auto no-repeat,
+		linear-gradient(180deg, transparent calc(var(--fw) * .15), rgba(30, 18, 10, .35) 60%, rgba(30, 18, 10, .55)),
+		url("../img/lace/pinstripe.webp") center top / max(100%, 1000px) auto repeat, #5A3B27 !important; }
+.wed-foot--own::after { content: none !important; }
+.wed-foot--own { overflow: visible !important; }
+.wed-foot--own::before { content: "" !important; position: absolute; left: 0 !important; right: 0 !important; top: calc(var(--fw) * -.084 + 1px) !important; height: calc(var(--fw) * .084) !important; -webkit-mask: none !important; mask: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; background: url("../img/lace/foot-band.webp") center top / max(100%, 1000px) auto no-repeat !important; z-index: 1; pointer-events: none; }
+.wed-foot--own > .wrap { position: static; }
+.wed-foot--own .crest--foot { position: absolute; left: 50%; top: calc(var(--fw) * .0321); width: calc(var(--fw) * .1); z-index: 2; height: auto; aspect-ratio: 1; translate: -50% -50%; margin: 0;
+	color: #F1DA9C; filter: drop-shadow(0 1px 0 rgba(50, 30, 10, .85)) drop-shadow(0 0 10px rgba(255, 222, 150, .3)); }
+.wed-foot--own .crest--foot .crest__ring, .wed-foot--own .crest--foot .crest__line { display: none; }
+.wed-foot--own .wed-powered { margin-top: 36px; padding: 10px 20px; border-radius: 999px; font-size: 14px; color: #F6E7C4; background: rgba(32, 20, 10, .62); border: 1px solid rgba(233, 205, 132, .5); }
+.wed-foot--own .wed-powered a { color: #FFF3D6; font-weight: 600; text-decoration-color: rgba(255, 243, 214, .5); }
+/* the chandelier: always centred (the swing only rotates), and a little livelier */
+.lace-hall .lace-chand, .std--ivory .std__chand { left: 50%; margin: 0 !important; translate: -50% 0; transform: none; animation: chSwing2 4.2s ease-in-out infinite alternate; }
+@keyframes chSwing2 { from { rotate: -2deg; } to { rotate: 2deg; } }
+@media (prefers-reduced-motion: reduce) { .lace-hall .lace-chand, .std--ivory .std__chand { animation: none; } }
