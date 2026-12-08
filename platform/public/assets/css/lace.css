@@ -781,3 +781,26 @@ html.env-on, html.env-on body { overflow: hidden; }
 .wed-cta__t.is-sans { font-family: var(--font, "Urbanist"), ui-sans-serif, system-ui, sans-serif !important; font-weight: 300 !important; letter-spacing: -.01em !important; }
 .wed--lace .w-head h2 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; }
 .wed--lace .w-head .eyebrow, .wed--lace .w-head p:first-child { font-family: var(--serif); }
+
+/* ---------- back to the original big glass pill buttons (Urbanist, sentence case), in place of the gold-metal ones ---------- */
+.wed--lace .pill, .lace-btn, .lace-btn--line, .lace-btn--light, .wed--lace .pill:not(.pill--glass), .lace-btn:not(.lace-btn--line):not(.lace-btn--light) {
+	height: 60px !important; padding: 0 30px !important; border-radius: 999px !important; font-family: var(--font, "Urbanist"), ui-sans-serif, system-ui, sans-serif !important;
+	font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap;
+	color: var(--brown) !important; border: 1px solid rgba(255, 255, 255, .85) !important; overflow: visible;
+	background: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .34)) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 16px 30px -18px rgba(90, 64, 26, .55) !important; }
+.lace-btn::after { display: none !important; }
+.wed--lace .pill:hover, .lace-btn:hover { background: linear-gradient(160deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .5)) !important; }
+.wed--lace .wed-bar .pill, .wed--lace .sheet .pill:not(.pill--glass) { color: var(--ink) !important; }
+/* on the dark save-the-date and the brown bands the same glass turns smoky, with light type */
+.std .lace-btn, .std .lace-btn--line, .wed-cta .lace-btn, .wed-cta .lace-btn--line, .lace-band .lace-btn, .lace-band .lace-btn--light, .wed-foot--own .lace-btn, .w-live-sec .pill {
+	color: #FBF1D6 !important; border-color: rgba(233, 205, 132, .55) !important;
+	background: linear-gradient(160deg, rgba(255, 236, 196, .2), rgba(255, 236, 196, .06)) !important; }
+.std .lace-btn:hover, .wed-cta .lace-btn:hover { background: linear-gradient(160deg, rgba(255, 236, 196, .3), rgba(255, 236, 196, .1)) !important; }
+.std .std__cal summary { height: 60px; padding: 0 30px; color: #FBF1D6 !important; background: linear-gradient(160deg, rgba(255, 236, 196, .26), rgba(255, 236, 196, .08)) !important; border: 1px solid rgba(233, 205, 132, .6); }
+@media (max-width: 520px) { .std .lace-btn, .wed-cta .lace-btn { font-size: 16px !important; padding: 0 24px !important; } }
+
+/* curly type stays where it belongs: the scroll and its headings go back to Cormorant */
+.wed--lace .scroll__title, .wed--lace .scroll__head, .wed--lace .scroll__part h3, .wed--lace .scroll h2, .wed--lace .scroll h3 {
+	font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: .01em !important; }
