@@ -587,16 +587,16 @@ html.env-on, html.env-on body { overflow: hidden; }
 .wed--lace .steps li::before { border-color: var(--emerald-l); background: #E7F2EC; }
 .wed--lace .chips .is-on, .wed--lace .chip[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(31, 122, 92, .55); }
 .plan-flag--own::before, .plan-flag--own::after { background: linear-gradient(90deg, transparent, var(--emerald-l)); }
-.scroll__rule span, .lace-scroll { color: var(--emerald-l); }
+.scroll__rule span { color: #A98035; } .lace-scroll { color: var(--emerald-l); }
 /* on the brown bands and the save-the-date, the gold lettering is a lighter, brighter gold */
 .lace-band .lace-script, .wed-foot__script, .wed--lace .w-live-sec .w-head h2, .lace-cd__row b, .std__names, .std__big, .std__date b {
 	background-image: linear-gradient(100deg, #F3DB9A 0%, #FFF6DA 22%, #E9CD84 40%, #FFF1C4 58%, #DDBE6E 78%, #FFF6DA 100%); }
 .lace-cd__row > * { background: linear-gradient(rgba(52, 36, 12, .55), rgba(52, 36, 12, .55)) padding-box, var(--metal) border-box !important; }
 .lace-band .lace-btn--light, .lace-btn--light { color: #4E3818 !important; }
-/* the story scroll in deep emerald silk instead of red */
-.scroll__silk { background: linear-gradient(90deg, #04271D, #0A4733 8%, #126148 22%, #1C7A5C 50%, #126148 78%, #0A4733 92%, #04271D) !important;
-	box-shadow: inset 2px 0 0 rgba(240, 200, 110, .7), inset -2px 0 0 rgba(240, 200, 110, .7), inset 7px 0 0 #06301F, inset -7px 0 0 #06301F, inset 8px 0 0 rgba(240, 200, 110, .5), inset -8px 0 0 rgba(240, 200, 110, .5) !important; }
-.scroll__title, .scroll__text:first-child::first-letter, .scroll__part > .scroll__text::first-letter { color: #0F5A43 !important; }
+/* the story scroll in deep carton brown silk, the brown of the banquet doors, with gold trim */
+.scroll__silk { background: linear-gradient(90deg, #26170D, #43291A 8%, #5C3B26 22%, #7A5238 50%, #5C3B26 78%, #43291A 92%, #26170D) !important;
+	box-shadow: inset 2px 0 0 rgba(240, 200, 110, .7), inset -2px 0 0 rgba(240, 200, 110, .7), inset 7px 0 0 #2E1C10, inset -7px 0 0 #2E1C10, inset 8px 0 0 rgba(240, 200, 110, .5), inset -8px 0 0 rgba(240, 200, 110, .5) !important; }
+.scroll__title, .scroll__text:first-child::first-letter, .scroll__part > .scroll__text::first-letter { color: #5C3B26 !important; }
 
 /* ---------- restored: the photo shapes as on the live page, and the frosted glass ---------- */
 .lace-arch { aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; padding: 0; overflow: hidden; border: 0;
@@ -618,10 +618,10 @@ html.env-on, html.env-on body { overflow: hidden; }
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .lace-arch { box-shadow: 0 0 0 1px var(--gold-l), 0 0 0 7px rgba(251, 246, 238, .9), 0 0 0 8px rgba(201, 171, 110, .7), 0 30px 50px -30px rgba(110, 82, 38, .6) !important; }
 .lace-win { box-shadow: 0 0 0 1.5px var(--gold-l), 0 0 0 5px #FFFDF8, 0 0 0 6px rgba(201, 171, 110, .6) !important; }
-/* emerald rods and headings on the story scroll */
-.scroll__rod { background: linear-gradient(180deg, #021A13 0%, #07402E 18%, #147556 38%, #2E9C77 46%, #106A4E 58%, #063A2A 82%, #02170F 100%) !important;
-	box-shadow: 0 10px 18px -8px rgba(4, 30, 20, .55), inset 0 0 0 1px rgba(2, 20, 12, .3) !important; }
-.scroll__head { color: #0D4D39 !important; }
+/* carton brown rods and headings on the story scroll */
+.scroll__rod { background: linear-gradient(180deg, #1E120A 0%, #3E2617 18%, #6B4A33 38%, #93694A 46%, #644330 58%, #3A2416 82%, #1C1009 100%) !important;
+	box-shadow: 0 10px 18px -8px rgba(40, 24, 12, .55), inset 0 0 0 1px rgba(30, 16, 8, .3) !important; }
+.scroll__head { color: #5C3B26 !important; }
 /* squad portraits: rounded corners, as the site's photos are */
 .wed--lace .squad__item .squad__pic, .wed--lace .squad__item .squad__pic img { border-radius: 20px !important; }
 .wed--lace .squad__item .squad__pic img { border-radius: 15px !important; }
