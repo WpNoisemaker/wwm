@@ -9,7 +9,7 @@ final class SearchController
         $q = trim((string) ($_GET['q'] ?? ''));
         $weddings = $vendors = $listings = [];
         if ($q !== '') {
-            $weddings = Wedding::search(['q' => $q, 'sort' => 'buzz'], 8);
+            $weddings = Wedding::search(['q' => $q, 'sort' => 'buzz', 'nopin' => true], 8);   // text matches, not a ranking
             $vendors  = Vendor::search(['q' => $q], 6);
         }
         View::render('search/index', [

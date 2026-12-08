@@ -28,12 +28,12 @@ final class Site
     /** @return array<int,array<string,mixed>> The weddings everyone is talking about. */
     public static function chart(int $n = 6): array
     {
-        return Db::all(
+        return array_slice(Wedding::pinSecond(Db::all(
             "SELECT w.*, (SELECT COUNT(*) FROM guests g WHERE g.wedding_id=w.id) guests
              FROM weddings w WHERE w.visibility='public'
              ORDER BY w.buzz DESC, w.views DESC LIMIT ?",
             [$n]
-        );
+        )), 0, $n);
     }
 
     /** @return array<int,array<string,mixed>> What is happening right now: the trending pages. */

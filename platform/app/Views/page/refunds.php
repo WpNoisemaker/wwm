@@ -15,7 +15,7 @@
 
 	<h2>What this covers</h2>
 	<ul>
-		<li>Pro, Premium and High Society plans, whether paid in one go or in instalments.</li>
+		<li>Pro, Premium and High Society plans.</li>
 		<li>Upgrades from one plan to another.</li>
 		<li>High Society design, branding, printing and livestream work.</li>
 		<li>Any other fee paid to Top Weddings Africa.</li>
@@ -25,7 +25,6 @@
 	<ul>
 		<li><b>The wedding is postponed:</b> your page and plan stay yours. Change the date and carry on.</li>
 		<li><b>The wedding is cancelled, or you stop using the page:</b> there is no refund. You can make the page private at any time.</li>
-		<li><b>Instalments:</b> instalments already paid are not refunded. If later instalments are not paid, the page returns to the plan that has been paid for.</li>
 		<li><b>A page removed for breaking our terms:</b> there is no refund.</li>
 	</ul>
 

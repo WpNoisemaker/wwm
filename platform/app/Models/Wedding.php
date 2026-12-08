@@ -223,7 +223,61 @@ final class Wedding
     }
 
     /**
-     * Each public page's place on the chart: everywhere, or within one country.
+     * The one page the owner keeps at number two on every ranked list: the Buzz Chart (everywhere
+     * and in every city), the homepage billboard, the rank badges, and the directory and country
+     * pages when they are sorted by Trending or Top ranked. Its own numbers are never touched; the
+     * lists are sorted as usual, then pinSecond() moves it to second place. A page that is not
+     * public is never pinned, because a private page is not ours to advertise.
+     */
+    public const PINNED_SECOND = 'ibrahim-ummi';
+
+    /** The sorts that are rankings, so the pinned page sits second in them. */
+    public const RANKED_SORTS = ['trending', 'top', 'buzz'];
+
+    /** What every listed wedding row carries: the page and its approved guests and live notes. */
+    private const LIST_COLS = "w.*,
+                    (SELECT COUNT(*) FROM guests g WHERE g.wedding_id = w.id AND g.coming = 'yes' AND g.status = 'approved') guests,
+                    (SELECT COUNT(*) FROM wall x WHERE x.wedding_id = w.id AND x.status = 'live') notes";
+
+    /** The pinned page as a listed row, or null when it does not exist or is not public. */
+    public static function pinned(): ?array
+    {
+        static $row = false;
+        if ($row === false) {
+            $row = Db::one('SELECT ' . self::LIST_COLS . " FROM weddings w WHERE w.slug = ? AND w.visibility = 'public' LIMIT 1", [self::PINNED_SECOND]);
+        }
+        return $row ?: null;
+    }
+
+    /**
+     * A ranked list of wedding rows with the pinned page second: taken out of wherever it sat (or
+     * added, when a filter left it out) and put at index 1. With nothing else in the list it is
+     * the only row.
+     *
+     * @param array<int,array<string,mixed>> $rows
+     * @return array<int,array<string,mixed>>
+     */
+    public static function pinSecond(array $rows): array
+    {
+        $pin = self::pinned();
+        if (!$pin) {
+            return array_values($rows);
+        }
+        $id   = (int) $pin['id'];
+        $rows = array_values(array_filter($rows, static fn (array $r) => (int) ($r['id'] ?? 0) !== $id));
+        array_splice($rows, min(1, count($rows)), 0, [$pin]);
+        return $rows;
+    }
+
+    /** Whether a directory query is a ranking, so the pinned page belongs second in it. */
+    private static function pins(array $f): bool
+    {
+        return empty($f['nopin']) && in_array((string) ($f['sort'] ?? 'soon'), self::RANKED_SORTS, true) && self::pinned() !== null;
+    }
+
+    /**
+     * Each public page's place on the chart: everywhere, or within one country. The pinned page
+     * is second in both, and everyone else is numbered around it.
      *
      * @return array<int,int> wedding id => rank, 1 first
      */
@@ -234,17 +288,18 @@ final class Wedding
             $rows = Db::all("SELECT id FROM weddings WHERE visibility = 'public'" . ($country !== '' ? ' AND country = ?' : '') . ' ORDER BY buzz DESC, views DESC, id DESC',
                 $country !== '' ? [$country] : []);
             $cache[$country] = [];
-            foreach ($rows as $i => $r) {
+            foreach (self::pinSecond($rows) as $i => $r) {
                 $cache[$country][(int) $r['id']] = $i + 1;
             }
         }
         return $cache[$country];
     }
 
-    /** The highest-ranked public pages, everywhere. */
+    /** The highest-ranked public pages, everywhere, with the pinned page second. */
     public static function top(int $n = 5): array
     {
-        return Db::all("SELECT * FROM weddings WHERE visibility = 'public' ORDER BY buzz DESC, views DESC, id DESC LIMIT ?", [$n]);
+        $rows = Db::all('SELECT ' . self::LIST_COLS . " FROM weddings w WHERE w.visibility = 'public' ORDER BY w.buzz DESC, w.views DESC, w.id DESC LIMIT ?", [$n]);
+        return array_slice(self::pinSecond($rows), 0, $n);
     }
 
     /**
@@ -286,21 +341,37 @@ final class Wedding
     {
         [$where, $args] = self::filter($f);
         $order  = self::order((string) ($f['sort'] ?? 'soon'));
-        $args[] = max(1, $limit);
-        $args[] = max(0, $offset);
-        return Db::all(
-            "SELECT w.*,
-                    (SELECT COUNT(*) FROM guests g WHERE g.wedding_id = w.id AND g.coming = 'yes' AND g.status = 'approved') guests,
-                    (SELECT COUNT(*) FROM wall x WHERE x.wedding_id = w.id AND x.status = 'live') notes
-             FROM weddings w WHERE $where ORDER BY $order LIMIT ? OFFSET ?",
-            $args
-        );
+        $limit  = max(1, $limit);
+        $offset = max(0, $offset);
+        if (!self::pins($f)) {
+            $args[] = $limit;
+            $args[] = $offset;
+            return Db::all('SELECT ' . self::LIST_COLS . " FROM weddings w WHERE $where ORDER BY $order LIMIT ? OFFSET ?", $args);
+        }
+
+        // A ranking: the pinned page is second of the whole list, so every other page is read
+        // without it and the page of results is cut from [first, pinned, the rest...].
+        $pin    = self::pinned();
+        $where .= ' AND w.id <> ?';
+        $args[] = (int) $pin['id'];
+        $holds  = $offset <= 1 && $offset + $limit > 1;
+        $args[] = $limit - ($holds ? 1 : 0);
+        $args[] = $offset <= 1 ? $offset : $offset - 1;
+        $rows   = Db::all('SELECT ' . self::LIST_COLS . " FROM weddings w WHERE $where ORDER BY $order LIMIT ? OFFSET ?", $args);
+        if ($holds) {
+            array_splice($rows, min(1 - $offset, count($rows)), 0, [$pin]);
+        }
+        return $rows;
     }
 
     /** How many weddings match, so the page can say so and work out its last page. */
     public static function countSearch(array $f): int
     {
         [$where, $args] = self::filter($f);
+        if (self::pins($f)) {
+            $args[] = (int) self::pinned()['id'];
+            return (int) Db::val("SELECT COUNT(*) FROM weddings w WHERE $where AND w.id <> ?", $args, 0) + 1;
+        }
         return (int) Db::val("SELECT COUNT(*) FROM weddings w WHERE $where", $args, 0);
     }
 

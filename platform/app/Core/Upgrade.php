@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1', 'shop-photos-1', 'shop-reviews-1', 'counsellors-trim-1', 'basic-demo-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1', 'shop-photos-1', 'shop-reviews-1', 'counsellors-trim-1', 'basic-demo-1', 'iu-words-1', 'shop-badge-1'];
 
     public static function run(): void
     {
@@ -52,6 +52,8 @@ final class Upgrade
                     'shop-reviews-1'       => self::shopReviews(),
                     'counsellors-trim-1'   => self::counsellorsTrim(),
                     'basic-demo-1'         => self::basicDemo(),
+                    'iu-words-1'           => self::ibrahimUmmiWords(),
+                    'shop-badge-1'         => self::shopBadge(),
                     'contact-email-1'      => Db::run("INSERT INTO settings (k, v) VALUES ('email', 'joy@topweddings.africa') ON DUPLICATE KEY UPDATE v = 'joy@topweddings.africa'"),
                 };
             } catch (Throwable $e) {
@@ -316,7 +318,7 @@ final class Upgrade
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         if (!Db::val("SELECT COUNT(*) FROM shop_products")) {
             foreach ([
-                ['Digital Video Frame', 'digital-video-frame', 'Memories', 45000, 'Best seller',
+                ['Digital Video Frame', 'digital-video-frame', 'Memories', 45000, '',
                  'A smart digital frame that plays your wedding highlight video and cycles through photos of your day, beautifully framed for your living room.',
                  'Pre-loaded with your wedding content from your page. Supports 10-inch and 15-inch sizes. Wireless setup, automatic updates and portrait or landscape orientation. Delivered within 7 working days in Nigeria.',
                  'Hi, I\'d like to order the Digital Video Frame for my wedding.', 0],
@@ -476,6 +478,31 @@ final class Upgrade
         }
     }
 
+    /** Ibrahim & Ummi: their story in their own words, as they wrote it, and no champagne in the palette. */
+    private static function ibrahimUmmiWords(): void
+    {
+        $w = Db::one("SELECT id, design FROM weddings WHERE slug = 'ibrahim-ummi'");
+        $d = $w ? json_decode((string) $w['design'], true) : null;
+        if (!is_array($d)) {
+            return;
+        }
+        $pack = require dirname(__DIR__, 2) . '/db/packs/ibrahim-ummi.php';
+        $mine = $pack['wedding']['design'];
+        if (isset($d['palette']) && is_array($d['palette'])) {
+            $d['palette'] = array_values(array_filter($d['palette'], fn ($p) => strcasecmp((string) ($p[0] ?? ''), 'Champagne') !== 0));
+        }
+        $words = [];
+        foreach ($mine['chapters'] as $c) {
+            $words[$c[0]] = $c[2];
+        }
+        foreach ($d['chapters'] ?? [] as $i => $c) {
+            if (is_array($c) && isset($words[$c[0] ?? ''])) {
+                $d['chapters'][$i][2] = $words[$c[0]];
+            }
+        }
+        Db::run('UPDATE weddings SET design = ? WHERE id = ?', [json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), (int) $w['id']]);
+    }
+
     private static function ibrahimUmmiSquadStats(): void
     {
         $w = Db::one("SELECT id FROM weddings WHERE slug = 'ibrahim-ummi'");
@@ -569,5 +596,18 @@ final class Upgrade
                      VALUES (?, ?, ?, ?, 'paid', NOW() - INTERVAL ? DAY, NOW() - INTERVAL ? DAY)",
                 [(int) $w['id'], $f, Addon::price($f), $ref, 9 - $i * 3, 9 - $i * 3]);
         }
+    }
+
+    /**
+     * The shop started with a "Best seller" badge on the video frame before anything had sold.
+     * Take it off while no order for it has been paid, unless HQ has since changed the badge.
+     */
+    private static function shopBadge(): void
+    {
+        if (!Db::val("SHOW TABLES LIKE 'shop_products'")) {
+            return;
+        }
+        $sold = Db::val("SHOW TABLES LIKE 'shop_orders'") ? "SELECT 1 FROM shop_orders o WHERE o.product_id = p.id AND o.paid_at IS NOT NULL" : 'SELECT 1 FROM DUAL WHERE 0';
+        Db::run("UPDATE shop_products p SET badge = '' WHERE p.slug = 'digital-video-frame' AND p.badge = 'Best seller' AND NOT EXISTS ($sold)");
     }
 }

@@ -18,10 +18,12 @@ final class RankingsController
              FROM weddings w WHERE $where ORDER BY buzz DESC, views DESC, id LIMIT ?",
             $args
         );
+        // The pinned page is second on every chart, whichever city is picked.
+        $rows = array_slice(Wedding::pinSecond($rows), 0, 50);
 
         View::render('rankings/index', [
             'title'  => 'The Buzz Chart' . ($city !== '' ? ' — ' . $city : ''),
-            'desc'   => 'The Nigerian and African wedding pages getting the most attention this month, ranked by what guests actually did.',
+            'desc'   => 'The Nigerian and African wedding pages getting the most attention from guests.',
             'tab'    => 'rankings',
             'css'    => ['pages'],
             'rows'   => $rows,

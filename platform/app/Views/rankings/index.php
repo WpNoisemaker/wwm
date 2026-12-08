@@ -6,7 +6,7 @@ $max  = max(1, (int) ($rows[0]['buzz'] ?? 1));
 ?>
 <div class="page wrap">
 	<header class="page-head">
-		<span class="eyebrow"><?= t('rankings.eyebrow.ranked-by-what-guests-did', 'Ranked by guest activity, not by payment') ?></span>
+		<span class="eyebrow"><?= t('rankings.eyebrow.ranked-by-what-guests-did', 'The weddings everyone is talking about') ?></span>
 		<h1>The Buzz Chart<?= $city !== '' ? ' · ' . e($city) : '' ?></h1>
 		<p class="lede"><?= t('rankings.intro.every-visit-rsvp-wish-and', 'The Buzz Chart ranks wedding pages by how guests use them: visits, RSVPs, wishes and gifts.') ?></p>
 	</header>

@@ -15,9 +15,10 @@
 			try { sessionStorage.setItem(env.dataset.key || ('env-' + (location.pathname)), '1'); } catch (e) {}
 			env.classList.add('is-open');
 			var std = d.getElementById('std');
-			if (std) { setTimeout(function () { saveTheDate(std); }, still ? 0 : 1000); }
-			else { setTimeout(heroIn, still ? 0 : 650); setTimeout(function () { root.classList.remove('env-on'); }, still ? 0 : 1300); }
-			setTimeout(function () { env.remove(); }, still ? 50 : 2000);
+			// the seal lifts, the flap folds up and back, then the page goes to soft white before the next scene
+			if (std) { setTimeout(function () { saveTheDate(std); }, still ? 0 : 1250); }
+			else { setTimeout(heroIn, still ? 0 : 1150); setTimeout(function () { root.classList.remove('env-on'); }, still ? 0 : 1700); }
+			setTimeout(function () { env.remove(); }, still ? 50 : 2500);
 			var a = d.querySelector('[data-music-toggle]');
 			if (a && a.getAttribute('aria-pressed') !== 'true') { try { a.click(); } catch (e) {} }
 		};

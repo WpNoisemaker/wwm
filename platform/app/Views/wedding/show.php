@@ -63,37 +63,55 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	</div>
 </header>
 <?php if ($lace): ?>
-<div class="env" id="env" data-env data-key="env-<?= (int) $w['id'] ?>" role="dialog" aria-modal="true" aria-label="Your invitation from <?= e($names) ?>">
+<div class="env env--pearl" id="env" data-env data-key="env-<?= (int) $w['id'] ?>" role="dialog" aria-modal="true" aria-label="Your invitation from <?= e($names) ?>">
 	<div class="env__box">
-		<div class="env__door env__door--l"><i class="env__lace"></i><b class="env__frame"></b></div>
-		<div class="env__door env__door--r"><i class="env__lace"></i><b class="env__frame"></b></div>
+		<?php /* an ivory envelope: the inside, the pocket folds, and the top flap with a string of pearls and a pearl wax seal */ ?>
+		<svg class="envp__pocket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+			<linearGradient id="epL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3ECDF"/><stop offset="1" stop-color="#FBF7EF"/></linearGradient>
+			<linearGradient id="epR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#F1E9DB"/><stop offset="1" stop-color="#FAF5EC"/></linearGradient>
+			<linearGradient id="epB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F7F1E6"/><stop offset="1" stop-color="#FDFAF4"/></linearGradient></defs>
+			<path d="M0 0 L49 58 L0 100Z" fill="url(#epL)"/><path d="M100 0 L51 58 L100 100Z" fill="url(#epR)"/>
+			<path d="M0 100 L50 47 L100 100Z" fill="url(#epB)"/>
+			<path d="M0 100 L50 47 L100 100" fill="none" stroke="rgba(150,128,96,.28)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+		</svg>
 		<p class="env__to"><span><?= e(trim((string) ($dz['hosts'] ?? '')) ?: 'You are invited') ?></span><b><?= e($names) ?></b></p>
-		<button class="env__seal" type="button" data-env-open aria-label="Open the invitation">
-			<svg class="env__wax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#E9CF93"/><stop offset=".45" stop-color="#B08A45"/><stop offset="1" stop-color="#6E5226"/></radialGradient></defs><path fill="url(#wax)" d="M95.8 44.7Q95.1 50.0 94.1 54.9Q93.1 59.8 92.6 65.1Q92.2 70.3 88.2 73.8Q84.2 77.3 81.5 81.7Q78.8 86.1 74.2 88.5Q69.7 90.8 64.7 91.7Q59.7 92.6 54.9 94.3Q50.0 96.0 45.1 94.3Q40.3 92.5 35.2 91.8Q30.2 91.1 26.5 87.7Q22.7 84.2 19.2 80.8Q15.7 77.4 12.3 73.6Q8.9 69.8 6.2 65.2Q3.5 60.6 4.7 55.3Q6.0 50.0 6.3 45.0Q6.6 40.1 7.3 34.9Q8.0 29.8 10.1 24.8Q12.2 19.9 16.6 16.8Q21.1 13.7 25.7 11.4Q30.3 9.0 34.7 5.9Q39.2 2.7 44.6 4.5Q50.0 6.4 55.3 4.8Q60.7 3.3 65.1 6.4Q69.5 9.5 73.5 12.5Q77.5 15.5 81.0 19.0Q84.4 22.6 87.5 26.5Q90.5 30.5 93.5 34.9Q96.4 39.4 95.8 44.7Z"/><circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,240,205,.45)" stroke-width="1"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(70,48,18,.35)" stroke-width=".8"/></svg>
-			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--seal']) ?>
-		</button>
+		<div class="envp__flap">
+			<i class="envp__face"></i>
+			<svg class="envp__pearls" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="rgba(120,100,70,.35)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(0 .35)"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFDF8" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(-.15 -.3)"/></svg>
+			<button class="env__seal" type="button" data-env-open aria-label="Open the invitation">
+				<svg class="env__wax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F1ECE3"/><stop offset=".85" stop-color="#D8CFBF"/><stop offset="1" stop-color="#BDB19C"/></radialGradient></defs><path fill="url(#wax)" d="M95.8 44.7Q95.1 50.0 94.1 54.9Q93.1 59.8 92.6 65.1Q92.2 70.3 88.2 73.8Q84.2 77.3 81.5 81.7Q78.8 86.1 74.2 88.5Q69.7 90.8 64.7 91.7Q59.7 92.6 54.9 94.3Q50.0 96.0 45.1 94.3Q40.3 92.5 35.2 91.8Q30.2 91.1 26.5 87.7Q22.7 84.2 19.2 80.8Q15.7 77.4 12.3 73.6Q8.9 69.8 6.2 65.2Q3.5 60.6 4.7 55.3Q6.0 50.0 6.3 45.0Q6.6 40.1 7.3 34.9Q8.0 29.8 10.1 24.8Q12.2 19.9 16.6 16.8Q21.1 13.7 25.7 11.4Q30.3 9.0 34.7 5.9Q39.2 2.7 44.6 4.5Q50.0 6.4 55.3 4.8Q60.7 3.3 65.1 6.4Q69.5 9.5 73.5 12.5Q77.5 15.5 81.0 19.0Q84.4 22.6 87.5 26.5Q90.5 30.5 93.5 34.9Q96.4 39.4 95.8 44.7Z"/><circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><circle cx="50" cy="50" r="30.5" fill="none" stroke="rgba(150,136,110,.35)" stroke-width="1"/></svg>
+				<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--seal']) ?>
+			</button>
+		</div>
 		<p class="env__hint" aria-hidden="true">Touch the seal</p>
 		<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 	</div>
-
 	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
 <?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0;
 	$legs = Wedding::legs($programs ?? []); $legLine = $legs ? Wedding::legsLine($legs) : ''; ?>
-<div class="std" id="std" data-std role="dialog" aria-modal="true" aria-label="Save the date" hidden>
-	<img class="std__drape std__drape--l" src="<?= e(App::asset('assets/img/lace/drape-velvet.svg')) ?>" alt="" aria-hidden="true">
-	<img class="std__drape std__drape--r" src="<?= e(App::asset('assets/img/lace/drape-velvet.svg')) ?>" alt="" aria-hidden="true">
-	<img class="std__chand" src="<?= e(App::asset('assets/img/lace/chandelier.svg')) ?>" alt="" aria-hidden="true">
+<div class="std std--ivory" id="std" data-std role="dialog" aria-modal="true" aria-label="Save the date" hidden> <?php
+	$mono = preg_split('//u', strtoupper(preg_replace('/[^A-Za-z]/', '', (string) ($dz['crest'] ?? ''))), -1, PREG_SPLIT_NO_EMPTY);
+	if (count($mono) < 2) { $mono = [mb_strtoupper(mb_substr(trim((string) $w['partner_a']), 0, 1)), mb_strtoupper(mb_substr(trim((string) $w['partner_b']), 0, 1))]; }
+	$pair = array_values(array_filter(array_map('trim', explode('+', (string) ($dz['crest_line'] ?? '')))));
+	if (count($pair) !== 2) { $pair = [trim((string) $w['partner_a']), trim((string) $w['partner_b'])]; }
+	$flo = e(App::asset('assets/img/lace/flowers-corner.webp')); ?>
+	<div class="std__hall" aria-hidden="true">
+		<img class="std__drape std__drape--l" src="<?= e(App::asset('assets/img/lace/drape-pearl.webp')) ?>" alt="">
+		<img class="std__drape std__drape--r" src="<?= e(App::asset('assets/img/lace/drape-pearl.webp')) ?>" alt="">
+		<img class="std__chand" src="<?= e(App::asset('assets/img/lace/chandelier-crystal.webp')) ?>" alt="">
+	</div>
 	<div class="std__stage">
+		<?php foreach (['tl', 'tr', 'bl', 'br'] as $c): ?><img class="std__emb std__emb--<?= $c ?>" src="<?= $flo ?>" alt="" aria-hidden="true"><?php endforeach; ?>
 		<div class="std__slide" data-std-slide>
-			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--std']) ?>
-			<p class="std__k"><?= e(trim((string) ($dz['hosts'] ?? '')) ?: 'Together with their families') ?></p>
-			<p class="std__names"><span><?= e(trim((string) $w['partner_a'])) ?></span><i>&amp;</i><span><?= e(trim((string) $w['partner_b'])) ?></span></p>
+			<p class="std__mono"><span><?= e($mono[0]) ?></span><i>&amp;</i><span><?= e($mono[1]) ?></span></p>
+			<?php if ($legs): ?><p class="std__dt"><?= e(implode('  ·  ', array_map(fn ($l) => $l['city'], $legs))) ?></p><p class="std__k"><?= e(date('F Y', $legs[0]['days'][0]['t'])) ?></p><?php elseif ($stT): ?><p class="std__dt"><?= e(date('d . m . y', $stT)) ?></p><?php endif; ?>
 		</div>
 		<div class="std__slide" data-std-slide>
-			<p class="std__k">Dear friend</p>
-			<p class="std__big">You are invited</p>
-			<p class="std__line">to the wedding celebrations of <?= e($names) ?></p>
+			<svg class="std__rings" viewBox="0 0 120 64" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE3CF"/><stop offset=".45" stop-color="#A8936F"/><stop offset=".7" stop-color="#E6D9BE"/><stop offset="1" stop-color="#7E6B4C"/></linearGradient></defs><ellipse cx="46" cy="34" rx="26" ry="22" fill="none" stroke="url(#rg)" stroke-width="5.5"/><ellipse cx="74" cy="30" rx="26" ry="22" fill="none" stroke="url(#rg)" stroke-width="5.5"/><path d="M60 14 l4 -6 4 6 -4 4z" fill="#FFFFFF" stroke="#A8936F" stroke-width="1"/></svg>
+			<p class="std__k">You are invited</p>
+			<p class="std__caps"><span><?= e($pair[0]) ?></span><i>&amp;</i><span><?= e($pair[1]) ?></span></p>
+			<p class="std__k std__k--sm">are getting married</p>
 		</div>
 		<?php if ($stT): ?>
 		<div class="std__slide" data-std-slide>
@@ -117,8 +135,9 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		</div>
 		<?php endif; ?>
 		<div class="std__slide std__slide--end" data-std-slide>
-			<p class="std__big">Save the date</p>
-			<p class="std__line"><?= e($names) ?><?= $legLine !== '' ? '<span class="std__legline">' . e($legLine) . '</span>' : ($stT ? ' · ' . e(date('j F Y', $stT)) : '') ?></p>
+			<p class="std__k"><?= e($pair[0] . ' & ' . $pair[1]) ?></p>
+			<p class="std__big">Save <i>the</i> Date</p>
+			<p class="std__line"><?= $legLine !== '' ? '<span class="std__legline">' . e($legLine) . '</span>' : ($stT ? e(date('j F Y', $stT)) : '') ?></p>
 			<div class="std__acts">
 				<?php if ($std && (string) $w['visibility'] === 'public'): ?>
 				<details class="std__cal">

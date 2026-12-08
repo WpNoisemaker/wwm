@@ -57,7 +57,7 @@ $isPremium = Wedding::rank((string) $w['plan']) >= Wedding::rank('premium');
 				<?php for ($i = 0; $i < 6; $i++): $row = $pal[$i] ?? null; ?>
 					<div class="palette-ed__row">
 						<input type="color" name="pal_hex[]" value="<?= e((string) ($row[1] ?? ['#C9A24B', '#7B2D43', '#E9DCC0', '#2E4A3A', '#1F3A5F', '#F2E6D8'][$i])) ?>" aria-label="Colour <?= $i + 1 ?>"<?= $canPal ? '' : ' disabled' ?>>
-						<input class="input" name="pal_name[]" value="<?= e((string) ($row[0] ?? '')) ?>" placeholder="<?= e(['Gold', 'Wine', 'Ivory', 'Emerald', 'Royal blue', 'Champagne'][$i]) ?>" aria-label="Name of colour <?= $i + 1 ?>"<?= $canPal ? '' : ' disabled' ?>>
+						<input class="input" name="pal_name[]" value="<?= e((string) ($row[0] ?? '')) ?>" placeholder="<?= e(['Gold', 'Wine', 'Ivory', 'Emerald', 'Royal blue', 'Beige'][$i]) ?>" aria-label="Name of colour <?= $i + 1 ?>"<?= $canPal ? '' : ' disabled' ?>>
 					</div>
 				<?php endfor; ?>
 			</div>

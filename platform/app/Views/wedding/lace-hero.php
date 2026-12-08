@@ -1,7 +1,7 @@
 <?php
 /**
- * The top of the Just U and I design: a lace field with the invitation inside a lace oval, as a
- * printed card would have it, and the couple's two photos in arches either side.
+ * The top of the Just U and I design: an old ballroom (pearl drapes and a crystal chandelier) over
+ * the invitation in a flowered oval, as a printed card would have it, and the couple's two photos either side.
  *
  * @var array $w @var array $dz @var string $names @var string $photo2 @var ?array $next
  */
@@ -26,44 +26,13 @@ $split = static function (string $n, string $short): array {
 $legs  = Wedding::legs($programs ?? []);
 ?>
 <section class="lace-hero" id="top">
-<?php
-// A garland of gold beads in swags, with emerald drops where they meet, drawn once on the server.
-$g = '';
-$pts = [0, 300, 600, 900, 1200];
-for ($k = 0; $k < 4; $k++) {
-    [$x0, $x1] = [$pts[$k], $pts[$k + 1]];
-    $sag = $k % 3 === 0 ? 70 : 92;
-    $g .= '<g class="swag">';
-    for ($i = 0; $i <= 26; $i++) {
-        $u = $i / 26;
-        $x = $x0 + ($x1 - $x0) * $u;
-        $y = 6 + 4 * $sag * $u * (1 - $u);
-        $r = $i % 2 ? 4.2 : 5.6;
-        $g .= sprintf('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="url(#lgGold)"/>', $x, $y, $r);
-    }
-    $g .= '</g>';
-}
-foreach ([300, 900] as $j => $x) {
-    $len = 52;
-    $g .= '<g class="drop" style="animation-delay:-' . $j . 's">';
-    for ($y = 12; $y < $len; $y += 9) {
-        $g .= sprintf('<circle cx="%d" cy="%d" r="3" fill="url(#lgGold)"/>', $x, $y);
-    }
-    $g .= sprintf('<path d="M%1$d %2$d c 9 10 13 20 13 28 a 13 13 0 0 1 -26 0 c 0 -8 4 -18 13 -28z" fill="url(#lgGem)" stroke="#E9CD84" stroke-width="1.4"/>', $x, $len);
-    $g .= sprintf('<rect x="%d" y="%d" width="10" height="5" rx="2" fill="url(#lgGold)"/>', $x - 5, $len - 4);
-    $g .= sprintf('<ellipse cx="%d" cy="%d" rx="3" ry="5" fill="rgba(255,255,255,.55)"/>', $x - 4, $len + 22);
-    $g .= '</g>';
-}
-?>
 <i class="lace-dust" aria-hidden="true"></i>
-<?php /* an old ballroom, lightly: silk drapes tied back at each side and a crystal chandelier */ ?>
-<img class="lace-drape lace-drape--l" src="<?= e(App::asset('assets/img/lace/drape-silk.svg')) ?>" alt="" aria-hidden="true" decoding="async">
-<img class="lace-drape lace-drape--r" src="<?= e(App::asset('assets/img/lace/drape-silk.svg')) ?>" alt="" aria-hidden="true" decoding="async">
-<img class="lace-chand" src="<?= e(App::asset('assets/img/lace/chandelier-gold.svg')) ?>" alt="" aria-hidden="true" decoding="async">
-<div class="lace-garland" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice"><defs>
-	<radialGradient id="lgGold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".35" stop-color="#E9C46E"/><stop offset=".75" stop-color="#9C7330"/><stop offset="1" stop-color="#5E4110"/></radialGradient>
-	<radialGradient id="lgGem" cx="38%" cy="55%" r="70%"><stop offset="0" stop-color="#7FE0B8"/><stop offset=".35" stop-color="#1F8A64"/><stop offset=".8" stop-color="#0A3E2E"/><stop offset="1" stop-color="#052219"/></radialGradient>
-</defs><?= $g ?></svg></div>
+<?php /* an old ballroom: pearl-strand drapes swept to each side and a crystal chandelier, swinging a little */ ?>
+<div class="lace-hall" aria-hidden="true">
+	<img class="lace-drape lace-drape--l" src="<?= e(App::asset('assets/img/lace/drape-pearl.webp')) ?>" alt="" decoding="async" fetchpriority="high">
+	<img class="lace-drape lace-drape--r" src="<?= e(App::asset('assets/img/lace/drape-pearl.webp')) ?>" alt="" decoding="async">
+	<img class="lace-chand" src="<?= e(App::asset('assets/img/lace/chandelier-crystal.webp')) ?>" alt="" decoding="async" fetchpriority="high">
+</div>
 	<div class="lace-hero__grid">
 		<?php if ($cover !== ''): ?>
 		<figure class="lace-arch lace-arch--l lace-up" style="--d:.15s"><?= photo($cover, $names, true, '(min-width: 960px) 26vw, 46vw') ?></figure>
@@ -92,6 +61,8 @@ foreach ([300, 900] as $j => $x) {
 				<?php if ($place !== ''): ?><p class="lace-k lace-up" style="--d:1.15s"><?= e($place) ?></p><?php endif; ?>
 				<?php if ($tag !== ''): ?><p class="lace-tag lace-up" style="--d:1.25s"><?= e($tag) ?></p><?php endif; ?>
 			</div>
+			<img class="lace-flora lace-flora--l" src="<?= e(App::asset('assets/img/lace/flowers-corner.webp')) ?>" alt="" aria-hidden="true" decoding="async">
+			<img class="lace-flora lace-flora--r" src="<?= e(App::asset('assets/img/lace/flowers-corner.webp')) ?>" alt="" aria-hidden="true" decoding="async">
 		</div>
 		<?php if ($two !== ''): ?>
 		<figure class="lace-arch lace-arch--r lace-up" style="--d:.3s"><?= photo($two, $names, true, '(min-width: 960px) 26vw, 46vw') ?></figure>

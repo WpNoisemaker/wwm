@@ -20,7 +20,7 @@ final class Design
     public const ALL = [
         'classic'  => ['Classic',  'free',    'The reference screen itself: two squircle photos and the frosted RSVP card.', 'auto',  'light', 'trio',     ['#7B8F9B', '#C6D2CC']],
         'royal'    => ['Royal',    'premium', 'Wine and gold, formal capitals, one tall portrait in a gold ring and the date in dots.', 'night', 'light', 'portrait', ['#3A1022', '#C9A24D']],
-        'pearl'    => ['Pearl',    'premium', 'Pearl white and champagne, a framed photo and a ring of pearl dots around your initials.', 'day', 'dark', 'framed', ['#F6F1EA', '#E3C9AE']],
+        'pearl'    => ['Pearl',    'premium', 'Pearl white and soft gold, a framed photo and a ring of pearl dots around your initials.', 'day', 'dark', 'framed', ['#F6F1EA', '#E3C9AE']],
         'garden'   => ['Garden',   'premium', 'Sage and blush, a wide photo across the top and pollen dots drifting over it.', 'day', 'dark', 'wide', ['#DCE6D6', '#E8B4A6']],
         'noir'     => ['Noir',     'premium', 'Black tie: a deep page, thin gold tick lines, a tall photo and names in the finest weight.', 'night', 'light', 'split', ['#121114', '#C8A15A']],
         'coral'    => ['Coral',    'premium', 'Terracotta and peach, a round photo with a string of coral beads drawn in dots.', 'day', 'dark', 'circle', ['#F6E2D6', '#B4432D']],
@@ -30,7 +30,7 @@ final class Design
         'savannah' => ['Savannah', 'premium', 'The day sky at golden hour: amber into terracotta, a round sun photo and an acacia on the horizon.', 'day', 'light', 'horizon', ['#E8A06A', '#F3CF96']],
         'owambe'   => ['Owambe',   'premium', 'The party: deep emerald, confetti tiles, chunky buttons and everything a little louder.', 'night', 'light', 'party', ['#0B5A47', '#F4B400']],
         'lace'     => ['Just U and I', 'custom', 'Made for Ibrahim & Ummi: cream and gold lace, a sealed envelope that opens, and drawings that sketch themselves in as you scroll.', 'day', 'dark', 'lace', ['#F7EFE4', '#9C7A3C']],
-        'ivory'    => ['Ivory & Gold', 'custom', 'Made for Ibrahim & Ummi: ivory, beige and champagne gold, an invitation card and a diary of their story.', 'day', 'dark', 'invite', ['#FBF7EF', '#C3A46A']],
+        'ivory'    => ['Ivory & Gold', 'custom', 'Made for Ibrahim & Ummi: ivory, beige and soft gold, an invitation card and a diary of their story.', 'day', 'dark', 'invite', ['#FBF7EF', '#C3A46A']],
     ];
 
     /** Older names the importer and early demo data used. */

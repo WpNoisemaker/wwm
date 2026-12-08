@@ -28,14 +28,14 @@
 
 	<h2>5. Plans and payment</h2>
 	<ul>
-		<li>Pro and Premium are paid once per wedding, never as a subscription, in one payment or in instalments where offered. High Society is quoted for each wedding.</li>
+		<li>Pro and Premium are paid once per wedding, never as a subscription in one full payment. We do not take instalments. High Society is quoted for each wedding.</li>
 		<li>Moving up costs the difference between your plan and the new one. Everything you have added carries over and the new plan&rsquo;s features switch on as soon as payment clears.</li>
 		<li>Prices are set in naira. Prices shown in other currencies are a guide at our current rate; your bank or card provider converts and may charge its own fees.</li>
 		<li>Free and Pro pages add a service fee to cash gifts, which the guest can choose to cover. Premium and High Society pages carry no service fee on gifts or spraying.</li>
 	</ul>
 
 	<h2>6. No refunds</h2>
-	<p>All payments to us are final and non-refundable, including plans, upgrades, instalments, High Society work and any other fee. That holds if you cancel or postpone the wedding, stop using the page, or switch your page to private. If you postpone, your page and plan stay yours for the new date. The full position, and the one narrow exception for duplicate charges, is in our <a href="<?= e(App::url('/refunds')) ?>">refund policy</a>.</p>
+	<p>All payments to us are final and non-refundable, including plans, upgrades, High Society work and any other fee. That holds if you cancel or postpone the wedding, stop using the page, or switch your page to private. If you postpone, your page and plan stay yours for the new date. The full position, and the one narrow exception for duplicate charges, is in our <a href="<?= e(App::url('/refunds')) ?>">refund policy</a>.</p>
 
 	<h2>7. Gifts, spraying and payouts</h2>
 	<p>Money guests send through your page is processed by our payment partners, held for you, and paid out to the bank or mobile money account you nominate, in the name of the account holder only. Gifts and sprays are gifts from your guests to you; we do not reverse them. We may hold or check a payout where we see signs of fraud, a disputed payment or a breach of these terms.</p>

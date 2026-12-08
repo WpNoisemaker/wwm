@@ -256,7 +256,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 						</article>
 					<?php endforeach; ?>
 				</div>
-				<p class="deck-pos" data-deck-pos aria-live="polite"><?= t('home.text.1-of-3-swipe-for', '1 of 3 · swipe for more') ?></p>
+				<p class="deck-pos" data-deck-pos aria-live="polite">1 of <?= min(3, count($talks)) ?> · swipe for more</p>
 				<div class="actions">
 					<div class="act"><button class="cbtn cbtn--lg" type="button" data-deck-go="-1" aria-label="Previous post"><?= icon('back') ?></button><span class="act__l">Back</span></div>
 					<div class="act"><button class="cbtn cbtn--lg" type="button" data-post-like aria-label="Love this post" aria-pressed="false"><?= icon('heart') ?><span class="act__n" data-count="likes"><?= (int) $talks[0]['likes'] ?></span></button><span class="act__l">Love</span></div>
