@@ -5,12 +5,12 @@
  */
 $wa = 'https://wa.me/+2349078987201';
 $services = [
-	['branding', 'Complete wedding branding', 'Complete wedding branding', 'photos/service-branding.jpg', 'Gold wedding stationery with an envelope and rings',
-	 'One look for the whole celebration. We design your monogram and crest, choose your colours and type, and carry them through every invitation, sign, programme, souvenir and screen, including your wedding page, so every piece feels like it belongs to you.',
-	 ['Monogram, crest and logo for the couple', 'Colour palette, fonts and hashtag', 'Invitations, save-the-dates and stationery', 'Signage, welcome boards, menus and programmes', 'Souvenir labels, packaging and on-screen graphics']],
-	['media', 'Printing, Media & PR', 'Printing, Media and PR', 'photos/service-media.jpg', 'A photographer showing a wedding couple their photos',
-	 'We print everything your branding needs and handle how your wedding is seen. Our team manages print runs and deliveries, coordinates photographers, videographers and the livestream, and prepares your story, photos and announcements for blogs, magazines and social media.',
-	 ['Printing of invitations, programmes, banners and souvenirs', 'Photography, videography and livestream coordination', 'Press releases and wedding announcements', 'Features pitched to wedding blogs and magazines', 'Social media content and coverage on the day']],
+	['branding', 'Wedding branding & printing', 'Wedding branding and printing', 'photos/service-branding.jpg', 'Gold wedding stationery with an envelope and rings',
+	 'One look for the whole celebration, designed and printed by us. We create your monogram and crest, choose your colours and type, and carry them through every invitation, sign, programme and souvenir, then manage the print runs and deliver everything on time.',
+	 ['Monogram, crest and logo for the couple', 'Colour palette, fonts and hashtag', 'Invitations, save-the-dates and stationery', 'Signage, welcome boards, menus and programmes', 'Printing of banners, souvenirs, labels and packaging']],
+	['media', 'Media & PR', 'Media and PR', 'photos/service-media.jpg', 'A photographer showing a wedding couple their photos',
+	 'We handle how your wedding is seen and remembered. Our team coordinates your photographers, videographers and livestream, and prepares your story, photos and announcements for blogs, magazines and social media.',
+	 ['Photography, videography and livestream coordination', 'Press releases and wedding announcements', 'Features pitched to wedding blogs and magazines', 'Social media content and coverage on the day']],
 	['cars', 'Car hire', 'Wedding car hire', 'photos/listing-g-class.jpg', 'A wedding car waiting on the street',
 	 'Bridal cars, convoy vehicles and guest transfers arranged for you in Abuja and surrounding areas. We work with vetted operators and handle the booking so you do not have to.',
 	 ['Bridal car with chauffeur', 'Convoy and groom\'s transport', 'Guest shuttle and transfers', 'Airport pickups and drop-offs', 'Flexible hourly or day rates']],
@@ -29,14 +29,14 @@ $counselPic = timg('services.image.counselling', 'photos/couple-dance.jpg');
 <section class="hero hero--plain wrap">
 	<div class="hero__head">
 		<h1>Wedding services</h1>
-		<p class="lede">We handle the parts of a wedding that need more than a website: branding, printing, media and PR, cars, travel, accommodation, home preparation and professional counsel. Everything is arranged personally through our team.</p>
+		<p class="lede">We handle the parts of a wedding that need more than a website: branding and printing, media and PR, cars, travel, accommodation, home preparation and professional counsel. Everything is arranged personally through our team.</p>
 	</div>
 </section>
 
 <section class="sec wrap" aria-label="What we offer">
 	<div class="mosaic feat reveal">
-		<a class="tile tile--w2" href="#branding"><?= icon('spark') ?><span class="v">Complete wedding branding</span><span class="k">Your monogram, colours and stationery, carried through every invitation, sign and screen.</span></a>
-		<a class="tile tile--w2" href="#media"><?= icon('camera') ?><span class="v">Printing, Media &amp; PR</span><span class="k">Printing, photo and video coordination, press features and social media coverage.</span></a>
+		<a class="tile tile--w2" href="#branding"><?= icon('spark') ?><span class="v">Wedding branding &amp; printing</span><span class="k">Your monogram, colours and stationery, designed and printed for every invitation, sign and souvenir.</span></a>
+		<a class="tile tile--w2" href="#media"><?= icon('camera') ?><span class="v">Media &amp; PR</span><span class="k">Photo, video and livestream coordination, press features and social media coverage.</span></a>
 		<a class="tile tile--w2" href="#cars"><?= icon('map') ?><span class="v">Car hire</span><span class="k">Wedding convoys, bridal cars and guest transportation in Abuja and beyond.</span></a>
 		<a class="tile tile--w2" href="#travel"><?= icon('globe') ?><span class="v">Honeymoon &amp; travel</span><span class="k">Tailored honeymoon packages and flight booking for Nigerian couples travelling anywhere in the world.</span></a>
 		<a class="tile tile--w2" href="#stays"><?= icon('home') ?><span class="v">Shortlets &amp; vacation homes</span><span class="k">Fully furnished shortlets and vacation homes for the couple, bridal party and out-of-town guests.</span></a>
