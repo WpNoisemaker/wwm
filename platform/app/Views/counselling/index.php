@@ -25,7 +25,7 @@
 			<?php if ($c['photo']): ?>
 				<div class="counsel-card__photo"><?= photo('team/' . basename((string) $c['photo']), e($c['name'])) ?></div>
 			<?php else: ?>
-				<div class="counsel-card__photo counsel-card__photo--init" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string) $c['name'], 0, 1))) ?></div>
+				<div class="counsel-card__photo counsel-card__photo--init" aria-hidden="true"><?= e(implode('', array_map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)), array_slice(preg_split('/\s+/', trim(preg_replace('/^(dr|pastor|mr|mrs|ms|prof)\.?\s+/i', '', (string) $c['name']))), 0, 1)))) ?></div>
 			<?php endif; ?>
 			<div class="counsel-card__body">
 				<p class="counsel-card__name"><?= e($c['name']) ?></p>
@@ -54,7 +54,7 @@
 			<?php if ($c['photo']): ?>
 				<div class="counsel-card__photo"><?= photo('team/' . basename((string) $c['photo']), e($c['name'])) ?></div>
 			<?php else: ?>
-				<div class="counsel-card__photo counsel-card__photo--init" aria-hidden="true"><?= e(mb_strtoupper(mb_substr((string) $c['name'], 0, 1))) ?></div>
+				<div class="counsel-card__photo counsel-card__photo--init" aria-hidden="true"><?= e(implode('', array_map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)), array_slice(preg_split('/\s+/', trim(preg_replace('/^(dr|pastor|mr|mrs|ms|prof)\.?\s+/i', '', (string) $c['name']))), 0, 1)))) ?></div>
 			<?php endif; ?>
 			<div class="counsel-card__body">
 				<p class="counsel-card__name"><?= e($c['name']) ?></p>

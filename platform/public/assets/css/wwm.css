@@ -2963,3 +2963,7 @@ div.shop-product__photo picture, div.shop-product__photo img { display: block; w
 
 /* the plan line on a wedding page grows with its text (a Basic page lists its add-ons) instead of spilling out of the pill */
 .plan-flag span { height: auto; line-height: 1.4; border-radius: 18px; max-width: 100%; }
+
+/* counsellors without a photo yet: their initials in light type on soft glass, not a flat colour block */
+.counsel-card__photo--init { aspect-ratio: 4 / 3 !important; font-size: clamp(44px, 9vw, 64px) !important; font-weight: 200 !important; letter-spacing: .06em; color: var(--ink) !important;
+	background: radial-gradient(80% 70% at 30% 20%, rgba(255, 255, 255, .18), transparent 60%), linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), var(--glass-2, rgba(255, 255, 255, .08))) !important; }
