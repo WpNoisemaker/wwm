@@ -15,16 +15,12 @@ $topicUrl = static fn (string $t, string $s): string => App::url('/community?' .
 	</header>
 	<div class="wrap-narrow-flash"><?= flashes() ?></div>
 
-	<nav class="chips chips--center" aria-label="Topics">
-		<a class="chip<?= $topic === '' ? ' is-on' : '' ?>" href="<?= e($topicUrl('', $sort)) ?>">Everything</a>
-		<?php foreach ($topics as $k => $label): ?>
-			<a class="chip<?= $topic === $k ? ' is-on' : '' ?>" href="<?= e($topicUrl($k, $sort)) ?>"><?= e($label) ?></a>
-		<?php endforeach; ?>
-	</nav>
-	<nav class="seg seg--center gap-t-sm" aria-label="Order">
-		<a class="seg__a<?= $sort === 'top' ? ' is-on' : '' ?>" href="<?= e($topicUrl($topic, 'top')) ?>">Most felt</a>
-		<a class="seg__a<?= $sort === 'new' ? ' is-on' : '' ?>" href="<?= e($topicUrl($topic, 'new')) ?>">Newest</a>
-	</nav>
+	<?= View::partial('partials/filters', [
+		'action' => App::url('/community'), 'search' => null, 'clear' => App::url('/community'),
+		'selects' => [
+			['topic', 'Topic', $topics, $topic, 'Everything'],
+			['sort', 'Order', ['' => 'Most felt', 'new' => 'Newest'], $sort === 'new' ? 'new' : '', null],
+		]]) ?>
 
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t"><span class="cbtn"><?= icon('chat') ?></span><p><?= t('community.text.nothing-here-yet-be-the', 'Nothing has been posted here yet. Be the first to say something.') ?></p><button class="pill" type="button" data-open="compose">Write a post</button></div>

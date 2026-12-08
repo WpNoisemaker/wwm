@@ -29,28 +29,13 @@ $filtered = $f['q'] !== '' || $f['plan'] !== '' || $f['city'] !== '';
 		<div class="tile"><span class="place__cur"><?= e(trim(cur_sign($cur))) ?></span><span class="k">Gifts in <?= e(Fx::many($cur)) ?></span></div>
 	</section>
 
-	<form class="searchbox narrow gap-t" method="get" action="<?= e($base) ?>" role="search">
-		<?= icon('search') ?>
-		<input class="input" type="search" name="q" value="<?= e($f['q']) ?>" placeholder="<?= e('A couple, a city or a hashtag in ' . $in) ?>" aria-label="<?= e('Search weddings in ' . $in) ?>">
-		<?php foreach (['plan', 'city', 'sort'] as $k): if ($f[$k] !== '' && !($k === 'sort' && $f[$k] === 'trending')): ?><input type="hidden" name="<?= $k ?>" value="<?= e($f[$k]) ?>"><?php endif; endforeach; ?>
-	</form>
-
-	<?php if ($all > 0): ?>
-	<nav class="seg seg--center seg--plans gap-t-sm" aria-label="Plan">
-		<a class="seg__a<?= $f['plan'] === '' ? ' is-on' : '' ?>" href="<?= e($q(['plan' => null, 'page' => null])) ?>">All plans</a>
-		<?php foreach ($plans as $pk => $pn): if (!$pn) { continue; } ?>
-			<a class="seg__a<?= $f['plan'] === $pk ? ' is-on' : '' ?>" href="<?= e($q(['plan' => $f['plan'] === $pk ? null : $pk, 'page' => null])) ?>"><?= e(Site::tier($pk)) ?> <span class="chip__n"><?= (int) $pn ?></span></a>
-		<?php endforeach; ?>
-	</nav>
-	<nav class="chips chips--center gap-t-sm" aria-label="Sort and city">
-		<?php foreach (Wedding::SORTS as $k => $label): ?>
-			<a class="chip<?= $f['sort'] === $k ? ' is-on' : '' ?>" href="<?= e($q(['sort' => $k === 'trending' ? null : $k, 'page' => null])) ?>"<?= $f['sort'] === $k ? ' aria-current="true"' : '' ?>><?= e($label) ?></a>
-		<?php endforeach; ?>
-		<?php if (count($cities) > 1): foreach ($cities as $c): ?>
-			<a class="chip<?= $f['city'] === $c['city'] ? ' is-on' : '' ?>" href="<?= e($q(['city' => $f['city'] === $c['city'] ? null : $c['city'], 'page' => null])) ?>"><?= e($c['city']) ?> <span class="chip__n"><?= (int) $c['n'] ?></span></a>
-		<?php endforeach; endif; ?>
-	</nav>
-	<?php endif; ?>
+	<?= View::partial('partials/filters', [
+		'action' => $base, 'search' => ['q', $f['q'], 'A couple, a city or a hashtag in ' . $in], 'clear' => $base,
+		'selects' => array_values(array_filter([
+			['sort', 'Sort', array_map(null, Wedding::SORTS) ? array_combine(array_map(fn ($k) => $k === 'trending' ? '' : $k, array_keys(Wedding::SORTS)), array_values(Wedding::SORTS)) : [], $f['sort'] === 'trending' ? '' : $f['sort'], null],
+			$all > 0 ? ['plan', 'Plan', array_combine(array_keys(array_filter($plans)), array_map(fn ($pk) => Site::tier($pk) . ' (' . (int) $plans[$pk] . ')', array_keys(array_filter($plans)))), $f['plan'], 'All plans'] : null,
+			count($cities) > 1 ? ['city', 'City', array_combine(array_column($cities, 'city'), array_map(fn ($c) => $c['city'] . ' (' . (int) $c['n'] . ')', $cities)), $f['city'], 'Any city'] : null,
+		]))]) ?>
 
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t">

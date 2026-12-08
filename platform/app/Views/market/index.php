@@ -20,24 +20,12 @@ $price = static fn (array $l): string => (int) $l['on_ask'] ? 'Price on request'
 		</span>
 		<span class="pill pill--sm sell-cta__go"><?= t('market.sell.button', 'Sell with us') ?></span>
 	</a>
-	<form class="searchbox narrow" method="get" action="<?= e(App::url('/market')) ?>" role="search">
-		<?= icon('search') ?>
-		<input class="input" type="search" name="q" value="<?= e($f['q']) ?>" placeholder="An apartment, a convoy, a honeymoon" aria-label="Search the marketplace">
-		<?php foreach (['kind', 'city'] as $k): if (($f[$k] ?? '') !== ''): ?><input type="hidden" name="<?= $k ?>" value="<?= e($f[$k]) ?>"><?php endif; endforeach; ?>
-	</form>
-	<nav class="chips chips--center gap-t-sm" aria-label="Kinds">
-		<a class="chip<?= $f['kind'] === '' ? ' is-on' : '' ?>" href="<?= e($q(['kind' => null, 'page' => null])) ?>">Everything</a>
-		<?php foreach ($kinds as $k): ?>
-			<a class="chip<?= $f['kind'] === $k['kind'] ? ' is-on' : '' ?>" href="<?= e($q(['kind' => $f['kind'] === $k['kind'] ? null : $k['kind'], 'page' => null])) ?>"><?= e(Market::catName((string) $k['kind'])) ?></a>
-		<?php endforeach; ?>
-	</nav>
-	<?php if ($cities): ?>
-		<nav class="chips chips--center chips--quiet" aria-label="Cities">
-			<?php foreach ($cities as $c): ?>
-				<a class="chip<?= $f['city'] === $c['city'] ? ' is-on' : '' ?>" href="<?= e($q(['city' => $f['city'] === $c['city'] ? null : $c['city'], 'page' => null])) ?>"><?= e($c['city']) ?> <span class="chip__n"><?= (int) $c['n'] ?></span></a>
-			<?php endforeach; ?>
-		</nav>
-	<?php endif; ?>
+	<?= View::partial('partials/filters', [
+		'action' => App::url('/market'), 'search' => ['q', $f['q'], 'An apartment, a convoy, a honeymoon'], 'clear' => App::url('/market'),
+		'selects' => [
+			['kind', 'Kind', array_combine(array_column($kinds, 'kind'), array_map(fn ($k) => Market::catName((string) $k['kind']), $kinds)), $f['kind'], 'Everything'],
+			['city', 'City', array_combine(array_column($cities, 'city'), array_map(fn ($c) => $c['city'] . ' (' . (int) $c['n'] . ')', $cities)), $f['city'], 'Any city'],
+		]]) ?>
 
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t"><span class="cbtn"><?= icon('bag') ?></span><p><?= t('market.text.nothing-listed-for-that-yet', 'Nothing is listed for that yet.') ?></p><a class="pill pill--glass" href="<?= e(App::url('/market')) ?>"><?= t('market.button.show-everything', 'Show everything') ?></a></div>

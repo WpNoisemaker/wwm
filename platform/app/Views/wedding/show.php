@@ -723,7 +723,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 				<label class="pill pill--sm pill--glass face__up"><?= icon('image') ?>Upload a photo<input class="sr" type="file" name="face" accept="image/jpeg,image/png,image/webp" data-face-file></label>
 			</div>
 			<button class="pill pill--sm" type="button" data-face-snap hidden>Take the photo</button>
-			<p class="help center" data-face-say>It is checked against your code at the entrance. Only <?= e($names) ?> see it.</p>
+			<p class="help center" data-face-say>It is checked against your code at the entrance.</p>
 		</div>
 		<label class="field"><span>Phone, so they can reach you (optional)</span><input class="input" name="phone" inputmode="tel" autocomplete="tel" maxlength="40"></label>
 		<label class="field"><span>A word for them (optional)</span><input class="input" name="note" placeholder="Congratulations!" maxlength="1000"></label>

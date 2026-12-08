@@ -11,12 +11,9 @@ $max  = max(1, (int) ($rows[0]['buzz'] ?? 1));
 		<p class="lede"><?= t('rankings.intro.every-visit-rsvp-wish-and', 'The Buzz Chart ranks wedding pages by how guests use them: visits, RSVPs, wishes and gifts.') ?></p>
 	</header>
 
-	<nav class="chips chips--center" aria-label="Cities">
-		<a class="chip<?= $city === '' ? ' is-on' : '' ?>" href="<?= e(App::url('/rankings')) ?>">Everywhere</a>
-		<?php foreach ($cities as $c): ?>
-			<a class="chip<?= $city === $c['city'] ? ' is-on' : '' ?>" href="<?= e(App::url('/rankings?city=' . urlencode((string) $c['city']))) ?>"><?= e($c['city']) ?> <span class="chip__n"><?= (int) $c['n'] ?></span></a>
-		<?php endforeach; ?>
-	</nav>
+	<?= View::partial('partials/filters', [
+		'action' => App::url('/rankings'), 'search' => null, 'clear' => App::url('/rankings'),
+		'selects' => [['city', 'City', array_combine(array_column($cities, 'city'), array_map(fn ($c) => $c['city'] . ' (' . (int) $c['n'] . ')', $cities)), $city, 'Everywhere']]]) ?>
 
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t"><span class="cbtn"><?= icon('chart') ?></span><p><?= t('rankings.text.the-chart-is-empty-here', 'There are no pages here yet. Pages appear once guests visit, reply and give.') ?></p></div>
