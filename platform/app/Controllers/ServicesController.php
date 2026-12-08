@@ -10,7 +10,7 @@ final class ServicesController
             'title'    => 'Services',
             'tab'      => 'services',
             'appTitle' => 'Services',
-            'desc'     => 'Premium wedding services: car hire, shortlets, honeymoon packages, home organisation and marriage counselling.',
+            'desc'     => 'Premium wedding services: complete wedding branding, printing, media and PR, car hire, shortlets, honeymoon packages, home organisation and marriage counselling.',
         ]);
     }
 

@@ -57,9 +57,6 @@ return [
                 ['The very beginning', 'A friend’s introduction', "A friend was certain we would suit each other.\nShe was right. The first conversation ran late into the night,\n& by morning we both knew this was a road worth walking.", 'Ummi', ''],
                 ['Sunset, Succoth Gardens', 'Succoth Gardens, Ilorin', "We watched the sun go down & forgot to take pictures.\nA storybook date — the kind you keep retelling\nuntil everybody around you is tired of hearing it.", 'Ibrahim', 'couples/ibrahim-ummi/memory-garden.jpg'],
                 ['The night of closed doors', 'Charcoal, Ilorin', "Three restaurants were closed that evening.\nWe settled for the fourth, laughing the whole way,\n& it turned out perfect. It usually does with him.", 'Ummi', 'couples/ibrahim-ummi/memory-cafe.jpg'],
-                ['First time with chopsticks', 'Indomie Cafe', "Neither of us could hold them properly.\nThe food was good. The memory was better.\nWe still argue about who dropped more noodles.", 'Ibrahim', ''],
-                ['Two nerds in their element', 'Muslim Tech Expo', "We went together & split up within ten minutes,\nthen found each other at the same stand anyway.\nThat is more or less how we do everything.", '', ''],
-                ['The hall that kept our secret', 'Google DevFest', "We sat in the very hall that will host our reception,\nwith no idea what it would one day mean to us.\nNow we are simply excited for the life ahead — bismillah.", 'Ibrahim & Ummi', 'couples/ibrahim-ummi/dancefloor.jpg'],
             ],
             'timeline' => [
                 'Wolimah / Are Osan' => [

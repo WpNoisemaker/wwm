@@ -498,6 +498,8 @@ final class AccountController
      * in the order they choose. When there are cards they take the place of the single story.
      */
     public const DIARY_MAX = 8;
+    /** The story scroll of the Just U and I design holds two or three paragraphs, no more. */
+    public const SCROLL_MAX = 3;
     public const DIARY_WORDS = 80;
 
     public function story(): void
@@ -512,7 +514,7 @@ final class AccountController
             $files = self::fileList('photo');
             $signs = self::signs($w);
             foreach ((array) ($_POST['cards'] ?? []) as $k => $c) {
-                if (!is_array($c) || count($cards) >= self::DIARY_MAX) {
+                if (!is_array($c) || count($cards) >= ((string) $w['template'] === 'lace' ? self::SCROLL_MAX : self::DIARY_MAX)) {
                     continue;
                 }
                 $when  = mb_substr(trim((string) ($c['when'] ?? '')), 0, 60);

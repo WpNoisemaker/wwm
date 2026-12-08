@@ -63,29 +63,20 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	</div>
 </header>
 <?php if ($lace): ?>
-<div class="env env--pearl" id="env" data-env data-key="env-<?= (int) $w['id'] ?>" role="dialog" aria-modal="true" aria-label="Your invitation from <?= e($names) ?>">
-	<div class="env__box">
-		<?php /* an ivory envelope: the inside, the pocket folds, and the top flap with a string of pearls and a pearl wax seal */ ?>
-		<svg class="envp__pocket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
-			<linearGradient id="epL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3ECDF"/><stop offset="1" stop-color="#FBF7EF"/></linearGradient>
-			<linearGradient id="epR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#F1E9DB"/><stop offset="1" stop-color="#FAF5EC"/></linearGradient>
-			<linearGradient id="epB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F7F1E6"/><stop offset="1" stop-color="#FDFAF4"/></linearGradient></defs>
-			<path d="M0 0 L49 58 L0 100Z" fill="url(#epL)"/><path d="M100 0 L51 58 L100 100Z" fill="url(#epR)"/>
-			<path d="M0 100 L50 47 L100 100Z" fill="url(#epB)"/>
-			<path d="M0 100 L50 47 L100 100" fill="none" stroke="rgba(150,128,96,.28)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-		</svg>
-		<p class="env__to"><b><?= e($names) ?></b></p>
-		<div class="envp__flap">
-			<i class="envp__face"></i>
-			<svg class="envp__pearls" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="rgba(120,100,70,.35)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(0 .35)"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFDF8" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(-.15 -.3)"/></svg>
-			<button class="env__seal" type="button" data-env-open aria-label="Open the invitation">
-				<svg class="env__wax" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F1ECE3"/><stop offset=".85" stop-color="#D8CFBF"/><stop offset="1" stop-color="#BDB19C"/></radialGradient></defs><path fill="url(#wax)" d="M95.8 44.7Q95.1 50.0 94.1 54.9Q93.1 59.8 92.6 65.1Q92.2 70.3 88.2 73.8Q84.2 77.3 81.5 81.7Q78.8 86.1 74.2 88.5Q69.7 90.8 64.7 91.7Q59.7 92.6 54.9 94.3Q50.0 96.0 45.1 94.3Q40.3 92.5 35.2 91.8Q30.2 91.1 26.5 87.7Q22.7 84.2 19.2 80.8Q15.7 77.4 12.3 73.6Q8.9 69.8 6.2 65.2Q3.5 60.6 4.7 55.3Q6.0 50.0 6.3 45.0Q6.6 40.1 7.3 34.9Q8.0 29.8 10.1 24.8Q12.2 19.9 16.6 16.8Q21.1 13.7 25.7 11.4Q30.3 9.0 34.7 5.9Q39.2 2.7 44.6 4.5Q50.0 6.4 55.3 4.8Q60.7 3.3 65.1 6.4Q69.5 9.5 73.5 12.5Q77.5 15.5 81.0 19.0Q84.4 22.6 87.5 26.5Q90.5 30.5 93.5 34.9Q96.4 39.4 95.8 44.7Z"/><circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><circle cx="50" cy="50" r="30.5" fill="none" stroke="rgba(150,136,110,.35)" stroke-width="1"/></svg>
-				<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--seal']) ?>
-			</button>
-		</div>
-		<p class="env__hint" aria-hidden="true">Touch the seal</p>
-		<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
+<?php /* Two heavy banquet-hall doors: damask above a gold filigree band, the couple’s crest in the
+	medallion where the doors meet, brown pinstripes below. Touch the crest and they swing slowly open. */
+	$doorArt = '<picture><source media="(orientation: landscape)" srcset="' . e(App::asset('assets/img/lace/doors-wide.webp')) . '"><img class="door__img" src="' . e(App::asset('assets/img/lace/doors-tall.webp')) . '" alt="" decoding="async" fetchpriority="high"></picture>'
+		. View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--door']); ?>
+<div class="env env--doors" id="env" data-env data-key="env-<?= (int) $w['id'] ?>" role="dialog" aria-modal="true" aria-label="Your invitation from <?= e($names) ?>">
+	<div class="doors">
+		<i class="doors__light" aria-hidden="true"></i>
+		<div class="door door--l" aria-hidden="true"><div class="door__scene"><?= $doorArt ?></div><i class="door__shade"></i></div>
+		<div class="door door--r" aria-hidden="true"><div class="door__scene"><?= $doorArt ?></div><i class="door__shade"></i></div>
+		<button class="doors__crest env__seal" type="button" data-env-open aria-label="Open the doors to <?= e($names) ?>’s wedding"></button>
+		<p class="doors__names"><?= e($names) ?></p>
+		<p class="env__hint doors__hint" aria-hidden="true">Touch the crest to enter</p>
 	</div>
+	<p class="twa-by twa-by--env">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
 <?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0;

@@ -53,6 +53,7 @@ final class Upgrade
                     'counsellors-trim-1'   => self::counsellorsTrim(),
                     'basic-demo-1'         => self::basicDemo(),
                     'iu-words-1'           => self::ibrahimUmmiWords(),
+                    'iu-scroll-3'          => self::ibrahimUmmiScroll(),
                     'shop-badge-1'         => self::shopBadge(),
                     'contact-email-1'      => Db::run("INSERT INTO settings (k, v) VALUES ('email', 'joy@topweddings.africa') ON DUPLICATE KEY UPDATE v = 'joy@topweddings.africa'"),
                 };
@@ -500,6 +501,18 @@ final class Upgrade
                 $d['chapters'][$i][2] = $words[$c[0]];
             }
         }
+        Db::run('UPDATE weddings SET design = ? WHERE id = ?', [json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), (int) $w['id']]);
+    }
+
+    /** Ibrahim & Ummi: the story scroll holds three paragraphs, so keep their first three. */
+    private static function ibrahimUmmiScroll(): void
+    {
+        $w = Db::one("SELECT id, design FROM weddings WHERE slug = 'ibrahim-ummi'");
+        $d = $w ? json_decode((string) $w['design'], true) : null;
+        if (!is_array($d) || !is_array($d['chapters'] ?? null) || count($d['chapters']) <= 3) {
+            return;
+        }
+        $d['chapters'] = array_slice(array_values($d['chapters']), 0, 3);
         Db::run('UPDATE weddings SET design = ? WHERE id = ?', [json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), (int) $w['id']]);
     }
 

@@ -6,7 +6,7 @@
 
 	function heroIn() { requestAnimationFrame(function () { root.classList.add('is-lace-in'); }); }
 
-	/* ---------- the envelope: tap the seal, the flaps fold back, the invitation shows ---------- */
+	/* ---------- the opening: the doors (or the envelope) open and the invitation shows ---------- */
 	var env = d.getElementById('env');
 	if (env) {
 		var opened = false;
@@ -16,9 +16,11 @@
 			env.classList.add('is-open');
 			var std = d.getElementById('std');
 			// the seal lifts, the flap folds up and back, then the page goes to soft white before the next scene
-			if (std) { setTimeout(function () { saveTheDate(std); }, still ? 0 : 1250); }
-			else { setTimeout(heroIn, still ? 0 : 1150); setTimeout(function () { root.classList.remove('env-on'); }, still ? 0 : 1700); }
-			setTimeout(function () { env.remove(); }, still ? 50 : 2500);
+			// heavy doors: a moment to unlatch, a slow swing on their hinges, light pouring in, then the next scene
+			var slow = env.classList.contains('env--doors') ? 1 : 0;
+			if (std) { setTimeout(function () { saveTheDate(std); }, still ? 0 : (slow ? 2600 : 1250)); }
+			else { setTimeout(heroIn, still ? 0 : (slow ? 2700 : 1150)); setTimeout(function () { root.classList.remove('env-on'); }, still ? 0 : (slow ? 3300 : 1700)); }
+			setTimeout(function () { env.remove(); }, still ? 50 : (slow ? 3800 : 2500));
 			var a = d.querySelector('[data-music-toggle]');
 			if (a && a.getAttribute('aria-pressed') !== 'true') { try { a.click(); } catch (e) {} }
 		};

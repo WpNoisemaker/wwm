@@ -88,7 +88,7 @@ $premiumDesigns = array_filter(Design::ALL, static fn ($d) => $d[1] !== 'free');
 			['s-live', t('home.tile.live', 'Livestream'), t('home.tileline.live', 'Stream the ceremony on your page for family who cannot be there.'), '/pricing'],
 			['s-crown', t('home.tile.chart', 'The Buzz Chart'), t('home.tileline.chart', 'Wedding pages are ranked every week by RSVPs, wishes and shares.'), '/rankings'],
 			['s-store', t('home.tile.vendors', 'Vendors'), t('home.tileline.vendors', 'Find photographers, planners, caterers and gele artists, with reviews from couples.'), '/vendors'],
-			['s-bag', t('home.tile.services', 'Wedding services'), t('home.tileline.services', 'Car hire, honeymoon packages, shortlets and professional home organisation, arranged by our team.'), '/services'],
+			['s-bag', t('home.tile.services', 'Wedding services'), t('home.tileline.services', 'Wedding branding, printing, media and PR, car hire, honeymoons, shortlets and home organisation, arranged by our team.'), '/services'],
 			['s-gift', t('home.tile.shop', 'Love Shop'), t('home.tileline.shop', 'Gifts and keepsakes for the couple and their guests, personalised to the wedding.'), '/shop'],
 			['s-heart', t('home.tile.counselling', 'Counselling'), t('home.tileline.counselling', 'Talk to a certified counsellor or therapist, privately and by the hour.'), '/counselling'],
 			['s-chat', t('home.tile.community', 'Anonymous Community'), t('home.tileline.community', 'Ask questions and share worries about relationships, weddings, marriage and family, under any pen name.'), '/community'],

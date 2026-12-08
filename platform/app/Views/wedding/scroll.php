@@ -6,7 +6,9 @@
  *
  * @var array $w @var array $chapters
  */
+$chapters = array_slice(array_values($chapters ?? []), 0, AccountController::SCROLL_MAX);   // two or three paragraphs, no more
 $paras = $chapters ? [] : array_values(array_filter(array_map('trim', preg_split('/\n\s*\n/', trim((string) $w['story'])))));
+$paras = array_slice($paras, 0, AccountController::SCROLL_MAX);
 if (!$chapters && !$paras) {
     $paras = [trim((string) $w['tagline']) ?: 'Their story is coming soon.'];
 }
