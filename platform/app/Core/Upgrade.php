@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1', 'shop-photos-1'];
 
     public static function run(): void
     {
@@ -48,6 +48,7 @@ final class Upgrade
                     'shop-menu-1'          => self::shopMenu(),
                     'iu-squad-stats-1'     => self::ibrahimUmmiSquadStats(),
                     'iu-invitation-1'      => self::ibrahimUmmiInvitation(),
+                    'shop-photos-1'        => self::shopPhotos(),
                     'contact-email-1'      => Db::run("INSERT INTO settings (k, v) VALUES ('email', 'joy@topweddings.africa') ON DUPLICATE KEY UPDATE v = 'joy@topweddings.africa'"),
                 };
             } catch (Throwable $e) {
@@ -409,6 +410,14 @@ final class Upgrade
      * brought back to what real visitors did (the demo pack had started them at 8,600 visits and
      * 4,890 buzz coins).
      */
+    /** The Love Shop's four starter products get their photos (only where HQ has not set one). */
+    private static function shopPhotos(): void
+    {
+        foreach (['Digital Video Frame' => 'video-frame', 'Personalised Vow Book' => 'vow-book', 'Custom Couple Portrait' => 'couple-portrait', 'Wedding Memory Box' => 'memory-box'] as $name => $file) {
+            Db::run("UPDATE shop_products SET photo = ? WHERE name = ? AND photo = ''", ['img/shop/' . $file . '.jpg', $name]);
+        }
+    }
+
     /** Ibrahim & Ummi: the details as their printed invitation has them (Wolimah / Are Osan is an event, not a venue). */
     private static function ibrahimUmmiInvitation(): void
     {

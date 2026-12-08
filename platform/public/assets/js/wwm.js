@@ -1287,3 +1287,13 @@
 	setInterval(pull, 15000);
 	document.addEventListener('visibilitychange', pull);
 })();
+
+/* Explore filters: a dropdown applies itself as soon as it changes (and a new country clears the city). */
+document.addEventListener('change', function (e) {
+	var s = e.target;
+	if (!s.matches || !s.matches('select[data-autosubmit]') || !s.form) return;
+	var c = s.getAttribute('data-clears');
+	if (c && s.form.elements[c]) s.form.elements[c].value = '';
+	Array.prototype.forEach.call(s.form.querySelectorAll('select, input[type=search]'), function (el) { el.disabled = el.value === ''; });
+	s.form.submit();
+});

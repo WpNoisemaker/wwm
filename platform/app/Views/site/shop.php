@@ -25,7 +25,7 @@ $currency = Fx::pick();
 		<a class="shop-card" href="<?= e(App::url('/shop/' . $p['slug'])) ?>">
 			<div class="shop-card__img">
 				<?php if ($p['photo']): ?>
-				<img src="<?= e(App::url('/assets/' . $p['photo'])) ?>" alt="<?= e($p['name']) ?>" loading="lazy" width="400" height="300">
+				<?= str_starts_with((string) $p['photo'], 'img/') ? photo(substr((string) $p['photo'], 4), (string) $p['name'], false, '(min-width: 960px) 25vw, 50vw') : '<img src="' . e(App::url('/assets/' . $p['photo'])) . '" alt="' . e($p['name']) . '" loading="lazy" width="400" height="300">' ?>
 				<?php else: ?>
 				<div class="shop-card__placeholder"><?= icon('heart') ?></div>
 				<?php endif; ?>

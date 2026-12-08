@@ -23,7 +23,7 @@ $waUrl = 'https://wa.me/+2349078987201?text=' . rawurlencode($waText);
 	<div class="split split--product">
 		<div class="shop-product__media reveal">
 			<?php if ($product['photo']): ?>
-			<img src="<?= e(App::url('/assets/' . $product['photo'])) ?>" alt="<?= e($product['name']) ?>" class="shop-product__photo" width="600" height="450">
+			<?= str_starts_with((string) $product['photo'], 'img/') ? '<div class="shop-product__photo">' . photo(substr((string) $product['photo'], 4), (string) $product['name'], true, '(min-width: 960px) 50vw, 100vw') . '</div>' : '<img src="' . e(App::url('/assets/' . $product['photo'])) . '" alt="' . e($product['name']) . '" class="shop-product__photo" width="600" height="450">' ?>
 			<?php else: ?>
 			<div class="shop-product__placeholder"><?= icon('heart') ?></div>
 			<?php endif; ?>

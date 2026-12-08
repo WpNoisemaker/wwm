@@ -12,42 +12,59 @@ $q = static function (array $over) use ($f): string {
 		<p class="lede"><?= e(number_format($total)) ?><?= $f['plan'] !== '' ? ' ' . e(Site::tier($f['plan'])) : '' ?> page<?= $total === 1 ? '' : 's' ?><?= $f['city'] !== '' ? ' in ' . e($f['city']) : ($f['country'] !== '' ? ' in ' . e($f['country']) : '') ?><?= $f['style'] !== '' ? ' · ' . e($f['style']) : '' ?></p>
 	</header>
 
-	<form class="searchbox narrow" method="get" action="<?= e(App::url('/weddings')) ?>" role="search">
-		<?= icon('search') ?>
-		<input class="input" type="search" name="q" value="<?= e($f['q']) ?>" placeholder="A couple, a city or a hashtag" aria-label="Search weddings">
-		<?php foreach (['plan', 'country', 'city', 'style', 'sort'] as $k): if ($f[$k] !== '' && !($k === 'sort' && $f[$k] === 'trending')): ?><input type="hidden" name="<?= $k ?>" value="<?= e($f[$k]) ?>"><?php endif; endforeach; ?>
+	<form class="explore-filter" method="get" action="<?= e(App::url('/weddings')) ?>" role="search" aria-label="Find wedding pages">
+		<div class="searchbox narrow">
+			<?= icon('search') ?>
+			<input class="input" type="search" name="q" value="<?= e($f['q']) ?>" placeholder="A couple, a city or a hashtag" aria-label="Search weddings">
+		</div>
+		<div class="fbar">
+			<label class="fsel"><span>Sort</span>
+				<select name="sort" data-autosubmit>
+					<?php foreach (Wedding::SORTS as $k => $label): ?><option value="<?= $k === 'trending' ? '' : e($k) ?>"<?= $f['sort'] === $k ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
+				</select>
+			</label>
+			<label class="fsel"><span>Plan</span>
+				<select name="plan" data-autosubmit>
+					<option value="">All plans</option>
+					<?php foreach ($plans as $pk => $pn): if (!$pn) { continue; } ?><option value="<?= e($pk) ?>"<?= $f['plan'] === $pk ? ' selected' : '' ?>><?= e(Site::tier($pk)) ?> (<?= (int) $pn ?>)</option><?php endforeach; ?>
+				</select>
+			</label>
+			<?php if ($styles): ?>
+			<label class="fsel"><span>Style</span>
+				<select name="style" data-autosubmit>
+					<option value="">Any style</option>
+					<?php foreach ($styles as $st): ?><option value="<?= e($st) ?>"<?= $f['style'] === $st ? ' selected' : '' ?>><?= e($st) ?></option><?php endforeach; ?>
+				</select>
+			</label>
+			<?php endif; ?>
+			<?php if (count($countries) > 1 || $f['country'] !== ''): ?>
+			<label class="fsel"><span>Country</span>
+				<select name="country" data-autosubmit data-clears="city">
+					<option value="">Everywhere</option>
+					<?php foreach ($countries as $c): ?><option value="<?= e($c['country']) ?>"<?= $f['country'] === $c['country'] ? ' selected' : '' ?>><?= e($c['country']) ?><?= isset($c['n']) ? ' (' . (int) $c['n'] . ')' : '' ?></option><?php endforeach; ?>
+				</select>
+			</label>
+			<?php endif; ?>
+			<?php if ($cities || $f['city'] !== ''): ?>
+			<label class="fsel"><span>City</span>
+				<select name="city" data-autosubmit>
+					<option value="">Any city</option>
+					<?php foreach ($cities as $c): ?><option value="<?= e($c['city']) ?>"<?= $f['city'] === $c['city'] ? ' selected' : '' ?>><?= e($c['city']) ?> (<?= (int) $c['n'] ?>)</option><?php endforeach; ?>
+					<?php if ($f['city'] !== '' && !in_array($f['city'], array_column($cities, 'city'), true)): ?><option value="<?= e($f['city']) ?>" selected><?= e($f['city']) ?></option><?php endif; ?>
+				</select>
+			</label>
+			<?php endif; ?>
+			<noscript><button class="pill pill--sm" type="submit">Show</button></noscript>
+		</div>
+		<?php
+		$on = array_filter(['plan' => $f['plan'] !== '' ? Site::tier($f['plan']) : '', 'style' => $f['style'], 'country' => $f['country'], 'city' => $f['city'], 'q' => $f['q'] !== '' ? '“' . $f['q'] . '”' : '']);
+		if ($on): ?>
+		<p class="fchips">
+			<?php foreach ($on as $k => $label): ?><a class="chip chip--x" href="<?= e($q([$k => null, 'page' => null] + ($k === 'country' ? ['city' => null] : []))) ?>" aria-label="Remove <?= e($label) ?>"><?= e($label) ?><span aria-hidden="true">&times;</span></a><?php endforeach; ?>
+			<a class="fchips__clear" href="<?= e(App::url('/weddings')) ?>">Clear all</a>
+		</p>
+		<?php endif; ?>
 	</form>
-
-	<nav class="seg seg--center seg--plans gap-t-sm" aria-label="Plan">
-		<a class="seg__a<?= $f['plan'] === '' ? ' is-on' : '' ?>" href="<?= e($q(['plan' => null, 'page' => null])) ?>">All plans</a>
-		<?php foreach ($plans as $pk => $pn): if (!$pn) { continue; } ?>
-			<a class="seg__a<?= $f['plan'] === $pk ? ' is-on' : '' ?>" href="<?= e($q(['plan' => $f['plan'] === $pk ? null : $pk, 'page' => null])) ?>"><?= e(Site::tier($pk)) ?> <span class="chip__n"><?= (int) $pn ?></span></a>
-		<?php endforeach; ?>
-	</nav>
-	<nav class="chips chips--center gap-t-sm" aria-label="Sort and style">
-		<?php foreach (Wedding::SORTS as $k => $label): ?>
-			<a class="chip<?= $f['sort'] === $k ? ' is-on' : '' ?>" href="<?= e($q(['sort' => $k === 'trending' ? null : $k, 'page' => null])) ?>"<?= $f['sort'] === $k ? ' aria-current="true"' : '' ?>><?= e($label) ?></a>
-		<?php endforeach; ?>
-		<?php foreach ($styles as $st): ?>
-			<a class="chip<?= $f['style'] === $st ? ' is-on' : '' ?>" href="<?= e($q(['style' => $f['style'] === $st ? null : $st, 'page' => null])) ?>"><?= e($st) ?></a>
-		<?php endforeach; ?>
-	</nav>
-	<?php if (count($countries) > 1): ?>
-		<nav class="chips chips--center chips--quiet" aria-label="Countries">
-			<a class="chip<?= $f['country'] === '' ? ' is-on' : '' ?>" href="<?= e($q(['country' => null, 'city' => null, 'page' => null])) ?>">Everywhere</a>
-			<?php foreach ($countries as $c): ?>
-				<?php $slug = Wedding::placeSlug((string) $c['country']); ?>
-				<a class="chip<?= $f['country'] === $c['country'] ? ' is-on' : '' ?>" href="<?= e($slug !== '' ? App::url('/weddings/' . $slug) : $q(['country' => $f['country'] === $c['country'] ? null : $c['country'], 'city' => null, 'page' => null])) ?>"><?= e($c['country']) ?> <span class="chip__n"><?= (int) $c['n'] ?></span></a>
-			<?php endforeach; ?>
-		</nav>
-	<?php endif; ?>
-	<?php if ($cities && $f['country'] === ''): ?>
-		<nav class="chips chips--center chips--quiet" aria-label="Cities">
-			<?php foreach ($cities as $c): ?>
-				<a class="chip<?= $f['city'] === $c['city'] ? ' is-on' : '' ?>" href="<?= e($q(['city' => $f['city'] === $c['city'] ? null : $c['city'], 'page' => null])) ?>"><?= e($c['city']) ?> <span class="chip__n"><?= (int) $c['n'] ?></span></a>
-			<?php endforeach; ?>
-		</nav>
-	<?php endif; ?>
 
 	<?php if (!$rows): ?>
 		<div class="glass glass--plain empty gap-t">
