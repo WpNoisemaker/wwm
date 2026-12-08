@@ -74,7 +74,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 			<path d="M0 100 L50 47 L100 100Z" fill="url(#epB)"/>
 			<path d="M0 100 L50 47 L100 100" fill="none" stroke="rgba(150,128,96,.28)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
 		</svg>
-		<p class="env__to"><span><?= e(trim((string) ($dz['hosts'] ?? '')) ?: 'You are invited') ?></span><b><?= e($names) ?></b></p>
+		<p class="env__to"><b><?= e($names) ?></b></p>
 		<div class="envp__flap">
 			<i class="envp__face"></i>
 			<svg class="envp__pearls" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="rgba(120,100,70,.35)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(0 .35)"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFDF8" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke"/><polyline points="0,0.6 50,57 100,0.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 13.5" vector-effect="non-scaling-stroke" transform="translate(-.15 -.3)"/></svg>
