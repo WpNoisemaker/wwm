@@ -123,6 +123,7 @@ $ogDesc  = $ogDesc ?? ($desc ?? 'Wedding pages for African couples, with the inv
 	<a class="cms-go" href="<?= e(App::url('/hq/edit?on=1&back=' . rawurlencode(View::path() . (($q = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY)) !== '' ? '?' . $q : '')))) ?>"><?= icon('pen') ?><span>Edit this page</span></a>
 <?php endif; ?>
 <?php if (Fx::$used): ?><script type="application/json" id="fx-rates" data-cur="<?= e(Fx::pick()) ?>" data-src="<?= e(Fx::$src) ?>"><?= Fx::forScript() ?></script><?php endif; ?>
+<div class="pl" data-pl aria-hidden="true"><span class="pl__mark"><span class="logo">&amp;</span></span><span class="pl__t">topweddings<b>.africa</b></span></div>
 <script src="<?= e(App::asset('assets/js/wwm.js')) ?>" defer></script>
 <?php foreach (($scripts ?? []) as $js): ?><script src="<?= e(App::asset($js)) ?>" defer></script>
 <?php endforeach; ?>

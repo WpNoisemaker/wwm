@@ -75,6 +75,7 @@ final class Demo
             ['email' => 'premium@demo.test', 'who' => 'Couple — Premium',       'shows' => 'Chidi & Amaka: the Royal design, spraying, livestream'],
             ['email' => 'emeka@demo.test',   'who' => 'Couple — Pro',           'shows' => 'Emeka & Ngozi: Classic in their own colours, squad, gallery'],
             ['email' => 'free@demo.test',    'who' => 'Couple — Free',          'shows' => 'Kola & Lara: the free page, black & white'],
+            ['email' => 'kwame@demo.test',   'who' => 'Couple — Basic',         'shows' => 'Kwame & Efua: a free page that bought music, voice notes and guest photos'],
             ['email' => 'vendor@demo.test',  'who' => 'Vendor',                 'shows' => 'Owns the Golden Lens profile'],
             ['email' => 'staff@demo.test',   'who' => 'Staff',                  'shows' => 'Can open HQ (but not remove the demo content)'],
         ];
@@ -429,6 +430,9 @@ final class Demo
         Db::run('DELETE FROM listings WHERE id IN (' . $ids('listings') . ')');
         Db::run('DELETE FROM vendors  WHERE id IN (' . $ids('vendors') . ')');    // reviews follow, by cascade
         Db::run('DELETE FROM talks    WHERE id IN (' . $ids('talks') . ')');      // and so do replies
+        if (Db::val("SHOW TABLES LIKE 'shop_reviews'")) {
+            Db::run('DELETE FROM shop_reviews WHERE id IN (' . $ids('shop_reviews') . ')');   // the Love Shop's sample reviews
+        }
         $users = $ids('users');
         Db::run('DELETE FROM tokens WHERE user_id IN (' . $users . ')');
         Db::run('DELETE FROM users  WHERE id IN (' . $users . ')');               // weddings, guests, wall, sessions, payouts

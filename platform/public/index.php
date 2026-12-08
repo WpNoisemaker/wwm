@@ -85,6 +85,14 @@ try {
     error_log('[wwm] upgrades: ' . $e->getMessage());
 }
 
+// After a new upload, empty Cloudflare's cache once (when HQ turned that on). The call to Cloudflare
+// runs after the page has gone out, so it never holds a visitor up.
+try {
+    Cloudflare::afterUpload();
+} catch (Throwable $e) {
+    error_log('[wwm] cloudflare: ' . $e->getMessage());
+}
+
 $r = new Router();
 require $root . '/app/routes.php';
 // A site installed in a folder (example.com/weddings/) routes the same as one at the root.

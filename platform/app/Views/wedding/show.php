@@ -79,10 +79,11 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 	<button class="env__skip" type="button" data-env-open>Skip</button>
 </div>
 <?php $std = Wedding::saveDate($w, $programs); $stT = $std ? $std['start'] : 0;
-	$days = array_values(array_filter(array_map(fn ($p) => !empty($p['starts_at']) ? strtotime(substr((string) $p['starts_at'], 0, 10)) : 0, $programs ?? [])));
-	$d0 = $days ? min($days) : 0; $d1 = $days ? max($days) : 0;
-	$span = $d0 && $d1 > $d0 && date('Ym', $d0) === date('Ym', $d1) ? date('j', $d0) . '–' . date('j', $d1) : ''; ?>
+	$legs = Wedding::legs($programs ?? []); $legLine = $legs ? Wedding::legsLine($legs) : ''; ?>
 <div class="std" id="std" data-std role="dialog" aria-modal="true" aria-label="Save the date" hidden>
+	<img class="std__drape std__drape--l" src="<?= e(App::asset('assets/img/lace/drape-velvet.svg')) ?>" alt="" aria-hidden="true">
+	<img class="std__drape std__drape--r" src="<?= e(App::asset('assets/img/lace/drape-velvet.svg')) ?>" alt="" aria-hidden="true">
+	<img class="std__chand" src="<?= e(App::asset('assets/img/lace/chandelier.svg')) ?>" alt="" aria-hidden="true">
 	<div class="std__stage">
 		<div class="std__slide" data-std-slide>
 			<?= View::partial('wedding/crest', ['w' => $w, 'dz' => $dz, 'cls' => 'crest--std']) ?>
@@ -96,9 +97,18 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		</div>
 		<?php if ($stT): ?>
 		<div class="std__slide" data-std-slide>
-			<?php if ($span !== ''): ?>
-			<p class="std__k">From <?= e(date('l j', $d0)) ?> to <?= e(date('l j', $d1)) ?></p>
-			<p class="std__date"><b><?= e($span) ?></b><span><?= e(date('F', $d0)) ?></span><span><?= e(date('Y', $d0)) ?></span></p>
+			<?php if ($legs): $t0 = $legs[0]['days'][0]['t']; ?>
+			<p class="std__k"><?= e(date('F Y', $t0)) ?></p>
+			<div class="std__legs">
+				<?php foreach ($legs as $l): ?>
+				<div class="std__leg">
+					<?php if ($l['city'] !== ''): ?><p class="std__city"><?= e($l['city']) ?></p><?php endif; ?>
+					<?php foreach ($l['days'] as $d): ?>
+					<p class="std__day"><b><?= e(date('j', $d['t'])) ?></b><span><?= e(date('l', $d['t'])) ?><em><?= e($d['title']) ?></em></span></p>
+					<?php endforeach; ?>
+				</div>
+				<?php endforeach; ?>
+			</div>
 			<?php else: ?>
 			<p class="std__k"><?= e(date('l', $stT)) ?></p>
 			<p class="std__date"><b><?= e(date('j', $stT)) ?></b><span><?= e(date('F', $stT)) ?></span><span><?= e(date('Y', $stT)) ?></span></p>
@@ -108,7 +118,7 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 		<?php endif; ?>
 		<div class="std__slide std__slide--end" data-std-slide>
 			<p class="std__big">Save the date</p>
-			<p class="std__line"><?= e($names) ?><?= $span !== '' ? ' · ' . e($span . ' ' . date('F Y', $d0)) : ($stT ? ' · ' . e(date('j F Y', $stT)) : '') ?></p>
+			<p class="std__line"><?= e($names) ?><?= $legLine !== '' ? '<span class="std__legline">' . e($legLine) . '</span>' : ($stT ? ' · ' . e(date('j F Y', $stT)) : '') ?></p>
 			<div class="std__acts">
 				<?php if ($std && (string) $w['visibility'] === 'public'): ?>
 				<details class="std__cal">
@@ -623,6 +633,17 @@ if ($key === 'classic' && !$isFree && Wedding::has($w, 'colours')) {
 				<p class="wed-stats__k">Page stats</p>
 				<?= $buzzHtml ?>
 			</div>
+			<?php if (!$mine): ?>
+			<div class="wed-cta">
+				<p class="wed-cta__k">For your own wedding</p>
+				<p class="wed-cta__t">Would you like a page like this?</p>
+				<p class="wed-cta__s">Premium lets you choose a design and set your own colours, with video, guest photo uploads, spraying and private access codes. On High Society, our team builds and runs the whole page for you.</p>
+				<div class="wed-cta__acts">
+					<a class="pill lace-btn" href="<?= e(App::url('/pricing#premium')) ?>">Get a Premium page</a>
+					<a class="pill lace-btn lace-btn--line" href="<?= e(App::url('/pricing#society')) ?>">See High Society</a>
+				</div>
+			</div>
+			<?php endif; ?>
 			<p class="wed-powered">Powered by <a href="<?= e(App::url('/')) ?>">topweddings.africa</a></p>
 		</div>
 	</footer>

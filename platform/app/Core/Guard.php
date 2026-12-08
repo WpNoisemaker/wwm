@@ -86,10 +86,30 @@ final class Guard
         unset($_SESSION['_old']);
     }
 
-    /** This visitor's address, for keying a throttle. */
+    /**
+     * This visitor's address, for keying a throttle and for the sign-in record. The one place the
+     * app works it out. Behind Cloudflare every request arrives from one of Cloudflare's addresses;
+     * when HQ says the site is behind it, the visitor's own address is taken from CF-Connecting-IP,
+     * but only on a request that really came from Cloudflare, so nobody can pick their own.
+     */
     public static function ip(): string
     {
-        return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        static $ip = null;
+        if ($ip !== null) {
+            return $ip;
+        }
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        $cf = trim((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''));
+        if ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP)) {
+            try {
+                if (Cloudflare::edge($ip) && Cloudflare::trustIp()) {
+                    $ip = $cf;
+                }
+            } catch (Throwable $e) {
+                // No database to ask: the connecting address will do.
+            }
+        }
+        return $ip;
     }
 
     /**
@@ -124,7 +144,7 @@ final class Guard
     public static function tooMany(string $action, int $limit = 8, int $minutes = 15): bool
     {
         // The address is only ever kept scrambled, and only until the window runs out.
-        $key = substr($action . ':' . hash('sha256', 'wwm|' . (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0')), 0, 120);
+        $key = substr($action . ':' . hash('sha256', 'wwm|' . self::ip()), 0, 120);
         Db::run('DELETE FROM throttle WHERE expires_at < NOW()');
         Db::run(
             'INSERT INTO throttle (bucket, hits, expires_at) VALUES (?, 1, DATE_ADD(NOW(), INTERVAL ? MINUTE))

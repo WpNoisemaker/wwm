@@ -595,3 +595,49 @@ CREATE TABLE wedding_team (
   KEY ix_wed (wedding_id, status),
   KEY ix_user (user_id, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------- Love Shop
+
+-- Reviews of the Love Shop, on one product or (product_id NULL) the shop as a whole. Customers'
+-- reviews wait for HQ to approve them. (The products table itself is made by Upgrade, step shop-1.)
+CREATE TABLE shop_reviews (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  product_id INT UNSIGNED NULL,
+  user_id    INT UNSIGNED NULL,
+  name       VARCHAR(80)  NOT NULL DEFAULT '',
+  city       VARCHAR(80)  NOT NULL DEFAULT '',
+  rating     TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  body       TEXT         NOT NULL,
+  approved   TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_product (product_id, approved),
+  KEY ix_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Orders paid online by bank transfer to the shop's own Bachs account number. The amount carries
+-- its own kobo and the code goes in the transfer description, so the webhook knows whose it is.
+CREATE TABLE shop_orders (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code        VARCHAR(12)  NOT NULL,
+  product_id  INT UNSIGNED NULL,
+  product     VARCHAR(200) NOT NULL DEFAULT '',
+  qty         SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  options     VARCHAR(500) NOT NULL DEFAULT '',
+  amount_kobo BIGINT       NOT NULL DEFAULT 0,
+  user_id     INT UNSIGNED NULL,
+  name        VARCHAR(160) NOT NULL DEFAULT '',
+  email       VARCHAR(190) NOT NULL DEFAULT '',
+  phone       VARCHAR(40)  NOT NULL DEFAULT '',
+  address     VARCHAR(500) NOT NULL DEFAULT '',
+  status      ENUM('pending','paid','expired','cancelled') NOT NULL DEFAULT 'pending',
+  gateway     VARCHAR(20)  NOT NULL DEFAULT 'bachs',
+  gateway_ref VARCHAR(190) NOT NULL DEFAULT '',
+  sender      VARCHAR(160) NOT NULL DEFAULT '',
+  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  paid_at     DATETIME     NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_code (code),
+  KEY ix_wait (status, amount_kobo),
+  KEY ix_ref (gateway_ref)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

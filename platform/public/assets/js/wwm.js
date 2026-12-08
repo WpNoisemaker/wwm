@@ -1297,3 +1297,29 @@ document.addEventListener('change', function (e) {
 	Array.prototype.forEach.call(s.form.querySelectorAll('select, input[type=search]'), function (el) { el.disabled = el.value === ''; });
 	s.form.submit();
 });
+
+/* Between pages: the Top Weddings Africa mark and name while the next page loads. It waits a moment
+   first, so a page that is already prefetched opens without a flash. */
+(function () {
+	var pl = document.querySelector('[data-pl]'); if (!pl) { return; }
+	var t = 0, k = 0;
+	function on() { clearTimeout(t); clearTimeout(k); t = setTimeout(function () { pl.classList.add('is-on'); }, 140); k = setTimeout(off, 10000); }
+	function off() { clearTimeout(t); clearTimeout(k); pl.classList.remove('is-on'); }
+	document.addEventListener('click', function (e) {
+		if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+		var a = e.target.closest && e.target.closest('a[href]');
+		if (!a || a.target || a.hasAttribute('download') || a.hasAttribute('data-no-loader') || a.hasAttribute('data-open') || a.hasAttribute('data-close')) { return; }
+		var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+		if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) { return; }
+		if (u.pathname === location.pathname && u.search === location.search && u.hash) { return; }
+		if (/\.(ics|pdf|zip|jpe?g|png|webp|mp4|mp3)$/i.test(u.pathname)) { return; }
+		setTimeout(function () { if (!e.defaultPrevented) { on(); } }, 0);
+	});
+	document.addEventListener('submit', function (e) {
+		var f = e.target; if (e.defaultPrevented || f.hasAttribute('data-no-loader') || f.target) { return; }
+		setTimeout(function () { if (!e.defaultPrevented) { on(); } }, 0);
+	});
+	window.addEventListener('pageshow', off);
+	window.addEventListener('pagehide', function () { clearTimeout(t); });
+	setTimeout(off, 0);
+}());

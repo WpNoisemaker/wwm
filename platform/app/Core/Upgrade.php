@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 final class Upgrade
 {
-    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1', 'shop-photos-1'];
+    private const STEPS = ['couple-photos-1', 'ibrahim-ummi-photos-1', 'wall-voice-squad-1', 'squad-profiles-1', 'market-2', 'talk-threads-1', 'demo-sprays-1', 'seller-premium-1', 'bachs-1', 'shortlets-1', 'settle-1', 'rsvp-approve-1', 'guest-reviews-1', 'team-1', 'listing-seller-1', 'ads-2', 'squad-join-1', 'site-team-1', 'counsellors-1', 'shop-1', 'demo-auto-1', 'addons-1', 'rename-twa-1', 'cities-1', 'iu-society-1', 'shop-menu-1', 'iu-squad-stats-1', 'iu-invitation-1', 'contact-email-1', 'shop-photos-1', 'shop-reviews-1', 'counsellors-trim-1', 'basic-demo-1'];
 
     public static function run(): void
     {
@@ -49,6 +49,9 @@ final class Upgrade
                     'iu-squad-stats-1'     => self::ibrahimUmmiSquadStats(),
                     'iu-invitation-1'      => self::ibrahimUmmiInvitation(),
                     'shop-photos-1'        => self::shopPhotos(),
+                    'shop-reviews-1'       => self::shopReviews(),
+                    'counsellors-trim-1'   => self::counsellorsTrim(),
+                    'basic-demo-1'         => self::basicDemo(),
                     'contact-email-1'      => Db::run("INSERT INTO settings (k, v) VALUES ('email', 'joy@topweddings.africa') ON DUPLICATE KEY UPDATE v = 'joy@topweddings.africa'"),
                 };
             } catch (Throwable $e) {
@@ -272,21 +275,12 @@ final class Upgrade
                 ['Dr. Ngozi Okafor', 'dr-ngozi-okafor', 'counsellor', 'Marriage Counsellor', 15000,
                  'Dr. Ngozi Okafor is a certified marriage counsellor with over fifteen years of experience helping couples build stronger, healthier relationships.',
                  'Pre-marital counselling, Conflict resolution, Communication', 'ngozi@counsel.test'],
-                ['Pastor Emmanuel Adeyemi', 'pastor-emmanuel-adeyemi', 'counsellor', 'Relationship Counsellor', 10000,
-                 'Pastor Emmanuel brings faith-based wisdom and practical guidance to couples navigating the challenges of modern marriage.',
-                 'Christian marriage, Family dynamics, Trust rebuilding', 'emmanuel@counsel.test'],
                 ['Hauwa Ibrahim', 'hauwa-ibrahim', 'counsellor', 'Certified Marriage Counsellor', 12000,
                  'Hauwa Ibrahim specialises in cross-cultural marriages and helping couples rebuild trust after difficult seasons.',
                  'Cross-cultural marriages, Infidelity recovery, Boundaries', 'hauwa@counsel.test'],
-                ['Chidi Nwachukwu', 'chidi-nwachukwu', 'counsellor', 'Family & Relationship Counsellor', 10000,
-                 'Chidi works with couples and families navigating blended family dynamics, parenting challenges and communication breakdowns.',
-                 'Blended families, Parenting, Couple communication', 'chidi@counsel.test'],
                 ['Dr. Aisha Mohammed', 'dr-aisha-mohammed', 'therapist', 'Psychotherapist', 20000,
                  'Dr. Aisha Mohammed is a licensed psychotherapist helping individuals and couples work through anxiety, depression and relationship trauma.',
                  'Anxiety, Depression, Relationship trauma, PTSD', 'aisha@counsel.test'],
-                ['Oluwaseun Adeleke', 'oluwaseun-adeleke', 'therapist', 'Psychotherapist', 18000,
-                 'Oluwaseun Adeleke offers a compassionate, evidence-based approach to grief, identity and attachment issues.',
-                 'Grief, Attachment issues, Sexual health, Identity', 'seun@counsel.test'],
             ];
             foreach ($demo as [$name, $slug, $type, $title, $rate, $bio, $specs, $email]) {
                 $uid = Db::val('SELECT id FROM users WHERE email = ?', [$email]);
@@ -418,6 +412,46 @@ final class Upgrade
         }
     }
 
+    /**
+     * Reviews on the Love Shop. The table always; and, on a site still showing the demo content, six
+     * sample reviews so the section has something to show. They are demo rows: written by us, not by
+     * customers, so they are recorded in demo_rows and go when HQ removes the demo content. A site
+     * without demo content starts with no reviews and shows only what real customers write.
+     */
+    private static function shopReviews(): void
+    {
+        Db::run("CREATE TABLE IF NOT EXISTS shop_reviews (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            product_id INT UNSIGNED NULL,
+            user_id INT UNSIGNED NULL,
+            name VARCHAR(80) NOT NULL DEFAULT '',
+            city VARCHAR(80) NOT NULL DEFAULT '',
+            rating TINYINT UNSIGNED NOT NULL DEFAULT 5,
+            body TEXT NOT NULL,
+            approved TINYINT(1) NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY ix_product (product_id, approved),
+            KEY ix_user (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        if (Db::val('SELECT COUNT(*) FROM shop_reviews') || !Demo::present()) {
+            return;
+        }
+        $ids = array_column(Db::all('SELECT id, slug FROM shop_products'), 'id', 'slug');
+        foreach ([
+            ['digital-video-frame', 'Adaeze', 'Lagos', 5, 12, 'We gave the frame to my parents after the wedding. My mum plays the highlight video most evenings, and setting it up took about ten minutes. The picture is sharp, even in their bright sitting room.'],
+            ['personalised-vow-book', 'Kwame', 'Accra', 5, 26, 'Our vows came out exactly as we wrote them, with our names in gold on the cover. It took just over a week to reach us in Accra. The paper is thick and creamy, and the book now sits on the shelf beside our wedding photo.'],
+            ['custom-couple-portrait', 'Wanjiru', 'Nairobi', 5, 9, 'I sent two photos from my phone and was nervous about the result, but the artist caught my husband\'s smile perfectly. The file printed cleanly at A3 and now hangs in our hallway.'],
+            ['wedding-memory-box', 'Tobi', 'Abuja', 4, 33, 'The engraving is neat, and reading the guest cards together made for a lovely evening. One star off only because the USB drive is slow to copy from, but every photo and voice note was there.'],
+            ['personalised-vow-book', 'Chiamaka', 'Port Harcourt', 4, 18, 'A lovely keepsake. We chose A5, which is a good size for the bedside table. I asked for a change to how the date was written and the team sorted it the same day on WhatsApp.'],
+            ['wedding-memory-box', 'Esi', 'Kumasi', 5, 5, 'I bought the memory box for my sister and her husband. The message cards are beautifully printed and the box feels solid and well made. She keeps it on her dressing table.'],
+        ] as [$slug, $name, $city, $rating, $days, $body]) {
+            Db::run('INSERT INTO shop_reviews (product_id, name, city, rating, body, approved, created_at) VALUES (?, ?, ?, ?, ?, 1, NOW() - INTERVAL ? DAY)',
+                [$ids[$slug] ?? null, $name, $city, $rating, $body, $days]);
+            Db::run('INSERT IGNORE INTO demo_rows (tbl, row_id) VALUES (?, ?)', ['shop_reviews', (int) Db::pdo()->lastInsertId()]);
+        }
+    }
+
     /** Ibrahim & Ummi: the details as their printed invitation has them (Wolimah / Are Osan is an event, not a venue). */
     private static function ibrahimUmmiInvitation(): void
     {
@@ -496,6 +530,44 @@ final class Upgrade
         }
         if ($changed) {
             Db::run('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', ['menus', json_encode($menus, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)]);
+        }
+    }
+    /** Two marriage counsellors and one therapist: the other demo profiles go, with their demo accounts and bookings. */
+    private static function counsellorsTrim(): void
+    {
+        if (!Db::val("SHOW TABLES LIKE 'counsellors'")) {
+            return;
+        }
+        foreach (['pastor-emmanuel-adeyemi', 'chidi-nwachukwu', 'oluwaseun-adeleke'] as $slug) {
+            $c = Db::one('SELECT id, user_id FROM counsellors WHERE slug = ?', [$slug]);
+            if (!$c) {
+                continue;
+            }
+            Db::run('DELETE FROM counsellor_bookings WHERE counsellor_id = ?', [(int) $c['id']]);
+            Db::run('DELETE FROM counsellors WHERE id = ?', [(int) $c['id']]);
+            if (!empty($c['user_id'])) {
+                Db::run("DELETE FROM users WHERE id = ? AND email LIKE '%@counsel.test'", [(int) $c['user_id']]);
+            }
+        }
+    }
+
+    /**
+     * A Basic page to look at: Kwame & Efua started on the free plan and bought three add-ons
+     * (background music, voice notes and guest photo uploads), which makes their page Basic.
+     */
+    private static function basicDemo(): void
+    {
+        $w = Db::one("SELECT w.id, w.plan, w.addons FROM weddings w JOIN demo_rows d ON d.tbl = 'weddings' AND d.row_id = w.id WHERE w.slug = 'kwame-efua'");
+        if (!$w || (string) $w['plan'] !== 'free' || trim((string) $w['addons']) !== '') {
+            return;
+        }
+        $bought = ['music', 'voice', 'gallery'];
+        Db::run('UPDATE weddings SET addons = ? WHERE id = ?', [implode(',', $bought), (int) $w['id']]);
+        foreach ($bought as $i => $f) {
+            $ref = 'WWM-ADDON-' . strtoupper($f) . '-' . str_pad((string) $w['id'], 6, '0', STR_PAD_LEFT) . '-DEMO';
+            Db::run("INSERT IGNORE INTO addon_orders (wedding_id, feature, amount, ref, status, created_at, paid_at)
+                     VALUES (?, ?, ?, ?, 'paid', NOW() - INTERVAL ? DAY, NOW() - INTERVAL ? DAY)",
+                [(int) $w['id'], $f, Addon::price($f), $ref, 9 - $i * 3, 9 - $i * 3]);
         }
     }
 }

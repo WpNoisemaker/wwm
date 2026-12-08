@@ -586,6 +586,54 @@ final class Wedding
      * on the wedding day (or 10am), with links for Google and Outlook and the page's .ics for
      * Apple Calendar and every other app.
      */
+    /**
+     * The celebrations grouped by city, in date order, for weddings that run over several days:
+     * [['city' => 'Kano', 'days' => [['t' => ts, 'title' => 'Kamu'], …]], …]. The city is the first
+     * part of each event's address. Empty when everything happens on one day.
+     */
+    public static function legs(array $programs): array
+    {
+        $ev = [];
+        foreach ($programs as $p) {
+            if (empty($p['starts_at']) || !empty($p['is_private'])) {
+                continue;
+            }
+            $city = trim(explode(',', (string) ($p['address'] ?? ''))[0]) ?: trim(explode(',', (string) ($p['venue'] ?? ''))[0]);
+            $ev[] = ['t' => strtotime((string) $p['starts_at']), 'title' => trim((string) $p['title']), 'city' => $city];
+        }
+        usort($ev, fn ($x, $y) => $x['t'] <=> $y['t']);
+        if (count(array_unique(array_map(fn ($e) => date('Ymd', $e['t']), $ev))) < 2) {
+            return [];
+        }
+        $legs = [];
+        foreach ($ev as $e) {
+            $last = count($legs) - 1;
+            if ($last >= 0 && $legs[$last]['city'] === $e['city']) {
+                $legs[$last]['days'][] = $e;
+            } else {
+                $legs[] = ['city' => $e['city'], 'days' => [$e]];
+            }
+        }
+        return $legs;
+    }
+
+    /** "18 & 19" or "24, 25 & 26": the days of one leg. */
+    public static function dayList(array $days): string
+    {
+        $n = array_values(array_unique(array_map(fn ($d) => date('j', $d['t']), $days)));
+        $tail = array_pop($n);
+        return $n ? implode(', ', $n) . ' & ' . $tail : (string) $tail;
+    }
+
+    /** "Kano 18 & 19 · Ilorin 24, 25 & 26 December 2026", for one line of text. */
+    public static function legsLine(array $legs): string
+    {
+        $all = array_merge(...array_map(fn ($l) => $l['days'], $legs));
+        $one = count(array_unique(array_map(fn ($d) => date('Ym', $d['t']), $all))) === 1;
+        $out = array_map(fn ($l) => trim($l['city'] . ' ' . self::dayList($l['days'])) . ($one ? '' : ' ' . date('F', $l['days'][0]['t'])), $legs);
+        return implode(' · ', $out) . ' ' . date($one ? 'F Y' : 'Y', $all[0]['t']);
+    }
+
     public static function saveDate(array $w, array $programs): ?array
     {
         if (empty($w['wed_date'])) {

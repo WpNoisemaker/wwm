@@ -83,7 +83,7 @@ final class Auth
         $days = $remember ? 30 : 1;
         Db::run(
             'INSERT INTO sessions (id, user_id, ip, agent, expires_at) VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL ? DAY))',
-            [$sid, $user['id'], @inet_pton((string) ($_SERVER['REMOTE_ADDR'] ?? '')) ?: null, substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 190), $days]
+            [$sid, $user['id'], @inet_pton(Guard::ip()) ?: null, substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 190), $days]
         );
         Db::run('UPDATE users SET last_seen_at = NOW() WHERE id = ?', [$user['id']]);
         setcookie(self::COOKIE, $sid, [

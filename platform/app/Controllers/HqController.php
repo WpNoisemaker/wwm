@@ -173,6 +173,82 @@ final class HqController
         exit;
     }
 
+    /**
+     * Cloudflare: the keys and options (do=keys), a check that they work (do=test) and emptying its
+     * cache (do=purge). Secrets are kept unless a new one is typed, like the Bachs and Google keys.
+     */
+    public function cloudflare(): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $do   = (string) ($_POST['do'] ?? '');
+        $back = App::url('/hq/settings#cloudflare');
+        $put  = static fn (string $k, string $v) => Db::run('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [$k, $v]);
+        if ($do === 'keys') {
+            $zone   = strtolower(trim((string) ($_POST['zone'] ?? '')));
+            $token  = trim((string) ($_POST['token'] ?? ''));
+            $email  = trim((string) ($_POST['email'] ?? ''));
+            $site   = trim((string) ($_POST['ts_site'] ?? ''));
+            $secret = trim((string) ($_POST['ts_secret'] ?? ''));
+            $errs = [];
+            if ($zone !== '' && !preg_match('/^[a-f0-9]{32}$/', $zone)) {
+                $errs[] = 'The Zone ID should be 32 letters and numbers, with no spaces.';
+            }
+            if ($token !== '' && !preg_match('/^\S{20,300}$/', $token)) {
+                $errs[] = 'That API token does not look right. Copy it again from Cloudflare.';
+            }
+            if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errs[] = 'The account email is not a valid email address.';
+            }
+            if (($site !== '' && !preg_match('/^\S{8,200}$/', $site)) || ($secret !== '' && !preg_match('/^\S{8,200}$/', $secret))) {
+                $errs[] = 'A Turnstile key does not look right. Copy it again from Cloudflare.';
+            }
+            if ($errs) {
+                Guard::flash('bad', implode(' ', $errs) . ' Nothing was saved.');
+                header('Location: ' . $back);
+                exit;
+            }
+            $before = Cloudflare::zone() . '|' . Cloudflare::token() . '|' . Site::setting('cf_email');
+            $put('cf_zone', $zone);
+            $put('cf_email', $email);
+            if (!empty($_POST['token_off'])) {
+                $put('cf_token', '');
+            } elseif ($token !== '') {
+                $put('cf_token', $token);
+            }
+            $put('cf_turnstile_site', $site);
+            if (!empty($_POST['ts_secret_off'])) {
+                $put('cf_turnstile_secret', '');
+            } elseif ($secret !== '') {
+                $put('cf_turnstile_secret', $secret);
+            }
+            // A ticked box is present in the POST, an unticked one is simply absent.
+            $put('cf_trust_ip', isset($_POST['trust_ip']) ? '1' : '0');
+            if (isset($_POST['auto_purge']) && !Cloudflare::autoPurge()) {
+                $put('cf_last_version', App::version());   // counts from the next upload, not this one
+            }
+            $put('cf_auto_purge', isset($_POST['auto_purge']) ? '1' : '0');
+            if ($before !== Cloudflare::zone() . '|' . Cloudflare::token() . '|' . Site::setting('cf_email')) {
+                $put('cf_checked', '');   // the last check was of other keys
+            }
+            Guard::flash('ok', Cloudflare::configured()
+                ? 'Saved. Use Test connection to check that Cloudflare accepts the token.'
+                : 'Saved. Add the Zone ID and an API token to connect Cloudflare.');
+        } elseif ($do === 'test') {
+            $r = Cloudflare::test();
+            PageCache::clear();
+            Guard::flash($r['ok'] ? 'ok' : 'bad', $r['msg']);
+        } elseif ($do === 'purge') {
+            $r = Cloudflare::purgeAll();
+            PageCache::clear();
+            Guard::flash($r['ok'] ? 'ok' : 'bad', $r['ok']
+                ? 'Cloudflare\'s cache is emptied, and so is the page cache here. Visitors get fresh pages from now on.'
+                : $r['msg'] . ' The page cache here was cleared all the same.');
+        }
+        header('Location: ' . $back);
+        exit;
+    }
+
     public function optimisePhotos(): void
     {
         $this->gate('settings');
@@ -1153,7 +1229,72 @@ final class HqController
             header('Location: ' . App::url('/hq/shop#p' . $id));
             exit;
         }
-        $this->show('shop', ['title' => 'Love Shop', 'rows' => ShopProduct::all()]);
+        $this->show('shop', [
+            'title'   => 'Love Shop',
+            'rows'    => ShopProduct::all(),
+            'orders'  => ShopOrder::recent(40),
+            'reviews' => ShopReview::forHq(),
+            'acct'    => ShopOrder::account(),
+            'missing' => ShopOrder::missing(),
+        ]);
+    }
+
+    /** The shop's Bachs account number, for online payments: asked of Bachs, or typed in from the Bachs dashboard. */
+    public function shopPayments(): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        if (($_POST['do'] ?? '') === 'bachs') {
+            $err = ShopOrder::setup();
+            Guard::flash($err === '' ? 'ok' : 'bad', $err === '' ? 'The shop has its own account number. Customers can now pay online.' : $err);
+        } else {
+            $num = (string) preg_replace('/\D/', '', (string) ($_POST['number'] ?? ''));
+            if ($num !== '' && strlen($num) !== 10) {
+                Guard::flash('bad', 'An account number has 10 digits.');
+            } else {
+                ShopOrder::save($num, (string) ($_POST['bank'] ?? ''), (string) ($_POST['name'] ?? ''));
+                Guard::flash('ok', $num === '' ? 'Online payment is off: the shop has no account number.' : 'Saved.');
+            }
+        }
+        header('Location: ' . App::url('/hq/shop#payments'));
+        exit;
+    }
+
+    /** A shop order: mark it paid (the transfer is in the bank) or cancel it. */
+    public function shopOrder(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        ShopOrder::table();
+        $o = Db::one('SELECT * FROM shop_orders WHERE id = ?', [(int) $id]);
+        $do = (string) ($_POST['do'] ?? '');
+        if ($o && $do === 'paid' && $o['status'] !== 'paid') {
+            ShopOrder::paid($o);
+            Guard::flash('ok', 'Order ' . $o['code'] . ' is marked paid. The customer has been emailed a thank-you.');
+        } elseif ($o && $do === 'cancel' && $o['status'] !== 'paid') {
+            Db::update('shop_orders', ['status' => 'cancelled'], 'id = ?', [(int) $id]);
+            Guard::flash('ok', 'Order ' . $o['code'] . ' is cancelled.');
+        }
+        header('Location: ' . App::url('/hq/shop#orders'));
+        exit;
+    }
+
+    /** Approve a customer's review so it shows in the shop, or delete it. */
+    public function shopReview(string $id): void
+    {
+        $this->gate('settings');
+        Guard::must();
+        $r = ShopReview::one((int) $id);
+        if ($r && ($_POST['do'] ?? '') === 'approve') {
+            ShopReview::approve((int) $id);
+            Guard::flash('ok', 'Approved. ' . ShopReview::who($r) . '’s review now shows in the shop.');
+        } elseif ($r && ($_POST['do'] ?? '') === 'delete') {
+            ShopReview::delete((int) $id);
+            Guard::flash('ok', 'The review by ' . ShopReview::who($r) . ' has been deleted.');
+        }
+        PageCache::clear();   // the shop page shows the best reviews
+        header('Location: ' . App::url('/hq/shop#reviews'));
+        exit;
     }
 
     public function shopProduct(string $id): void

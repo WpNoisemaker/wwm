@@ -22,11 +22,8 @@ $split = static function (string $n, string $short): array {
 };
 [$fa, $sa] = $split((string) ($full[0] ?? ''), $a);
 [$fb, $sb] = $split((string) ($full[1] ?? ''), $b);
-// The span of the celebrations, when the programme runs over several days of one month.
-$days  = array_values(array_filter(array_map(fn ($p) => !empty($p['starts_at']) ? strtotime(substr((string) $p['starts_at'], 0, 10)) : 0, $programs ?? [])));
-$d0    = $days ? min($days) : 0;
-$d1    = $days ? max($days) : 0;
-$span  = $d0 && $d1 > $d0 && date('Ym', $d0) === date('Ym', $d1);
+// When the celebrations run over several days, each city with its own days and events.
+$legs  = Wedding::legs($programs ?? []);
 ?>
 <section class="lace-hero" id="top">
 <?php
@@ -46,8 +43,8 @@ for ($k = 0; $k < 4; $k++) {
     }
     $g .= '</g>';
 }
-foreach ([300, 600, 900] as $j => $x) {
-    $len = $j === 1 ? 74 : 52;
+foreach ([300, 900] as $j => $x) {
+    $len = 52;
     $g .= '<g class="drop" style="animation-delay:-' . $j . 's">';
     for ($y = 12; $y < $len; $y += 9) {
         $g .= sprintf('<circle cx="%d" cy="%d" r="3" fill="url(#lgGold)"/>', $x, $y);
@@ -59,6 +56,10 @@ foreach ([300, 600, 900] as $j => $x) {
 }
 ?>
 <i class="lace-dust" aria-hidden="true"></i>
+<?php /* an old ballroom, lightly: silk drapes tied back at each side and a crystal chandelier */ ?>
+<img class="lace-drape lace-drape--l" src="<?= e(App::asset('assets/img/lace/drape-silk.svg')) ?>" alt="" aria-hidden="true" decoding="async">
+<img class="lace-drape lace-drape--r" src="<?= e(App::asset('assets/img/lace/drape-silk.svg')) ?>" alt="" aria-hidden="true" decoding="async">
+<img class="lace-chand" src="<?= e(App::asset('assets/img/lace/chandelier-gold.svg')) ?>" alt="" aria-hidden="true" decoding="async">
 <div class="lace-garland" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice"><defs>
 	<radialGradient id="lgGold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".35" stop-color="#E9C46E"/><stop offset=".75" stop-color="#9C7330"/><stop offset="1" stop-color="#5E4110"/></radialGradient>
 	<radialGradient id="lgGem" cx="38%" cy="55%" r="70%"><stop offset="0" stop-color="#7FE0B8"/><stop offset=".35" stop-color="#1F8A64"/><stop offset=".8" stop-color="#0A3E2E"/><stop offset="1" stop-color="#052219"/></radialGradient>
@@ -72,8 +73,18 @@ foreach ([300, 600, 900] as $j => $x) {
 				<p class="lace-k lace-up" style="--d:.35s"><?= e($hosts) ?></p>
 				<p class="lace-inv lace-up" style="--d:.5s"><?= e($inv) ?></p>
 				<h1 class="lace-names lace-up" style="--d:.65s"><span><?= e($fa) ?><?php if ($sa !== ''): ?><small><?= e($sa) ?></small><?php endif; ?></span><span class="lace-names__amp">&amp;</span><span><?= e($fb) ?><?php if ($sb !== ''): ?><small><?= e($sb) ?></small><?php endif; ?></span></h1>
-				<?php if ($span): ?>
-				<p class="lace-date lace-up" style="--d:.85s"><span><?= e(date('F', $d0)) ?></span><b><?= e(date('j', $d0) . '–' . date('j', $d1)) ?></b><span><?= e(date('Y', $d0)) ?></span></p>
+				<?php if ($legs): ?>
+				<div class="lace-legs lace-up" style="--d:.85s">
+					<?php foreach ($legs as $i => $l): ?>
+					<?php if ($i): ?><i class="lace-legs__sep" aria-hidden="true"></i><?php endif; ?>
+					<div class="lace-leg">
+						<?php if ($l['city'] !== ''): ?><span class="lace-leg__city"><?= e($l['city']) ?></span><?php endif; ?>
+						<b class="lace-leg__days"><?= e(Wedding::dayList($l['days'])) ?></b>
+						<span class="lace-leg__what"><?php foreach ($l['days'] as $d): ?><span><?= e(date('D j', $d['t'])) ?> · <i><?= e($d['title']) ?></i></span><?php endforeach; ?></span>
+					</div>
+					<?php endforeach; ?>
+					<p class="lace-legs__my"><?= e(date('F Y', $legs[0]['days'][0]['t'])) ?></p>
+				</div>
 				<?php elseif ($t): ?>
 				<p class="lace-date lace-up" style="--d:.85s"><span><?= e(date('l', $t)) ?></span><b><?= e(date('j', $t)) ?></b><span><?= e(date('F Y', $t)) ?></span></p>
 				<?php endif; ?>

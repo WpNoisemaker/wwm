@@ -257,6 +257,10 @@ final class Bachs
                     (string) ($bt['session_id'] ?? ($d['reference'] ?? $id)));
                 // Straight on to the couple's own bank account.
                 Settle::run(20);
+            } elseif ($number !== '' && $number === ShopOrder::account()['number']) {
+                // A Love Shop order, paid into the shop's own account number.
+                ShopOrder::receive((int) round((float) $amount * 100), (string) ($bt['sender_name'] ?? ''), (string) ($bt['narration'] ?? ''),
+                    (string) ($bt['session_id'] ?? ($d['reference'] ?? $id)));
             } else {
                 error_log('[wwm] bachs: transfer to an account we do not know: ' . $number);
             }

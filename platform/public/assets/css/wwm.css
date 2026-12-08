@@ -2882,3 +2882,84 @@ div.shop-product__photo picture, div.shop-product__photo img { display: block; w
 	.fsel { min-width: 0; }
 	.fbar > label.fsel:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
 }
+
+/* ---------- between pages: the mark and topweddings.africa on frosted glass ---------- */
+.pl { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 16px; pointer-events: none;
+	background: radial-gradient(60% 40% at 50% 45%, rgba(201, 162, 77, .16), transparent 70%), rgba(20, 14, 9, .55);
+	-webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%);
+	opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.pl.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease; }
+.pl__mark { position: relative; display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; color: #F6E7BE;
+	background: linear-gradient(160deg, rgba(255, 236, 196, .16), rgba(255, 236, 196, .05)); border: 1px solid rgba(233, 205, 132, .45);
+	box-shadow: inset 0 1px 0 rgba(255, 246, 220, .25), 0 20px 40px -20px rgba(0, 0, 0, .6); }
+.pl__mark .logo { font-size: 38px; font-weight: 200; }
+.pl__mark::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid transparent; border-top-color: #E9CD84; border-right-color: rgba(233, 205, 132, .35);
+	animation: plSpin 1s linear infinite; }
+.pl__t { font-size: 17px; font-weight: 300; letter-spacing: .06em; color: #F6E7BE; }
+.pl__t b { font-weight: 600; color: #E9CD84; }
+@keyframes plSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pl__mark::after { animation-duration: 3s; } }
+@media print { .pl { display: none !important; } }
+
+/* ---------- the phone menu and other bottom sheets: no hard white line round the rounded top, just a soft highlight ---------- */
+@media (max-width: 959px) {
+	.sheet { border-top: 0 !important; border: 0 !important; outline: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 -24px 60px -30px rgba(0, 0, 0, .55); background-clip: padding-box; }
+}
+
+/* ---------- desktop header: clear space between the sections pill and the search and account tools ---------- */
+@media (min-width: 960px) {
+	.site-head { column-gap: clamp(20px, 2.4vw, 44px); }
+	.site-tools { gap: 10px; }
+	.site-tools .cbtn + .cbtn { margin-left: -2px; }
+}
+@media (min-width: 1440px) and (max-width: 1599px) { .site-head .brand { font-size: 0; gap: 0; } .site-nav a { padding: 9px 12px; } }
+
+/* ==== Love Shop: pay online or order on WhatsApp, the order page, and reviews ====
+   Product page: quantity and personalisation, then two buttons (Pay online, the solid pill; Order on
+   WhatsApp, the glass pill with the WhatsApp mark). Checkout and the order page reuse the invoice card
+   and the gift-transfer block (.give__*). Reviews reuse .review, .stars and .star-pick. */
+.breadcrumb .ico { width: 14px; height: 14px; opacity: .6; }
+.shop-stars-link { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 13.5px; color: var(--ink-2); text-decoration: none; }
+.shop-stars-link .stars { font-size: 14px; }
+.shop-buy { display: grid; gap: 14px; margin-top: 4px; }
+.shop-buy__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shop-buy__row .label { margin: 0; }
+.shop-qty { display: inline-flex; align-items: center; gap: 8px; }
+.shop-qty .input { width: 64px; height: 44px; padding: 0 6px; border-radius: 14px; text-align: center; -moz-appearance: textfield; }
+.shop-qty .input::-webkit-outer-spin-button, .shop-qty .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.shop-opt { color: var(--ink-3); }
+.shop-buy__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.shop-buy__acts .pill { flex: 1 1 200px; height: 56px; padding: 0 22px; }
+.shop-wa .ico { color: #25D366; }
+.shop-score { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; }
+.shop-score__n { font-size: 30px; font-weight: 300; line-height: 1; color: var(--ink); }
+.shop-score .stars { font-size: 17px; }
+.shop-quotes { display: grid; gap: var(--gap); max-width: 1080px; margin: 0 auto; }
+@media (min-width: 760px) { .shop-quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shop-quotes .review { display: flex; flex-direction: column; }
+.shop-quotes .review figcaption { margin-top: auto; padding-top: 10px; }
+.shop-write { display: grid; justify-items: center; gap: 10px; max-width: 760px; margin: 22px auto 0; }
+.shop-write .help { margin: 0; }
+.shop-write__box { width: 100%; text-align: center; }
+.shop-write__box > summary { list-style: none; cursor: pointer; }
+.shop-write__box > summary::-webkit-details-marker { display: none; }
+.shop-write__box[open] > summary { margin-bottom: 16px; }
+.shop-write__box .review-form { text-align: left; margin: 0; }
+.shop-write__box .star-pick { justify-self: start; }
+.shop-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.shop-line__pic { width: 56px; height: 56px; }
+.shop-line__body { min-width: 0; }
+.shop-line__t { display: block; font-size: 15.5px; color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-line__s { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-3); }
+.shop-line__total { font-size: 18px; font-variant-numeric: tabular-nums; }
+.shop-order__opt { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-3); }
+.shop-order__done { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.shop-order__tick { background: rgba(59, 178, 115, .22); color: #7EE0A8; }
+[data-ink="dark"] .shop-order__tick { color: #1F7A4A; }
+.shop-order__acts { justify-content: center; }
+.shop-order .help { margin-left: 0; }
+@media (min-width: 960px) { .shop-reviews > .review:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); } }   /* an odd last review sits in the middle */
+.shop-buy__row .label { margin-left: 4px; }
+
+/* the plan line on a wedding page grows with its text (a Basic page lists its add-ons) instead of spilling out of the pill */
+.plan-flag span { height: auto; line-height: 1.4; border-radius: 18px; max-width: 100%; }

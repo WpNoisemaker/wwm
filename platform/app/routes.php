@@ -38,6 +38,10 @@ $r->get('/services',            [ServicesController::class, 'index']);
 $r->get('/services/{slug:[a-z-]+}', [ServicesController::class, 'show']);
 $r->get('/shop',                [ShopController::class, 'index']);
 $r->get('/shop/{slug:[a-z0-9-]+}', [ShopController::class, 'show']);
+$r->any('/shop/{slug:[a-z0-9-]+}/checkout', [ShopController::class, 'checkout']);   // pay online: the order's details
+$r->post('/shop/{slug:[a-z0-9-]+}/review',  [ShopController::class, 'review']);     // a signed-in customer's review, waits for HQ
+$r->get('/shop/order/{code:S[0-9A-Za-z]+}',        [ShopController::class, 'order']);         // transfer details, then the thank-you
+$r->get('/shop/order/{code:S[0-9A-Za-z]+}/status', [ShopController::class, 'orderStatus']);   // has the transfer landed?
 $r->get('/get-started/{plan:free|pro|premium|society}', [GetStartedController::class, 'show']);
 $r->get('/counselling',         [CounsellingController::class, 'index']);
 $r->get('/counselling/{slug:[a-z-]+}', [CounsellingController::class, 'show']);
@@ -147,9 +151,13 @@ $r->any('/hq/counsellors',      [HqController::class, 'counsellors']);
 $r->post('/hq/counsellors/{id:\d+}', [HqController::class, 'counsellorEdit']);
 $r->any('/hq/shop',             [HqController::class, 'shopProducts']);
 $r->post('/hq/shop/{id:\d+}',  [HqController::class, 'shopProduct']);
+$r->post('/hq/shop/payments',   [HqController::class, 'shopPayments']);   // the shop's Bachs account number
+$r->post('/hq/shop/orders/{id:\d+}',  [HqController::class, 'shopOrder']);    // mark an order paid or cancel it
+$r->post('/hq/shop/reviews/{id:\d+}', [HqController::class, 'shopReview']);   // approve or delete a review
 $r->post('/hq/test-mail',       [HqController::class, 'testMail']);
 $r->post('/hq/addons/{id:\d+}', [HqController::class, 'addonPaid']);
 $r->post('/hq/cache/clear',     [HqController::class, 'cacheClear']);
+$r->post('/hq/cloudflare',      [HqController::class, 'cloudflare']);
 $r->post('/hq/photos/optimise', [HqController::class, 'optimisePhotos']);
 $r->post('/hq/demo/add',        [HqController::class, 'demoAdd']);
 $r->post('/hq/demo/remove',     [HqController::class, 'demoRemove']);

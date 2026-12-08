@@ -683,32 +683,95 @@ html.env-on, html.env-on body { overflow: hidden; }
 @media (max-width: 520px) { .live-player__live { left: 14px; top: 12px; font-size: 11px; padding: 6px 11px 6px 9px; } .live-player__tag { left: 14px !important; bottom: 12px !important; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .live-player__live i { animation: none; } }
 
-/* ---------- embossed damask, after the couple's save-the-date video: raised tone-on-tone acanthus
-   on champagne for the envelope, heavy at the edges and plain in the middle on the ivory
-   save-the-date card, and a quiet relief on the brown bands ---------- */
-.env__door { background: url("../img/lace/damask-light.svg") 0 0 / 176px auto, linear-gradient(160deg, #F1E5CD 0%, #E7D5B3 55%, #DCC59E 100%) !important; }
-.env__door--r { background-position: 88px 0, 0 0 !important; }
-.env__lace { opacity: .55; }
-
-.std { color: var(--brown) !important;
-	background: radial-gradient(58% 44% at 50% 47%, #FBF7EE 0%, rgba(251, 247, 238, .96) 45%, rgba(251, 247, 238, 0) 80%),
-		url("../img/lace/damask-light.svg") 0 0 / 176px auto,
-		linear-gradient(170deg, #F5EDDF 0%, #EBDCC1 100%) !important; }
-.std::before { border-color: rgba(176, 138, 60, .75) !important; box-shadow: inset 0 0 0 5px rgba(251, 247, 238, .55), inset 0 0 0 6px rgba(176, 138, 60, .4) !important; }
-.std::after { opacity: .45; }
-.std__k { color: #8A6524 !important; }
-.std__line { color: #5C4A2E !important; }
-.std__date span { color: #6E5226 !important; }
-.std__names, .std__big, .std__date b { background-image: linear-gradient(100deg, #6E4F1A 0%, #A8822F 20%, #D9B865 34%, #8C6A2C 48%, #6E4F1A 62%, #B8923F 80%, #7A5A22 100%) !important; }
-.std__names i { color: #A8822F !important; -webkit-text-fill-color: #A8822F !important; }
-.std__dots i { background: rgba(110, 82, 38, .25) !important; } .std__dots i.is-on { background: #8A6524 !important; }
-.std .lace-btn--line { color: #5E4520 !important; background: linear-gradient(#FBF7EE, #FBF7EE) padding-box, var(--metal) border-box !important; }
-.std .std__skip { color: #6E5226; background: rgba(251, 247, 238, .7); border-color: rgba(156, 122, 60, .35); }
-.twa-by--std { color: rgba(110, 82, 38, .82); }
-
-.lace-band, .wed--lace .w-live-sec, .wed-foot--own { background: url("../img/lace/damask-dark.svg") 0 0 / 200px auto, var(--band) !important; }
 .std__date { flex-wrap: wrap; row-gap: 4px; }
 .std__date b { white-space: nowrap; font-size: clamp(66px, 19vw, 140px); }
 @media (max-width: 520px) { .std__date b { flex-basis: 100%; } }
 .env__door--l .env__frame, .env__door--r .env__frame { border-radius: 3px !important; }
 @media (max-width: 520px) { .plan-flag--own span { font-size: 11.5px; letter-spacing: .14em; white-space: nowrap; padding: 7px 14px; } }
+
+/* ---------- no patterns anywhere: plain cream, plain envelope, plain bands with a soft scalloped edge ---------- */
+.lace-hero::before { background: none !important; opacity: 0 !important; }
+.env { background: radial-gradient(120% 90% at 50% 40%, #FBF6EE, #E4D3B2 70%, #D3BD94) !important; }
+.env__lace { display: none !important; }
+.lace-band::before, .lace-band::after, .wed--lace .w-live-sec::before, .wed--lace .w-live-sec::after, .wed-foot--own::before { height: 16px !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 0H44V5A22 11 0 0 1 0 5Z'/%3E%3C/svg%3E") 0 0 / 44px 100% repeat-x !important;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 0H44V5A22 11 0 0 1 0 5Z'/%3E%3C/svg%3E") 0 0 / 44px 100% repeat-x !important; }
+
+/* ---------- the plan pill breathes above the garland ---------- */
+.plan-flag--own { margin-bottom: 18px !important; }
+@media (max-width: 520px) { .plan-flag--own { margin-bottom: 14px !important; } }
+
+/* ---------- an old ballroom, lightly: silk drapes tied back at the sides and a crystal chandelier ---------- */
+.lace-hero { --chh: clamp(132px, 15vw, 220px); padding-top: calc(var(--chh) + 6px) !important; }
+.lace-hero__grid { position: relative; z-index: 2; }
+.lace-garland { z-index: 3 !important; }
+.lace-chand { position: absolute; top: -4px; left: 50%; width: calc(var(--chh) * .8); height: var(--chh); margin-left: calc(var(--chh) * -.4); z-index: 4; pointer-events: none;
+	transform-origin: 50% 0; animation: chSway 9s ease-in-out infinite alternate; filter: drop-shadow(0 8px 14px rgba(110, 80, 30, .28)); }
+@keyframes chSway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+.lace-drape { position: absolute; top: 0; z-index: 1; width: clamp(78px, 15vw, 240px); height: auto; aspect-ratio: 300 / 1000; pointer-events: none; opacity: .9;
+	-webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+.lace-drape--l { left: 0; }
+.lace-drape--r { right: 0; transform: scaleX(-1); }
+@media (max-width: 959px) { .lace-drape { opacity: .8; } }
+
+/* the dates in detail: each city with its own days and what happens on them */
+.lace-legs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 6px 14px; width: 100%; max-width: 380px; margin: 4px auto 0; text-align: center; }
+.lace-leg { display: grid; justify-items: center; gap: 3px; }
+.lace-leg__city { font: 600 11px/1.2 var(--serif); letter-spacing: .28em; text-transform: uppercase; color: var(--emerald); }
+.lace-leg__days { font-family: var(--serif); font-size: clamp(26px, 6.4vw, 32px); font-weight: 500; line-height: 1.05; color: var(--brown); white-space: nowrap; }
+.lace-leg__what { display: grid; gap: 1px; font-family: var(--serif); font-size: 13.5px; line-height: 1.3; color: var(--ink-2); }
+.lace-leg__what > span { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-d); }
+.lace-leg__what i { font-size: 14.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.lace-legs__sep { width: 1px; align-self: stretch; background: linear-gradient(transparent, var(--gold), transparent); }
+.lace-legs__my { grid-column: 1 / -1; margin: 8px 0 0; font: 600 12px/1 var(--serif); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-d); }
+
+/* ---------- save the date: a dark, candle-lit hall for an evening of state; a glass card under a chandelier, velvet drapes ---------- */
+.std { color: #F6E7BE !important;
+	background: radial-gradient(36% 24% at 50% 3%, rgba(255, 214, 140, .32), transparent 72%),
+		radial-gradient(70% 46% at 50% 50%, rgba(150, 104, 40, .16), transparent 76%),
+		radial-gradient(90% 40% at 50% 108%, rgba(14, 92, 66, .32), transparent 70%),
+		linear-gradient(180deg, #150E07 0%, #1D140B 50%, #0B0805 100%) !important; }
+.std::before { inset: 12px !important; z-index: 3; pointer-events: none; border-radius: 6px; border-color: rgba(233, 205, 132, .5) !important;
+	box-shadow: inset 0 0 0 5px rgba(0, 0, 0, .3), inset 0 0 0 6px rgba(233, 205, 132, .22) !important; }
+.std__chand { position: absolute; top: 0; left: 50%; width: clamp(104px, 13vw, 168px); margin-left: calc(clamp(104px, 13vw, 168px) / -2); height: auto; aspect-ratio: 240 / 300; z-index: 1;
+	pointer-events: none; transform-origin: 50% 0; animation: chSway 9s ease-in-out infinite alternate; filter: drop-shadow(0 0 26px rgba(255, 205, 120, .4)); }
+.std__drape { position: absolute; top: 0; z-index: 0; width: clamp(92px, 17vw, 260px); height: auto; aspect-ratio: 300 / 1000; pointer-events: none;
+	-webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.std__drape--l { left: 0; } .std__drape--r { right: 0; transform: scaleX(-1); }
+.std__stage { z-index: 2; padding: clamp(34px, 6vw, 56px) clamp(18px, 5vw, 48px); border-radius: 30px; border: 1px solid rgba(233, 205, 132, .42);
+	background: linear-gradient(160deg, rgba(255, 236, 196, .1), rgba(255, 236, 196, .03) 50%, rgba(255, 236, 196, .07));
+	-webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+	box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 246, 220, .2), inset 0 0 70px rgba(255, 214, 140, .05); }
+.std__k { color: #E9CD84 !important; }
+.std__line { color: rgba(251, 246, 238, .88) !important; }
+.std__date span { color: #F3E3B8 !important; }
+.std__dots { z-index: 3; } .std__dots i { background: rgba(233, 205, 132, .25) !important; } .std__dots i.is-on { background: #E9CD84 !important; }
+.std .lace-btn--line { color: #F6E7BE !important; background: linear-gradient(rgba(28, 19, 10, .7), rgba(28, 19, 10, .7)) padding-box, var(--metal) border-box !important; }
+.std .std__skip { z-index: 4; color: #F3E3B8; background: rgba(255, 236, 196, .1); border: 1px solid rgba(233, 205, 132, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.twa-by--std { z-index: 3; color: rgba(233, 205, 132, .72) !important; } .twa-by--std a { color: #F3DB9A !important; }
+.std__legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 18px 22px; width: 100%; max-width: 440px; margin: 2px auto 0; }
+.std__leg { display: grid; align-content: start; justify-items: start; gap: 9px; padding-left: 14px; text-align: left; border-left: 1px solid rgba(233, 205, 132, .38); }
+.std__city { margin: 0 0 2px; font: 600 12px/1 var(--serif); letter-spacing: .32em; text-transform: uppercase; color: #8FDDBC; }
+.std__day { display: flex; align-items: center; gap: 11px; margin: 0; }
+.std__day b { min-width: 1.1em; font-family: var(--serif); font-size: 40px; font-weight: 400; line-height: .95;
+	background-image: linear-gradient(100deg, #F3DB9A 0%, #FFF6DA 30%, #E9CD84 55%, #FFF1C4 80%, #DDBE6E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.std__day span { display: grid; gap: 2px; font: 600 10.5px/1.25 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: #E9CD84; }
+.std__day em { font-size: 16px; font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; color: rgba(251, 246, 238, .92); }
+@media (prefers-reduced-motion: reduce) { .lace-chand, .std__chand { animation: none; } }
+.std__legline { display: block; margin-top: 4px; font-size: .86em; font-style: normal; letter-spacing: .02em; color: #E9CD84; }
+.std .lace-btn { white-space: nowrap; }
+@media (max-width: 520px) { .std .lace-btn { letter-spacing: .14em; font-size: 13px; padding-inline: 20px; } }
+.lace-chand { filter: drop-shadow(0 6px 10px rgba(110, 80, 30, .3)) drop-shadow(0 0 1px rgba(120, 88, 36, .4)); }
+
+/* ---------- the invitation to make your own: a glass card in the footer band ---------- */
+.wed-cta { display: grid; justify-items: center; gap: 8px; width: min(100%, 560px); margin: 34px auto 6px; padding: 30px clamp(18px, 5vw, 38px); border-radius: 28px;
+	background: linear-gradient(160deg, rgba(255, 236, 196, .12), rgba(255, 236, 196, .04)); border: 1px solid rgba(233, 205, 132, .4);
+	-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 246, 220, .2), 0 30px 60px -36px rgba(0, 0, 0, .7); }
+.wed-cta__k { margin: 0; font: 600 12px/1 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: #8FDDBC; }
+.wed-cta__t { margin: 0; font-family: var(--script); font-size: clamp(34px, 8vw, 46px); line-height: 1.1; color: #F3DB9A; }
+.wed-cta__s { margin: 0; max-width: 30em; font-family: var(--serif); font-size: 17px; line-height: 1.45; color: rgba(251, 246, 238, .86); }
+.wed-cta__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.wed-cta .lace-btn { white-space: nowrap; font-size: 14px; height: 46px; }
+.wed-cta .lace-btn--line { color: #F6E7BE !important; background: linear-gradient(rgba(40, 28, 12, .6), rgba(40, 28, 12, .6)) padding-box, var(--metal) border-box !important; }
+.wed-cta a { text-decoration: none !important; }
+.wed-cta .lace-btn:not(.lace-btn--line) { background: var(--metal) !important; color: #3E2C10 !important; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .7); }

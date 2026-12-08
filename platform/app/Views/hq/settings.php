@@ -116,6 +116,45 @@
 					<?php if (Auth::is('owner')): ?><form method="post" action="<?= e(App::url('/hq/demo/add')) ?>"><?= Guard::field() ?><button class="pill pill--glass pill--block" type="submit">Add demo content</button></form><?php endif; ?>
 				<?php endif; ?>
 			</div>
+			<?php $cfOn = Cloudflare::configured(); $cfChk = Cloudflare::last('check'); $cfPurge = Cloudflare::last('purge'); $cfTok = Cloudflare::hint('cf_token'); $cfSec = Cloudflare::hint('cf_turnstile_secret'); ?>
+			<div class="form glass glass--plain glass--tight" id="cloudflare">
+				<div class="row row--between"><h2 class="h3">Cloudflare</h2><?php if ($cfOn && !empty($cfChk['ok'])): ?><span class="badge badge--solid"><?= icon('check') ?>Connected</span><?php endif; ?></div>
+				<p class="help">If the site runs through Cloudflare, connect it here. You can then empty Cloudflare's cache from HQ, and the site can see each visitor's real address.</p>
+				<?php if ($cfOn): ?>
+					<p class="help"><?php if ($cfChk): ?>Last checked <?= e(date('j M Y, g:ia', (int) strtotime((string) ($cfChk['at'] ?? '')))) ?>: <?= e((string) ($cfChk['msg'] ?? '')) ?><?php else: ?>Not checked yet. Test the connection to make sure Cloudflare accepts the token.<?php endif; ?></p>
+					<?php if ($cfPurge): ?><p class="help">Last purge <?= e(date('j M Y, g:ia', (int) strtotime((string) ($cfPurge['at'] ?? '')))) ?>, <?= ($cfPurge['how'] ?? '') === 'upload' ? 'automatic after a new upload' : 'from HQ' ?>: <?= !empty($cfPurge['ok']) ? 'done.' : e((string) ($cfPurge['msg'] ?? '')) ?></p><?php endif; ?>
+					<div class="form-actions">
+						<form method="post" action="<?= e(App::url('/hq/cloudflare')) ?>"><?= Guard::field() ?><input type="hidden" name="do" value="test"><button class="pill pill--sm pill--glass" type="submit">Test connection</button></form>
+						<form method="post" action="<?= e(App::url('/hq/cloudflare')) ?>" data-confirm="Empty Cloudflare's whole cache? Pages and photos may load a little slower for a few minutes while it fills again."><?= Guard::field() ?><input type="hidden" name="do" value="purge"><button class="pill pill--sm" type="submit">Purge everything</button></form>
+					</div>
+					<p class="help">Both also clear the page cache here.</p>
+				<?php endif; ?>
+				<details class="faq__q"<?= $cfOn ? '' : ' open' ?>>
+					<summary><span><?= $cfOn ? 'Cloudflare keys and options' : 'Set it up' ?></span><i class="faq__i" aria-hidden="true"></i></summary>
+					<form method="post" action="<?= e(App::url('/hq/cloudflare')) ?>" class="form">
+						<?= Guard::field() ?><input type="hidden" name="do" value="keys">
+						<label class="field"><span>Zone ID</span><input class="input" name="zone" value="<?= e(Cloudflare::zone()) ?>" maxlength="32" autocomplete="off" spellcheck="false"></label>
+						<div class="help">In Cloudflare, open your site. The Zone ID is on the right of its Overview page, under API.</div>
+						<label class="field"><span>API token<?= $cfTok !== '' ? ' · saved ' . e($cfTok) . '; type to replace' : '' ?></span><input class="input" name="token" type="password" autocomplete="new-password" spellcheck="false"></label>
+						<div class="help">In Cloudflare, go to My Profile, API Tokens, Create Token, then Create Custom Token. Give it two permissions, Zone · Zone · Read and Zone · Cache Purge · Purge, and choose this site under Zone Resources. Cloudflare shows the token only once, so paste it here straight away.</div>
+						<?php if ($cfTok !== ''): ?><label class="check"><span>Remove the saved token</span><input type="checkbox" name="token_off" value="1"></label><?php endif; ?>
+						<label class="field"><span>Account email (optional)</span><input class="input" name="email" type="email" value="<?= e(Site::setting('cf_email')) ?>" autocomplete="off"></label>
+						<div class="help">Leave this empty when you use an API token. It is only needed if you paste your Global API Key instead, which is not advised: that key can change everything in your Cloudflare account.</div>
+						<label class="check"><span>Trust CF-Connecting-IP for visitor IPs</span><input type="checkbox" name="trust_ip" value="1"<?= Cloudflare::trustIp() ? ' checked' : '' ?>></label>
+						<div class="help">Turn this on only when every visitor reaches the site through Cloudflare (the orange cloud is on for this domain in Cloudflare's DNS). Sign-in limits then count each visitor's own address, not Cloudflare's. The header is only believed on requests that really come from Cloudflare.</div>
+						<label class="check"><span>Auto-purge Cloudflare cache when a new version is deployed</span><input type="checkbox" name="auto_purge" value="1"<?= Cloudflare::autoPurge() ? ' checked' : '' ?>></label>
+						<div class="help">From the next upload of the site, Cloudflare's cache is emptied once, the first time any page loads. This upload is version <?= e(App::version()) ?>.</div>
+						<h3 class="h3 gap-t-sm">Turnstile (optional)</h3>
+						<div class="help">Turnstile is Cloudflare's free check that a visitor is a person, used instead of a puzzle. The keys are only kept for now: no form uses Turnstile yet.</div>
+						<label class="field"><span>Turnstile site key</span><input class="input" name="ts_site" value="<?= e(Cloudflare::turnstileSiteKey()) ?>" autocomplete="off" spellcheck="false"></label>
+						<div class="help">In Cloudflare, open Turnstile, add a widget for this domain and copy its site key here. The site key is public.</div>
+						<label class="field"><span>Turnstile secret key<?= $cfSec !== '' ? ' · saved ' . e($cfSec) . '; type to replace' : '' ?></span><input class="input" name="ts_secret" type="password" autocomplete="new-password" spellcheck="false"></label>
+						<div class="help">Shown next to the site key in Cloudflare. Keep it private: it is never shown here again.</div>
+						<?php if ($cfSec !== ''): ?><label class="check"><span>Remove the saved secret key</span><input type="checkbox" name="ts_secret_off" value="1"></label><?php endif; ?>
+						<button class="pill pill--block" type="submit">Save</button>
+					</form>
+				</details>
+			</div>
 			<div class="glass glass--plain glass--tight acct-card">
 				<h2 class="h3">Speed</h2>
 				<p class="help">Visitors who are not signed in see saved copies of the public pages for five minutes. Changes made in HQ and new community posts clear them at once. Clear them by hand after anything else you want to show straight away.</p>
